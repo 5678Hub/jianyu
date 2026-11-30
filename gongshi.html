@@ -8,64 +8,101 @@
 <meta name="theme-color" content="#1f8a4c">
 <style>
 :root {
-  --c-bg: #f3f6f4; --c-surface: #ffffff; --c-border: #e3ebe5; --c-border-strong: #d3ddd5;
+  --c-bg: #f2f6f3; --c-surface: #ffffff; --c-border: #e3ebe5; --c-border-strong: #d3ddd5;
   --c-text-1: #1a2e25; --c-text-2: #5a6e64; --c-text-3: #9aa9a1;
   --c-primary: #1f8a4c; --c-primary-2: #2aa55d; --c-primary-soft: #e6f4ec;
   --c-warn: #f57f17; --c-warn-soft: #fff8e1; --c-danger: #d93025; --c-danger-soft: #fdecea;
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
   --shadow-soft: 0 1px 3px rgba(20,40,30,.05), 0 0 1px rgba(20,40,30,.06);
-  --shadow-hover: 0 4px 14px rgba(31,138,76,.12), 0 0 1px rgba(20,40,30,.08);
+  --shadow-card: 0 2px 8px rgba(20,40,30,.06), 0 0 1px rgba(20,40,30,.08);
+  --shadow-hover: 0 10px 26px rgba(20,50,35,.14), 0 0 1px rgba(20,40,30,.1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--c-bg); }
 body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; color: var(--c-text-1); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 18px 16px 60px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+.view { display: none; }
+.view.on { display: block; animation: fadein .18s ease; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ===== 头部 ===== */
-header.top { background: linear-gradient(135deg, var(--c-primary-2), var(--c-primary)); color: #fff; border-radius: var(--r-lg); padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow-soft); }
-header.top .back { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; opacity: .92; margin-bottom: 10px; background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 12px; }
-header.top h1 { font-size: 21px; font-weight: 700; letter-spacing: .5px; }
-header.top .sub { font-size: 12px; opacity: .92; margin-top: 6px; }
-header.top .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
-header.top .st { background: rgba(255,255,255,.15); border-radius: 10px; padding: 6px 12px; font-size: 12px; }
-header.top .st b { font-size: 16px; margin-right: 4px; }
+header.top { background: linear-gradient(135deg, #2aa55d 0%, #1f8a4c 55%, #17693a 100%); color: #fff; border-radius: var(--r-xl); padding: 26px 26px 22px; margin-bottom: 16px; box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
+header.top::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); }
+header.top::before { content: ""; position: absolute; right: 60px; bottom: -80px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.06); }
+header.top .back { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; opacity: .92; margin-bottom: 12px; background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 12px; position: relative; z-index: 1; }
+header.top .back:hover { background: rgba(255,255,255,.24); }
+header.top h1 { font-size: 24px; font-weight: 700; letter-spacing: .5px; position: relative; z-index: 1; }
+header.top .sub { font-size: 12.5px; opacity: .92; margin-top: 8px; max-width: 760px; position: relative; z-index: 1; }
+header.top .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
+header.top .st { background: rgba(255,255,255,.15); border-radius: 10px; padding: 6px 13px; font-size: 12px; }
+header.top .st b { font-size: 17px; margin-right: 4px; }
 
-/* ===== 页签 ===== */
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.tabs button { border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text-2); font-size: 13px; padding: 7px 14px; border-radius: 14px; cursor: pointer; transition: all .15s; }
-.tabs button.on { background: var(--c-primary); border-color: var(--c-primary); color: #fff; font-weight: 600; }
+/* ===== 搜索 ===== */
+.searchbar { position: relative; margin-bottom: 20px; }
+.searchbar input { width: 100%; border: 1.5px solid var(--c-border-strong); border-radius: 14px; padding: 14px 46px 14px 46px; font-size: 15px; background: var(--c-surface); outline: none; box-shadow: var(--shadow-soft); transition: all .15s; }
+.searchbar input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 4px var(--c-primary-soft); }
+.searchbar .ico { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 17px; opacity: .55; pointer-events: none; }
+.searchbar .clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: var(--c-border); color: var(--c-text-2); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 13px; display: none; }
+.searchbar .clr.show { display: block; }
 
-/* ===== 工具条 ===== */
-.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-.toolbar input[type=text] { flex: 1; min-width: 200px; border: 1px solid var(--c-border-strong); border-radius: var(--r-sm); padding: 9px 12px; font-size: 14px; background: var(--c-surface); outline: none; }
-.toolbar input[type=text]:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-soft); }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.chips button { border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text-2); font-size: 12px; padding: 5px 11px; border-radius: 12px; cursor: pointer; }
-.chips button.on { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); font-weight: 600; }
-.count-line { font-size: 12px; color: var(--c-text-3); margin-bottom: 8px; }
+/* ===== 区块标题 ===== */
+.sec-h { display: flex; align-items: baseline; gap: 10px; margin: 4px 2px 12px; }
+.sec-h h2 { font-size: 17px; font-weight: 700; }
+.sec-h .tip { font-size: 12px; color: var(--c-text-3); }
 
-/* ===== 表格 ===== */
-.tscroll { overflow: auto; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); box-shadow: var(--shadow-soft); }
-table { border-collapse: collapse; width: 100%; min-width: 980px; }
-thead th { position: sticky; top: 0; z-index: 2; background: #1f6e43; color: #fff; font-size: 12.5px; font-weight: 600; text-align: left; padding: 10px 10px; white-space: nowrap; }
-tbody td { border-top: 1px solid var(--c-border); padding: 9px 10px; font-size: 13px; color: var(--c-text-2); vertical-align: top; }
-tbody tr { cursor: pointer; transition: background .12s; }
-tbody tr:hover { background: var(--c-primary-soft); }
-td.no { font-weight: 700; color: var(--c-primary); white-space: nowrap; width: 42px; text-align: center; }
-td.cat { white-space: nowrap; width: 118px; }
-td.name { font-weight: 600; color: var(--c-text-1); white-space: nowrap; width: 168px; }
-td.fx { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; color: #14532d; min-width: 260px; }
-td.use { min-width: 220px; }
-td.warn { min-width: 260px; font-size: 12px; color: #8a6d1a; background: #fffdf5; }
-td.act { width: 64px; text-align: center; white-space: nowrap; }
-td.act span { display: inline-block; background: var(--c-primary); color: #fff; font-size: 12px; padding: 4px 10px; border-radius: 12px; }
-.cat-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--c-primary-soft); color: var(--c-primary); border: 1px solid #bfe3cd; }
+/* ===== 模块卡片 ===== */
+.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.mod { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: 18px 18px 14px; cursor: pointer; position: relative; overflow: hidden; transition: transform .16s, box-shadow .16s, border-color .16s; box-shadow: var(--shadow-soft); }
+.mod::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--mc); }
+.mod:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--mc); }
+.mod .m-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.mod .m-ico { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--mc-soft); flex-shrink: 0; }
+.mod .m-name { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.mod .m-cnt { font-size: 12px; color: var(--mc); font-weight: 600; margin-top: 2px; }
+.mod .m-items { font-size: 12px; color: var(--c-text-2); line-height: 1.7; height: 41px; overflow: hidden; margin-bottom: 10px; }
+.mod .m-go { font-size: 12.5px; color: var(--mc); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.mod .m-go .arr { transition: transform .16s; }
+.mod:hover .m-go .arr { transform: translateX(4px); }
+
+/* 参考资料小卡 */
+.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.refcard { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: 16px 18px; cursor: pointer; display: flex; align-items: center; gap: 13px; transition: transform .16s, box-shadow .16s; box-shadow: var(--shadow-soft); }
+.refcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.refcard .r-ico { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; background: var(--c-primary-soft); flex-shrink: 0; }
+.refcard .r-name { font-size: 14.5px; font-weight: 700; }
+.refcard .r-sub { font-size: 12px; color: var(--c-text-3); margin-top: 1px; }
+.refcard .r-arr { margin-left: auto; color: var(--c-text-3); }
+
+/* ===== 分类详情页 ===== */
+.crumb { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; }
+.crumb a { color: var(--c-primary); font-weight: 600; cursor: pointer; background: var(--c-primary-soft); border: 1px solid #bfe3cd; padding: 5px 12px; border-radius: 12px; }
+.crumb a:hover { background: #d7eee1; }
+.crumb .sep { color: var(--c-text-3); }
+.crumb .cur { color: var(--c-text-2); font-weight: 600; }
+.cat-head { background: var(--c-surface); border: 1px solid var(--c-border); border-left: 5px solid var(--mc, var(--c-primary)); border-radius: var(--r-lg); padding: 16px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-soft); }
+.cat-head .c-ico { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--mc-soft, var(--c-primary-soft)); flex-shrink: 0; }
+.cat-head h2 { font-size: 18px; font-weight: 700; }
+.cat-head .c-sub { font-size: 12.5px; color: var(--c-text-2); margin-top: 2px; }
+
+/* ===== 公式卡片 ===== */
+.fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.fcard { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: 14px 16px; cursor: pointer; transition: transform .14s, box-shadow .14s, border-color .14s; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 6px; }
+.fcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--mc, var(--c-primary)); }
+.fcard .fc-top { display: flex; align-items: center; gap: 8px; }
+.fcard .fc-no { background: var(--mc-soft, var(--c-primary-soft)); color: var(--mc, var(--c-primary)); font-weight: 700; font-size: 11.5px; padding: 2px 9px; border-radius: 10px; }
+.fcard .fc-cat { font-size: 11.5px; color: var(--c-text-3); }
+.fcard .fc-name { font-size: 15px; font-weight: 700; }
+.fcard .fc-fx { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; color: #14532d; background: #f2f8f4; border-radius: 7px; padding: 7px 10px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fcard .fc-use { font-size: 12px; color: var(--c-text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fcard .fc-go { font-size: 12.5px; color: var(--mc, var(--c-primary)); font-weight: 600; margin-top: auto; padding-top: 4px; }
+.empty { text-align: center; color: var(--c-text-3); padding: 40px 0; font-size: 13px; }
 
 /* ===== 附表 ===== */
-table.ref { min-width: 640px; }
-table.ref td { cursor: default; }
-table.ref tr:hover { background: transparent; }
+.tscroll { overflow: auto; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); box-shadow: var(--shadow-soft); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+thead th { position: sticky; top: 0; z-index: 2; background: #1f6e43; color: #fff; font-size: 12.5px; font-weight: 600; text-align: left; padding: 10px 10px; white-space: nowrap; }
+tbody td { border-top: 1px solid var(--c-border); padding: 9px 10px; font-size: 13px; color: var(--c-text-2); vertical-align: top; }
 table.ref td.k { font-weight: 600; color: var(--c-text-1); white-space: nowrap; }
 table.ref td.num { font-family: Consolas, monospace; color: #14532d; white-space: nowrap; }
 tr.none-nrv td { background: var(--c-danger-soft); }
@@ -87,7 +124,6 @@ tr.none-nrv td { background: var(--c-danger-soft); }
 .fitem label .u { color: var(--c-text-3); }
 .fitem input, .fitem select { width: 100%; border: 1px solid var(--c-border-strong); border-radius: 7px; padding: 8px 10px; font-size: 14px; background: #fff; outline: none; }
 .fitem input:focus, .fitem select:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-soft); }
-.fitem .ro { background: var(--c-primary-soft); border-color: #bfe3cd; color: var(--c-primary); font-weight: 600; }
 .rows-box { border: 1px dashed var(--c-border-strong); border-radius: var(--r-sm); padding: 10px; margin-bottom: 10px; background: #fafcfa; }
 .rows-box .rhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .rows-box .rhead b { font-size: 12.5px; color: var(--c-text-2); }
@@ -109,15 +145,16 @@ tr.none-nrv td { background: var(--c-danger-soft); }
 .mfoot { margin-top: 14px; border-top: 1px dashed var(--c-border-strong); padding-top: 12px; font-size: 12.5px; color: var(--c-text-2); }
 .mfoot .t { font-weight: 600; color: var(--c-text-1); margin-bottom: 3px; }
 .mfoot .w { color: #8a6d1a; background: #fffdf5; border-radius: 6px; padding: 6px 10px; margin-top: 6px; }
-footer.foot { margin-top: 22px; font-size: 12px; color: var(--c-text-3); text-align: center; line-height: 1.8; }
+footer.foot { margin-top: 26px; font-size: 12px; color: var(--c-text-3); text-align: center; line-height: 1.8; }
 
 @media (max-width: 720px) {
   .wrap { padding: 10px 8px 40px; }
-  header.top { padding: 16px; }
-  header.top h1 { font-size: 18px; }
+  header.top { padding: 20px 18px 18px; border-radius: var(--r-lg); }
+  header.top h1 { font-size: 19px; }
+  .mods, .refs, .fcards { grid-template-columns: 1fr; }
   .modal { max-width: 100%; }
   .fgrid { grid-template-columns: 1fr 1fr; }
-  table { min-width: 860px; }
+  .searchbar input { padding: 12px 40px 12px 42px; font-size: 14px; }
 }
 </style>
 </head>
@@ -125,55 +162,68 @@ footer.foot { margin-top: 22px; font-size: 12px; color: var(--c-text-3); text-al
 <div class="wrap">
 <header class="top">
   <a class="back" href="./toolbox.html">← 返回工具箱</a>
-  <h1>🧮 食品人常用计算公式 · 54 个速查与计算</h1>
-  <div class="sub">数据源：《食品人常用54个计算公式》一起食安行 · 表1/附录A 取自 GB 28050-2025 官方标准原文（2027-03-16 实施） · 点击任意行打开计算器，填数即出结果</div>
+  <h1>🧮 食品人常用计算公式</h1>
+  <div class="sub">54 个实用公式分 9 大模块，点模块看公式、点公式打开计算器，填数即出结果。数据源：《食品人常用54个计算公式》一起食安行 · 表1/附录A 取自 GB 28050-2025 官方标准原文（2027-03-16 实施）</div>
   <div class="stats">
     <span class="st"><b id="stN">54</b>个公式</span>
-    <span class="st"><b id="stC">9</b>大分类</span>
+    <span class="st"><b id="stC">9</b>大模块</span>
     <span class="st"><b id="stT">42</b>项表1界限值/修约</span>
     <span class="st"><b id="stNrv">32</b>项 NRV</span>
   </div>
 </header>
 
-<div class="tabs" id="tabs">
-  <button class="on" data-t="main">📋 54 公式速查</button>
-  <button data-t="nrv">🥗 NRV 参考值</button>
-  <button data-t="t1">⚖️ 表1「0」界限值与修约间隔</button>
-  <button data-t="sym">🔤 参数符号解释</button>
+<!-- ========== 首页：模块卡片 ========== -->
+<div class="view on" id="view-home">
+  <div class="searchbar">
+    <span class="ico">🔍</span>
+    <input type="text" id="q" placeholder="搜索公式，如：NRV、稀释、得率、F0、合格率…">
+    <button class="clr" id="qClr" title="清空">✕</button>
+  </div>
+
+  <div id="home-normal">
+    <div class="sec-h"><h2>📦 公式模块</h2><span class="tip">点击模块查看该类全部公式</span></div>
+    <div class="mods" id="mods"></div>
+    <div class="sec-h"><h2>📚 参考速查</h2><span class="tip">GB 28050-2025 官方数据与符号说明</span></div>
+    <div class="refs" id="refs"></div>
+  </div>
+
+  <div id="home-search" style="display:none">
+    <div class="sec-h"><h2 id="sTitle">搜索结果</h2><span class="tip">点击公式卡片打开计算器</span></div>
+    <div class="fcards" id="sCards"></div>
+  </div>
 </div>
 
-<div id="pane-main">
-  <div class="toolbar"><input type="text" id="q" placeholder="🔍 搜索公式名称 / 公式 / 用途 / 提醒，如：NRV、稀释、得率、F0…"></div>
-  <div class="chips" id="chips"></div>
-  <div class="count-line" id="cnt"></div>
-  <div class="tscroll"><table>
-    <thead><tr><th>序号</th><th>分类</th><th>公式名称</th><th>计算公式</th><th>实际用途 / 输入说明</th><th>关键边界提醒</th><th></th></tr></thead>
-    <tbody id="tb"></tbody>
-  </table></div>
+<!-- ========== 分类详情页 ========== -->
+<div class="view" id="view-cat">
+  <div class="crumb"><a id="catBack">← 全部模块</a><span class="sep">/</span><span class="cur" id="catCrumb"></span></div>
+  <div class="cat-head" id="catHead"></div>
+  <div class="fcards" id="catCards"></div>
 </div>
 
-<div id="pane-nrv" style="display:none">
-  <div class="note-box">依据 <b>GB 28050-2025 附录A 表A.1</b>（官方标准原文）：能量及 31 种营养素 NRV。标准 2025-03-16 发布、<b>2027-03-16 实施</b>；实施前按适用阶段使用对应标准。NRV% 修约间隔为 1；<b>未规定 NRV 的营养成分不计算 NRV%</b>。</div>
-  <div class="tscroll"><table class="ref">
-    <thead><tr><th>营养成分</th><th>NRV 参考值</th><th>单位</th><th>说明</th></tr></thead>
-    <tbody id="tbNrv"></tbody>
-  </table></div>
-</div>
-
-<div id="pane-t1" style="display:none">
-  <div class="note-box">依据 <b>GB 28050-2025 表1</b>（官方标准原文）：能量和营养成分的名称和顺序、表达单位、修约间隔和「0」界限值。当每 100g 或 100mL 食品中能量或某营养成分含量<b>小于或等于</b>表1规定的「0」界限值时，应标示为「0」；含量标示值应为修约间隔的整数倍。</div>
-  <div class="tscroll"><table class="ref">
-    <thead><tr><th>能量和营养成分</th><th>表达单位</th><th>修约间隔</th><th>「0」界限值（每100g或100mL）</th></tr></thead>
-    <tbody id="tbT1"></tbody>
-  </table></div>
-</div>
-
-<div id="pane-sym" style="display:none">
-  <div class="note-box">公式中出现字母、上下标和单位时，先看本表，避免把符号当成默认常识。</div>
-  <div class="tscroll"><table class="ref">
-    <thead><tr><th>公式/场景</th><th>符号</th><th>代表含义</th><th>单位及使用说明</th></tr></thead>
-    <tbody id="tbSym"></tbody>
-  </table></div>
+<!-- ========== 参考表页 ========== -->
+<div class="view" id="view-ref">
+  <div class="crumb"><a id="refBack">← 全部模块</a><span class="sep">/</span><span class="cur" id="refCrumb"></span></div>
+  <div id="ref-nrv" style="display:none">
+    <div class="note-box">依据 <b>GB 28050-2025 附录A 表A.1</b>（官方标准原文）：能量及 31 种营养素 NRV。标准 2025-03-16 发布、<b>2027-03-16 实施</b>；实施前按适用阶段使用对应标准。NRV% 修约间隔为 1；<b>未规定 NRV 的营养成分不计算 NRV%</b>。</div>
+    <div class="tscroll"><table class="ref">
+      <thead><tr><th>营养成分</th><th>NRV 参考值</th><th>单位</th><th>说明</th></tr></thead>
+      <tbody id="tbNrv"></tbody>
+    </table></div>
+  </div>
+  <div id="ref-t1" style="display:none">
+    <div class="note-box">依据 <b>GB 28050-2025 表1</b>（官方标准原文）：能量和营养成分的名称和顺序、表达单位、修约间隔和「0」界限值。当每 100g 或 100mL 食品中能量或某营养成分含量<b>小于或等于</b>表1规定的「0」界限值时，应标示为「0」；含量标示值应为修约间隔的整数倍。</div>
+    <div class="tscroll"><table class="ref">
+      <thead><tr><th>能量和营养成分</th><th>表达单位</th><th>修约间隔</th><th>「0」界限值（每100g或100mL）</th></tr></thead>
+      <tbody id="tbT1"></tbody>
+    </table></div>
+  </div>
+  <div id="ref-sym" style="display:none">
+    <div class="note-box">公式中出现字母、上下标和单位时，先看本表，避免把符号当成默认常识。</div>
+    <div class="tscroll"><table class="ref">
+      <thead><tr><th>公式/场景</th><th>符号</th><th>代表含义</th><th>单位及使用说明</th></tr></thead>
+      <tbody id="tbSym"></tbody>
+    </table></div>
+  </div>
 </div>
 
 <footer class="foot">
@@ -195,7 +245,7 @@ footer.foot { margin-top: 22px; font-size: 12px; color: var(--c-text-3); text-al
   </div>
 </div></div>
 
-<script id="DATA" type="application/json">{"meta":{"title":"食品人常用计算公式速查与计算工具","source":"食品人常用54个计算公式_一起食安行(1).xlsx","std":"GB 28050-2025（表1/附录A 取自官方标准原文，2027-03-16 实施）","version":"V1","generated":"2026-11-30"},"formulas":[{"no":1,"cat":"营养标签与食品标签","name":"能量计算","formula":"蛋白质×17＋脂肪×37＋可利用碳水×17＋膳食纤维×8＋其他糖醇×对应供能系数","use":"根据营养成分数据估算能量，单位kJ/100g或100mL。","warn":"先明确碳水化合物是否已包含膳食纤维、糖醇；避免重复计能。具体系数按适用版GB 28050及配套问答执行。"},{"no":2,"cat":"营养标签与食品标签","name":"营养素NRV%","formula":"营养素标示值 ÷ 对应NRV × 100%","use":"计算蛋白质、脂肪、碳水化合物、钠等营养素NRV%。","warn":"按GB 28050-2025附录A选择NRV并统一单位；NRV%修约间隔为1；未规定NRV的营养成分不计算。"},{"no":3,"cat":"营养标签与食品标签","name":"营养成分单位换算","formula":"mg/100g ÷ 1000 = g/100g；g/100g × 1000 = mg/100g","use":"检测数据与营养标签单位换算。","warn":"先统一质量基准；100g与100mL不能直接互换，需有密度或检测依据。"},{"no":4,"cat":"营养标签与食品标签","name":"蛋白质含量计算","formula":"蛋白质含量 = 总氮量 × 适用蛋白质折算系数","use":"由总氮测定结果计算蛋白质。","warn":"折算系数随食品类别和适用方法变化，不可一律使用6.25；确认总氮结果单位和基准。"},{"no":5,"cat":"营养标签与食品标签","name":"长方体包装最大表面面积","formula":"最大侧面面积 = 长×宽、长×高、宽×高三者中的最大值","use":"计算长方体包装最大一个侧面的面积。","warn":"按GB 7718-2025附录C核对可印刷区域、封边等；一起 食安 行提醒该标准2027-03-16实施"},{"no":6,"cat":"营养标签与食品标签","name":"圆柱形包装最大表面面积","formula":"最大表面面积 = 高度×周长×40%","use":"计算圆柱形瓶、罐等包装最大表面面积。","warn":"按GB 7718-2025附录C；不含肩部、颈部、顶部和底部凸缘等规定不计入部分。"},{"no":7,"cat":"营养标签与食品标签","name":"其他形状包装最大表面面积","formula":"有明确最大平面：取最大平面面积；无明确平面：按标准规定的平铺总表面积×40%计算","use":"计算异形包装最大表面面积。","warn":"具体按GB 7718-2025附录C对应形状判定，不能把40%规则套用于所有包装。"},{"no":8,"cat":"营养标签与食品标签","name":"每份营养成分含量换算","formula":"每份含量 = 每100g（或100mL）含量 × 每份质量（或体积）÷100","use":"将每100g/100mL数据换算为每份含量；每份质量或体积必须在同一版面标示。","warn":"按GB 28050-2025第3.4条、附录B；每份NRV%也应按每份含量÷NRV×100%计算。"},{"no":9,"cat":"营养标签与食品标签","name":"饱和脂肪酸折算为饱和脂肪","formula":"饱和脂肪 ≈ 饱和脂肪酸含量 × 1.05","use":"营养成分表选择标示饱和脂肪酸时，先折算为饱和脂肪，再计算NRV%。","warn":"按GB 28050-2025官方问答示例折算；示例3.8g饱和脂肪酸折算为4.0g饱和脂肪。不要把折算前数值直接除以20g。"},{"no":10,"cat":"营养标签与食品标签","name":"NRV%计算与修约","formula":"NRV% = 营养成分含量标示值 ÷ 对应NRV ×100%；修约间隔为1","use":"计算能量及规定营养素的NRV%。","warn":"糖、胆固醇、反式脂肪酸等未规定NRV的项目不计算NRV%；饱和脂肪酸须先折算为饱和脂肪。"},{"no":11,"cat":"营养标签与食品标签","name":"营养成分“0”界限值判断","formula":"当每100g或100mL含量 ≤ 标准表1对应“0”界限值时，标示为0","use":"判断营养成分能否标示为0。","warn":"按GB 28050-2025表1逐项判断；每份标示也按每100g/100mL的界限值判断，一起 食安 行：不能用每份数值直接比较。"},{"no":12,"cat":"营养标签与食品标签","name":"营养成分标示值修约","formula":"标示值按GB 28050-2025表1对应修约间隔修约","use":"审核营养成分表数值的小数位及单位。","warn":"不同营养成分修约间隔不同；应统一采用GB/T 8170规则或四舍五入法，同一张表内保持一致。"},{"no":13,"cat":"营养标签与食品标签","name":"营养比较声称差异率","formula":"减少率(%)=(参考食品含量－本产品含量)÷参考食品含量×100%；增加率(%)=(本产品含量－参考食品含量)÷参考食品含量×100%","use":"核算“减少/增加”营养比较声称的差异幅度。","warn":"GB 28050-2025附录C规定比较声称通常需达到25%以上；参考食品数据来源、同类可比性及其他条件必须同时符合。"},{"no":14,"cat":"营养标签与食品标签","name":"钠与食盐当量换算","formula":"食盐当量(g)=钠(mg)×2.5÷1000；钠(mg)=食盐(g)×1000÷2.5","use":"把钠含量换算为食盐当量，便于企业内部分析或标签补充说明。","warn":"GB 28050-2025附录A规定2000mg钠相当于5g盐；食盐当量换算不代表产品实际添加食盐量。"},{"no":15,"cat":"营养标签与食品标签","name":"脂肪供能比","formula":"脂肪供能比(%)=脂肪(g)×37÷总能量(kJ)×100%","use":"核算营养声称中脂肪供能比限制条件。","warn":"用于GB 28050-2025附录C相关声称条件判断；能量与脂肪应采用同一计量基准。"},{"no":16,"cat":"生产日期与保质期","name":"保质期到期日","formula":"到期日 = 起算日期按保质期单位顺延；按适用起算口径确定是否调整","use":"根据生产日期和保质期计算到期日。","warn":"日、月、年保质期的日历算法不同；按适用标准问答和企业标示规则确定起算日，不能一律简单加天数。"},{"no":17,"cat":"生产日期与保质期","name":"剩余保质期天数","formula":"剩余天数 = 到期日－当前日期（是否含当天须统一）","use":"判断库存产品距离到期还有多少天。","warn":"企业应统一到期日当天是否计入；系统口径应保持一致。"},{"no":18,"cat":"生产日期与保质期","name":"剩余保质期率","formula":"剩余保质期率 = 剩余保质期天数 ÷ 总保质期天数 ×100%","use":"用于库存临期预警和渠道效期管理。","warn":"总天数按实际起算与到期规则计算；月保质期不能一律按30天折算。"},{"no":19,"cat":"生产日期与保质期","name":"已过保质期天数","formula":"已过天数 = 当前日期－到期日","use":"识别超过保质期的库存。","warn":"到期日当天是否计为过期须按企业系统口径统一；产品处置按法规和制度执行。"},{"no":20,"cat":"生产日期与保质期","name":"库存周转天数","formula":"库存周转天数 = 平均库存量 ÷ 日均出库量","use":"分析仓储库存周转速度。","warn":"平均库存量与日均出库量使用同一计量单位和统计周期。"},{"no":21,"cat":"消毒剂配置","name":"消毒液稀释与原液用量","formula":"C₁×V₁=C₂×V₂；V₁=C₂×V₂÷C₁；加水量≈V₂－V₁","use":"根据原液浓度、目标浓度和目标配制体积，计算原液量及补水量。","warn":"C₁/C₂浓度单位一致，V₁/V₂体积单位一致；实际操作建议加水后定容。按产品标签规定有效成分、作用时间和适用对象执行。"},{"no":22,"cat":"消毒剂配置","name":"有效成分质量","formula":"有效成分质量(mg)=目标浓度(mg/L)×目标体积(L)","use":"计算一桶工作液中理论有效成分质量。","warn":"目标浓度须为mg/L；若产品标示质量分数，需结合密度及有效成分含量换算。"},{"no":23,"cat":"消毒剂配置","name":"ppm质量浓度换算","formula":"1 ppm = 1 mg/kg；稀水溶液中可近似1 ppm≈1 mg/L","use":"理解消毒剂或检测结果中的ppm。","warn":"mg/kg与mg/L不是同一量纲；仅在密度约1 kg/L的稀水溶液中近似换算。"},{"no":24,"cat":"添加剂合规核算","name":"食品添加剂最大使用量核算","formula":"最大允许用量(g)=限量(mg/kg)×产品质量(kg)÷1000","use":"根据GB 2760对应食品类别的限量，核算一批产品的理论最大使用量。","warn":"先确认食品分类、添加剂功能、使用范围、限量单位及是否按最终产品计；不得忽略按生产需要适量使用、带入原则、复配及特殊规定。"},{"no":25,"cat":"添加剂合规核算","name":"复配食品添加剂单体含量","formula":"单体带入量 = 复配添加剂用量 × 单体质量占比","use":"已知复配添加剂投料量及某单体占比，计算单体实际带入量。","warn":"占比须为质量分数；确认供应商配方/规格及检测或证明资料，结果再按最终产品质量换算浓度。"},{"no":26,"cat":"添加剂合规核算","name":"原辅料添加剂累计带入量","formula":"总带入量 = Σ（各原料用量 × 该原料中添加剂含量）","use":"多种原料带入同一种添加剂时，核算累计带入量。","warn":"各项用量、含量单位必须统一；还要判断GB 2760带入原则及最终食品类别是否允许。"},{"no":27,"cat":"生产工艺与物料衡算","name":"质量分数","formula":"质量分数(%) = 溶质质量 ÷ 溶液总质量 ×100%","use":"计算盐水、糖水、调味液及配方中的质量浓度。","warn":"适用于质量分数；不能与体积分数、质量体积浓度混淆。"},{"no":28,"cat":"生产工艺与物料衡算","name":"目标盐水浓度反推加盐量","formula":"加盐量 = 目标盐水总质量 × 目标质量分数－原料中已带入的盐质量","use":"按目标质量分数配制盐水或调味液。","warn":"若原料/水已有盐分，应计入带入量；分母为最终溶液总质量，不是单纯加水量。"},{"no":29,"cat":"生产工艺与物料衡算","name":"配料占比","formula":"配料占比(%) = 某配料质量 ÷ 配方总质量 ×100%","use":"核算配方中各原料的质量占比。","warn":"分子、分母使用相同质量单位；预配溶液按实际投料质量计。"},{"no":30,"cat":"生产工艺与物料衡算","name":"单料投料量","formula":"单料投料量 = 目标批量 × 配料占比","use":"根据配方比例计算单一原料投料量。","warn":"配料占比以小数输入；若输入百分数，需先除以100。"},{"no":31,"cat":"生产工艺与物料衡算","name":"配方放大系数","formula":"放大系数 = 目标批量 ÷ 原配方批量","use":"将小试配方换算到中试或量产批次。","warn":"不代表工艺参数可同比放大；混合、传热、杀菌等需重新验证。"},{"no":32,"cat":"生产工艺与物料衡算","name":"理论加水量","formula":"理论加水量 = 目标配方总质量－其他原料投料总质量","use":"按配方总量反推补水量。","warn":"预配溶液带入的水、原料水分、蒸发损失及工艺损耗需纳入实际配方核算。"},{"no":33,"cat":"生产工艺与物料衡算","name":"物料平衡差异","formula":"差异 = 总投入－（合格品＋不合格品＋副产品＋损耗＋在制品净增加）","use":"核查投入产出是否平衡。","warn":"统计边界必须一致；在制品净增加=期末－期初，返工回流、外加水/辅料等应纳入。"},{"no":34,"cat":"生产工艺与物料衡算","name":"成品得率","formula":"成品得率(%) = 合格成品量 ÷ 投料量 ×100%","use":"核算生产得率。","warn":"统一批次、时间范围和质量单位；说明是否包含返工品。"},{"no":35,"cat":"生产工艺与物料衡算","name":"实际损耗率","formula":"实际损耗率(%) = 经物料平衡确认的实际损耗量 ÷ 投料量 ×100%","use":"统计真实工艺损耗。","warn":"一起 食安 行：不能简单用投料量减合格品量替代，否则会把不合格品、副产品和在制品变化混入。"},{"no":36,"cat":"生产工艺与物料衡算","name":"加工蒸发损失率","formula":"蒸发/加工损失率(%) =（加工前质量－加工后质量）÷加工前质量×100%","use":"计算蒸煮、浓缩、烘干等加工前后的质量变化。","warn":"该差值可能包含蒸发、滴漏、转移残留等，不一定全是水分蒸发；称量条件和工艺边界应一致。"},{"no":37,"cat":"生产工艺与物料衡算","name":"空隙率","formula":"空隙率(%) =（总体积－固体实际体积）÷总体积×100%","use":"用于粉体、颗粒或包装装填空隙分析。","warn":"先明确总体积、固体真体积或颗粒体积的测量方法；不同空隙率定义不可混用。"},{"no":38,"cat":"生产工艺与物料衡算","name":"容器装填率","formula":"装填率(%) = 实际装填体积 ÷ 容器有效容积 ×100%","use":"核对包装或容器装填情况。","warn":"分子分母同单位；有效容积和实际装填体积的测量口径需一致。"},{"no":39,"cat":"生产工艺与物料衡算","name":"净含量偏差率","formula":"偏差率(%) =（实际净含量－标注净含量）÷标注净含量×100%","use":"判断单件净含量相对标示量的偏差。","warn":"偏差率用于内部分析；定量包装商品是否合格，应按适用计量法规/规程的抽样方案、允许短缺量和平均实际含量要求判定。"},{"no":40,"cat":"生产工艺与物料衡算","name":"批次平均净含量","formula":"平均净含量 = Σ各件净含量 ÷ 抽样件数","use":"计算抽样产品的平均实际净含量。","warn":"平均值不能替代单件允许短缺量及抽样方案判定；去皮、称量设备和样本量应符合适用计量要求。"},{"no":41,"cat":"生产工艺与物料衡算","name":"解冻损失率","formula":"解冻损失率(%) =（解冻前质量－解冻后质量）÷解冻前质量×100%","use":"评价冷冻肉、水产品等解冻前后的质量损失。","warn":"统一沥水时间、解冻温度、包装状态和称量方法；避免把包装液或表面冰衣差异混入。"},{"no":42,"cat":"保质期与热加工","name":"Q₁₀温度系数","formula":"Q₁₀ = k(T+10) ÷ k(T)；加速换算常用：t₂=t₁×Q₁₀^((T₁－T₂)/10)","use":"根据温度变化估算反应速率或保质期变化。","warn":"仅适用于反应机理、品质指标和温度区间适配的模型；Q₁₀应有试验或可靠依据，不能直接套经验值。"},{"no":43,"cat":"保质期与热加工","name":"F₀值计算","formula":"F₀ = ∫10^((T(t)－121.1)/z)dt","use":"评价特定热力杀菌过程的等效致死量。","warn":"必须使用完整时间—温度数据及适用z值；不能用最高温度或单点温度代替积分。"},{"no":44,"cat":"检验检测与实验室","name":"总酸/可滴定酸计算框架","formula":"按方法标准：结果 =（滴定体积－空白体积）×滴定液浓度×反应换算系数 ÷ 试样量（再按单位换算）","use":"用于饮料、果汁、调味品等总酸或可滴定酸结果计算。","warn":"不是通用可直接套数公式；必须按具体方法确认空白、反应计量关系、酸的折算系数、稀释倍数和单位。"},{"no":45,"cat":"检验检测与实验室","name":"标准溶液配制称样量","formula":"m(g)=C(mol/L)×V(L)×M(g/mol)÷P","use":"根据目标物质的量浓度、体积、摩尔质量和试剂纯度计算称样量。","warn":"仅适用于以物质的量浓度表示的溶液；P用质量分数小数表示。容量瓶定容，注意试剂形态、结晶水及标准物质证书。"},{"no":46,"cat":"检验检测与实验室","name":"连续稀释倍数","formula":"总稀释倍数 = 各步稀释倍数连乘","use":"计算连续稀释后的总稀释倍数。","warn":"记录每一步稀释比例；稀释倍数与稀释因子（如10⁻¹）互为倒数。"},{"no":47,"cat":"检验检测与实验室","name":"菌落数简化估算","formula":"CFU/g(mL) = 菌落数 × 稀释倍数 ÷ 接种体积(mL)","use":"单一稀释度、特定计数条件下快速估算菌落数。","warn":"不替代GB 4789.2等方法中的平板选择、双平板均值、加权计算及修约规则。"},{"no":48,"cat":"检验检测与实验室","name":"微生物对数降低值","formula":"对数降低值 = log₁₀N₀－log₁₀Nₜ","use":"评价处理前后微生物数量降低程度。","warn":"前后菌数单位一致且均大于0；低于检出限时不能直接按0代入。"},{"no":49,"cat":"检验检测与实验室","name":"水分含量","formula":"水分(%) =（试样质量－干燥后质量）÷试样质量×100%","use":"按适用干燥失重法估算水分。","warn":"干燥失重不一定全部是水分，必须按产品适用检测标准选择方法。"},{"no":50,"cat":"检验检测与实验室","name":"灰分含量","formula":"灰分(%) = 灰分净质量 ÷ 试样质量×100%","use":"计算灰分含量。","warn":"灰分净质量需扣除坩埚质量；干基/湿基口径按方法标准。"},{"no":51,"cat":"检验检测与实验室","name":"平均值、标准差与CV","formula":"平均值=Σx/n；样本标准差s=√[Σ(x－平均值)²/(n－1)]；CV=s/平均值×100%","use":"分析检测数据的集中趋势与离散程度。","warn":"样本标准差至少需要2个数据；均值为0时CV无定义，比较前确认数据同方法同量纲。"},{"no":52,"cat":"质量管理与供应商评价","name":"合格率","formula":"合格率(%) = 合格数 ÷ 检验总数 ×100%","use":"统计来料、过程或成品合格情况。","warn":"批次、件数、样品数不可混用；统计口径应固定。"},{"no":53,"cat":"质量管理与供应商评价","name":"供应商加权评分","formula":"总分 = Σ（单项得分×对应权重）；权重合计=100%","use":"综合评价供应商质量、交付、整改等表现。","warn":"指标定义、评分尺度和权重由企业建立，不是法规统一要求。"},{"no":54,"cat":"冷链与仓储","name":"冷链温度超限累计时间","formula":"累计超限时长 = Σ（各超限区间结束时间－开始时间）","use":"统计运输、储存过程中温度超出设定范围的累计时长。","warn":"按监测频率识别连续超限区间；明确上限/下限、探头校准、缺失数据和报警延迟处理规则。"}],"table1":[["能量","千焦(kJ)",1,17,"kJ"],["蛋白质","克(g)",0.1,0.5,"g"],["脂肪","克(g)",0.1,0.5,"g"],["饱和脂肪(或饱和脂肪酸)","克(g)",0.1,0.1,"g"],["反式脂肪酸","克(g)",0.1,0.3,"g"],["单不饱和脂肪(或单不饱和脂肪酸)","克(g)",0.1,0.1,"g"],["多不饱和脂肪(或多不饱和脂肪酸)","克(g)",0.1,0.1,"g"],["n-3多不饱和脂肪酸(或ω-3多不饱和脂肪酸)","毫克(mg)",1,20,"mg"],["α-亚麻酸","毫克(mg)",1,5,"mg"],["二十碳五烯酸(EPA)","毫克(mg)",1,5,"mg"],["二十二碳六烯酸(DHA)","毫克(mg)",1,5,"mg"],["胆固醇","毫克(mg)",1,5,"mg"],["碳水化合物","克(g)",0.1,0.5,"g"],["糖","克(g)",0.1,0.5,"g"],["乳糖","克(g)",0.1,0.5,"g"],["膳食纤维[或可溶性膳食纤维、不溶性膳食纤维、膳食纤维(以单体成分计)]","克(g)",0.1,0.5,"g"],["钠","毫克(mg)",1,5,"mg"],["维生素A","微克视黄醇当量(μgRE)",1,10,"μgRE"],["维生素D","微克(μg)",0.1,0.1,"μg"],["维生素E","毫克α-生育酚当量(mgα-TE)",0.01,0.2,"mgα-TE"],["维生素K","微克(μg)",0.1,1.6,"μg"],["维生素B1(硫胺素)","毫克(mg)",0.01,0.03,"mg"],["维生素B2(核黄素)","毫克(mg)",0.01,0.03,"mg"],["维生素B6","毫克(mg)",0.01,0.03,"mg"],["维生素B12","微克(μg)",0.01,0.1,"μg"],["维生素C(抗坏血酸)","毫克(mg)",0.1,2.0,"mg"],["烟酸(烟酰胺)","毫克(mg)",0.1,0.3,"mg"],["叶酸","微克或微克叶酸当量(μg或μgDFE)",1,8,"μg"],["泛酸","毫克(mg)",0.01,0.1,"mg"],["生物素","微克(μg)",0.1,0.6,"μg"],["胆碱","毫克(mg)",0.1,9.0,"mg"],["钙","毫克(mg)",1,8,"mg"],["磷","毫克(mg)",1,14,"mg"],["钾","毫克(mg)",1,20,"mg"],["镁","毫克(mg)",1,3,"mg"],["铁","毫克(mg)",0.1,0.3,"mg"],["锌","毫克(mg)",0.01,0.1,"mg"],["碘","微克(μg)",0.1,3.0,"μg"],["硒","微克(μg)",0.1,1.0,"μg"],["铜","毫克(mg)",0.01,0.03,"mg"],["氟","毫克(mg)",0.01,0.02,"mg"],["锰","毫克(mg)",0.01,0.06,"mg"]],"nrv":[["能量",8400,"kJ","能量NRV；NRV%＝能量标示值÷8400×100%。能量相当于2000 kcal。"],["蛋白质",60,"g","NRV参考值。"],["脂肪",60,"g","NRV参考值。"],["饱和脂肪",20,"g","2025版使用“饱和脂肪”NRV；营养成分表标示饱和脂肪酸时，按标准及配套问答规定处理、折算。"],["碳水化合物",300,"g","碳水化合物NRV；糖没有独立NRV，不能用本数值计算糖NRV%。"],["膳食纤维",25,"g","以可溶性、不溶性膳食纤维或膳食纤维单体成分计标示时，均采用膳食纤维NRV。"],["维生素A",800,"μg RE",""],["维生素D",10,"μg","较2011版由5μg调整为10μg。"],["维生素E",14,"mg α-TE",""],["维生素K",80,"μg",""],["维生素B1",1.4,"mg",""],["维生素B2",1.4,"mg",""],["维生素B6",1.4,"mg",""],["维生素B12",2.4,"μg",""],["维生素C",100,"mg",""],["烟酸",14,"mg",""],["叶酸",400,"μg（或μg DFE）",""],["泛酸",5,"mg",""],["生物素",40,"μg","较2011版由30μg调整为40μg。"],["胆碱",500,"mg","较2011版由450mg调整为500mg。"],["钙",800,"mg",""],["磷",700,"mg",""],["钾",2000,"mg",""],["钠",2000,"mg","使用“盐”字描述钠含量时，2000mg钠相当于5g盐。"],["镁",300,"mg",""],["铁",15,"mg",""],["锌",11,"mg","较2011版由15mg调整为11mg。"],["碘",120,"μg","较2011版由150μg调整为120μg。"],["硒",60,"μg","较2011版由50μg调整为60μg。"],["铜",0.8,"mg","较2011版由1.5mg调整为0.8mg。"],["氟",1,"mg",""],["锰",3,"mg",""]],"nrv_none":[["糖","未规定NRV","—","无独立NRV；只标示含量，不计算NRV%。不要误用碳水化合物300g。"],["胆固醇","未规定NRV","—","GB 28050-2025已删除胆固醇NRV；不得沿用2011版≤300mg。"],["反式脂肪酸","未规定NRV","—","未规定NRV，不计算NRV%。"]],"nrv_src":[{"name":"能量","val":"8400","unit":"kJ","note":"能量NRV；NRV%＝能量标示值÷8400×100%。能量相当于2000 kcal。"},{"name":"蛋白质","val":"60","unit":"g","note":"NRV参考值。"},{"name":"脂肪","val":"60","unit":"g","note":"NRV参考值。"},{"name":"饱和脂肪","val":"20","unit":"g","note":"2025版使用“饱和脂肪”NRV；营养成分表标示饱和脂肪酸时，按标准及配套问答规定处理、折算。"},{"name":"碳水化合物","val":"300","unit":"g","note":"碳水化合物NRV；糖没有独立NRV，不能用本数值计算糖NRV%。"},{"name":"膳食纤维","val":"25","unit":"g","note":"以可溶性、不溶性膳食纤维或膳食纤维单体成分计标示时，均采用膳食纤维NRV。"},{"name":"维生素A","val":"800","unit":"μg RE","note":""},{"name":"维生素D","val":"10","unit":"μg","note":"较2011版由5μg调整为10μg。"},{"name":"维生素E","val":"14","unit":"mg α-TE","note":""},{"name":"维生素K","val":"80","unit":"μg","note":""},{"name":"维生素B1","val":"1.4","unit":"mg","note":""},{"name":"维生素B2","val":"1.4","unit":"mg","note":""},{"name":"维生素B6","val":"1.4","unit":"mg","note":""},{"name":"维生素B12","val":"2.4","unit":"μg","note":""},{"name":"维生素C","val":"100","unit":"mg","note":""},{"name":"烟酸","val":"14","unit":"mg","note":""},{"name":"叶酸","val":"400","unit":"μg（或μg DFE）","note":""},{"name":"泛酸","val":"5","unit":"mg","note":""},{"name":"生物素","val":"40","unit":"μg","note":"较2011版由30μg调整为40μg。"},{"name":"胆碱","val":"500","unit":"mg","note":"较2011版由450mg调整为500mg。"},{"name":"钙","val":"800","unit":"mg","note":""},{"name":"磷","val":"700","unit":"mg","note":""},{"name":"钾","val":"2000","unit":"mg","note":""},{"name":"钠","val":"2000","unit":"mg","note":"使用“盐”字描述钠含量时，2000mg钠相当于5g盐。"},{"name":"镁","val":"300","unit":"mg","note":""},{"name":"铁","val":"15","unit":"mg","note":""},{"name":"锌","val":"11","unit":"mg","note":"较2011版由15mg调整为11mg。"},{"name":"碘","val":"120","unit":"μg","note":"较2011版由150μg调整为120μg。"},{"name":"硒","val":"60","unit":"μg","note":"较2011版由50μg调整为60μg。"},{"name":"铜","val":"0.8","unit":"mg","note":"较2011版由1.5mg调整为0.8mg。"},{"name":"氟","val":"1","unit":"mg","note":""},{"name":"锰","val":"3","unit":"mg","note":""},{"name":"糖","val":"未规定NRV","unit":"—","note":"无独立NRV；只标示含量，不计算NRV%。不要误用碳水化合物300g。"},{"name":"胆固醇","val":"未规定NRV","unit":"—","note":"GB 28050-2025已删除胆固醇NRV；不得沿用2011版≤300mg。"},{"name":"反式脂肪酸","val":"未规定NRV","unit":"—","note":"未规定NRV，不计算NRV%。"}],"symbols":[{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"C₁","mean":"原液浓度","note":"原液中有效成分的浓度；与C₂使用同一单位，如mg/L。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"V₁","mean":"需要取用的原液体积","note":"按计算得到的原液体积；与V₂使用同一体积单位，如L或mL。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"C₂","mean":"目标工作液浓度","note":"希望配置得到的消毒液浓度；必须与C₁采用同一有效成分口径和浓度单位。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"V₂","mean":"目标工作液总体积","note":"最终需要配置的消毒液体积；不是加水量。"},{"scene":"消毒液稀释","sym":"C₁V₁","mean":"原液带入的有效成分量（按浓度×体积表示）","note":"在浓度单位和体积单位一致时，两边量纲相同；不代表可以混用质量分数与mg/L。"},{"scene":"营养标签NRV%","sym":"X","mean":"食品中某营养素/能量的含量标示值","note":"使用营养成分表中的标示值，单位须与NRV对应。"},{"scene":"营养标签NRV%","sym":"NRV","mean":"该营养素的营养素参考值","note":"从适用版本GB 28050附录A查取；例如蛋白质60g、碳水化合物300g、钠2000mg（2011版）。"},{"scene":"营养标签NRV%","sym":"NRV%","mean":"营养素参考值百分比","note":"X÷NRV×100%；未规定NRV的糖等营养成分不计算NRV%。"},{"scene":"能量计算","sym":"17 kJ/g","mean":"蛋白质/碳水化合物能量换算系数","note":"按适用标准及问答；输入量单位为g。"},{"scene":"能量计算","sym":"37 kJ/g","mean":"脂肪能量换算系数","note":"输入量单位为g。"},{"scene":"能量计算","sym":"8 kJ/g","mean":"膳食纤维能量换算系数","note":"当营养成分表标示膳食纤维时，按GB 28050-2025问答计算。"},{"scene":"能量计算","sym":"0 / 10 kJ/g","mean":"赤藓糖醇/其他糖醇建议能量系数","note":"依据国家卫健委GB 28050-2025问答；糖醇已纳入碳水计算时应避免重复计能。"},{"scene":"物料衡算","sym":"投入量","mean":"统计边界内进入工序/批次的物料总量","note":"需包含外加水、辅料等实际投入，并明确返工料口径。"}]}</script>
+<script id="DATA" type="application/json">{"meta":{"title":"食品人常用计算公式速查与计算工具","source":"食品人常用54个计算公式_一起食安行(1).xlsx","std":"GB 28050-2025（表1/附录A 取自官方标准原文，2027-03-16 实施）","version":"V2","generated":"2026-11-30"},"formulas":[{"no":1,"cat":"营养标签与食品标签","name":"能量计算","formula":"蛋白质×17＋脂肪×37＋可利用碳水×17＋膳食纤维×8＋其他糖醇×对应供能系数","use":"根据营养成分数据估算能量，单位kJ/100g或100mL。","warn":"先明确碳水化合物是否已包含膳食纤维、糖醇；避免重复计能。具体系数按适用版GB 28050及配套问答执行。"},{"no":2,"cat":"营养标签与食品标签","name":"营养素NRV%","formula":"营养素标示值 ÷ 对应NRV × 100%","use":"计算蛋白质、脂肪、碳水化合物、钠等营养素NRV%。","warn":"按GB 28050-2025附录A选择NRV并统一单位；NRV%修约间隔为1；未规定NRV的营养成分不计算。"},{"no":3,"cat":"营养标签与食品标签","name":"营养成分单位换算","formula":"mg/100g ÷ 1000 = g/100g；g/100g × 1000 = mg/100g","use":"检测数据与营养标签单位换算。","warn":"先统一质量基准；100g与100mL不能直接互换，需有密度或检测依据。"},{"no":4,"cat":"营养标签与食品标签","name":"蛋白质含量计算","formula":"蛋白质含量 = 总氮量 × 适用蛋白质折算系数","use":"由总氮测定结果计算蛋白质。","warn":"折算系数随食品类别和适用方法变化，不可一律使用6.25；确认总氮结果单位和基准。"},{"no":5,"cat":"营养标签与食品标签","name":"长方体包装最大表面面积","formula":"最大侧面面积 = 长×宽、长×高、宽×高三者中的最大值","use":"计算长方体包装最大一个侧面的面积。","warn":"按GB 7718-2025附录C核对可印刷区域、封边等；一起 食安 行提醒该标准2027-03-16实施"},{"no":6,"cat":"营养标签与食品标签","name":"圆柱形包装最大表面面积","formula":"最大表面面积 = 高度×周长×40%","use":"计算圆柱形瓶、罐等包装最大表面面积。","warn":"按GB 7718-2025附录C；不含肩部、颈部、顶部和底部凸缘等规定不计入部分。"},{"no":7,"cat":"营养标签与食品标签","name":"其他形状包装最大表面面积","formula":"有明确最大平面：取最大平面面积；无明确平面：按标准规定的平铺总表面积×40%计算","use":"计算异形包装最大表面面积。","warn":"具体按GB 7718-2025附录C对应形状判定，不能把40%规则套用于所有包装。"},{"no":8,"cat":"营养标签与食品标签","name":"每份营养成分含量换算","formula":"每份含量 = 每100g（或100mL）含量 × 每份质量（或体积）÷100","use":"将每100g/100mL数据换算为每份含量；每份质量或体积必须在同一版面标示。","warn":"按GB 28050-2025第3.4条、附录B；每份NRV%也应按每份含量÷NRV×100%计算。"},{"no":9,"cat":"营养标签与食品标签","name":"饱和脂肪酸折算为饱和脂肪","formula":"饱和脂肪 ≈ 饱和脂肪酸含量 × 1.05","use":"营养成分表选择标示饱和脂肪酸时，先折算为饱和脂肪，再计算NRV%。","warn":"按GB 28050-2025官方问答示例折算；示例3.8g饱和脂肪酸折算为4.0g饱和脂肪。不要把折算前数值直接除以20g。"},{"no":10,"cat":"营养标签与食品标签","name":"NRV%计算与修约","formula":"NRV% = 营养成分含量标示值 ÷ 对应NRV ×100%；修约间隔为1","use":"计算能量及规定营养素的NRV%。","warn":"糖、胆固醇、反式脂肪酸等未规定NRV的项目不计算NRV%；饱和脂肪酸须先折算为饱和脂肪。"},{"no":11,"cat":"营养标签与食品标签","name":"营养成分“0”界限值判断","formula":"当每100g或100mL含量 ≤ 标准表1对应“0”界限值时，标示为0","use":"判断营养成分能否标示为0。","warn":"按GB 28050-2025表1逐项判断；每份标示也按每100g/100mL的界限值判断，一起 食安 行：不能用每份数值直接比较。"},{"no":12,"cat":"营养标签与食品标签","name":"营养成分标示值修约","formula":"标示值按GB 28050-2025表1对应修约间隔修约","use":"审核营养成分表数值的小数位及单位。","warn":"不同营养成分修约间隔不同；应统一采用GB/T 8170规则或四舍五入法，同一张表内保持一致。"},{"no":13,"cat":"营养标签与食品标签","name":"营养比较声称差异率","formula":"减少率(%)=(参考食品含量－本产品含量)÷参考食品含量×100%；增加率(%)=(本产品含量－参考食品含量)÷参考食品含量×100%","use":"核算“减少/增加”营养比较声称的差异幅度。","warn":"GB 28050-2025附录C规定比较声称通常需达到25%以上；参考食品数据来源、同类可比性及其他条件必须同时符合。"},{"no":14,"cat":"营养标签与食品标签","name":"钠与食盐当量换算","formula":"食盐当量(g)=钠(mg)×2.5÷1000；钠(mg)=食盐(g)×1000÷2.5","use":"把钠含量换算为食盐当量，便于企业内部分析或标签补充说明。","warn":"GB 28050-2025附录A规定2000mg钠相当于5g盐；食盐当量换算不代表产品实际添加食盐量。"},{"no":15,"cat":"营养标签与食品标签","name":"脂肪供能比","formula":"脂肪供能比(%)=脂肪(g)×37÷总能量(kJ)×100%","use":"核算营养声称中脂肪供能比限制条件。","warn":"用于GB 28050-2025附录C相关声称条件判断；能量与脂肪应采用同一计量基准。"},{"no":16,"cat":"生产日期与保质期","name":"保质期到期日","formula":"到期日 = 起算日期按保质期单位顺延；按适用起算口径确定是否调整","use":"根据生产日期和保质期计算到期日。","warn":"日、月、年保质期的日历算法不同；按适用标准问答和企业标示规则确定起算日，不能一律简单加天数。"},{"no":17,"cat":"生产日期与保质期","name":"剩余保质期天数","formula":"剩余天数 = 到期日－当前日期（是否含当天须统一）","use":"判断库存产品距离到期还有多少天。","warn":"企业应统一到期日当天是否计入；系统口径应保持一致。"},{"no":18,"cat":"生产日期与保质期","name":"剩余保质期率","formula":"剩余保质期率 = 剩余保质期天数 ÷ 总保质期天数 ×100%","use":"用于库存临期预警和渠道效期管理。","warn":"总天数按实际起算与到期规则计算；月保质期不能一律按30天折算。"},{"no":19,"cat":"生产日期与保质期","name":"已过保质期天数","formula":"已过天数 = 当前日期－到期日","use":"识别超过保质期的库存。","warn":"到期日当天是否计为过期须按企业系统口径统一；产品处置按法规和制度执行。"},{"no":20,"cat":"生产日期与保质期","name":"库存周转天数","formula":"库存周转天数 = 平均库存量 ÷ 日均出库量","use":"分析仓储库存周转速度。","warn":"平均库存量与日均出库量使用同一计量单位和统计周期。"},{"no":21,"cat":"消毒剂配置","name":"消毒液稀释与原液用量","formula":"C₁×V₁=C₂×V₂；V₁=C₂×V₂÷C₁；加水量≈V₂－V₁","use":"根据原液浓度、目标浓度和目标配制体积，计算原液量及补水量。","warn":"C₁/C₂浓度单位一致，V₁/V₂体积单位一致；实际操作建议加水后定容。按产品标签规定有效成分、作用时间和适用对象执行。"},{"no":22,"cat":"消毒剂配置","name":"有效成分质量","formula":"有效成分质量(mg)=目标浓度(mg/L)×目标体积(L)","use":"计算一桶工作液中理论有效成分质量。","warn":"目标浓度须为mg/L；若产品标示质量分数，需结合密度及有效成分含量换算。"},{"no":23,"cat":"消毒剂配置","name":"ppm质量浓度换算","formula":"1 ppm = 1 mg/kg；稀水溶液中可近似1 ppm≈1 mg/L","use":"理解消毒剂或检测结果中的ppm。","warn":"mg/kg与mg/L不是同一量纲；仅在密度约1 kg/L的稀水溶液中近似换算。"},{"no":24,"cat":"添加剂合规核算","name":"食品添加剂最大使用量核算","formula":"最大允许用量(g)=限量(mg/kg)×产品质量(kg)÷1000","use":"根据GB 2760对应食品类别的限量，核算一批产品的理论最大使用量。","warn":"先确认食品分类、添加剂功能、使用范围、限量单位及是否按最终产品计；不得忽略按生产需要适量使用、带入原则、复配及特殊规定。"},{"no":25,"cat":"添加剂合规核算","name":"复配食品添加剂单体含量","formula":"单体带入量 = 复配添加剂用量 × 单体质量占比","use":"已知复配添加剂投料量及某单体占比，计算单体实际带入量。","warn":"占比须为质量分数；确认供应商配方/规格及检测或证明资料，结果再按最终产品质量换算浓度。"},{"no":26,"cat":"添加剂合规核算","name":"原辅料添加剂累计带入量","formula":"总带入量 = Σ（各原料用量 × 该原料中添加剂含量）","use":"多种原料带入同一种添加剂时，核算累计带入量。","warn":"各项用量、含量单位必须统一；还要判断GB 2760带入原则及最终食品类别是否允许。"},{"no":27,"cat":"生产工艺与物料衡算","name":"质量分数","formula":"质量分数(%) = 溶质质量 ÷ 溶液总质量 ×100%","use":"计算盐水、糖水、调味液及配方中的质量浓度。","warn":"适用于质量分数；不能与体积分数、质量体积浓度混淆。"},{"no":28,"cat":"生产工艺与物料衡算","name":"目标盐水浓度反推加盐量","formula":"加盐量 = 目标盐水总质量 × 目标质量分数－原料中已带入的盐质量","use":"按目标质量分数配制盐水或调味液。","warn":"若原料/水已有盐分，应计入带入量；分母为最终溶液总质量，不是单纯加水量。"},{"no":29,"cat":"生产工艺与物料衡算","name":"配料占比","formula":"配料占比(%) = 某配料质量 ÷ 配方总质量 ×100%","use":"核算配方中各原料的质量占比。","warn":"分子、分母使用相同质量单位；预配溶液按实际投料质量计。"},{"no":30,"cat":"生产工艺与物料衡算","name":"单料投料量","formula":"单料投料量 = 目标批量 × 配料占比","use":"根据配方比例计算单一原料投料量。","warn":"配料占比以小数输入；若输入百分数，需先除以100。"},{"no":31,"cat":"生产工艺与物料衡算","name":"配方放大系数","formula":"放大系数 = 目标批量 ÷ 原配方批量","use":"将小试配方换算到中试或量产批次。","warn":"不代表工艺参数可同比放大；混合、传热、杀菌等需重新验证。"},{"no":32,"cat":"生产工艺与物料衡算","name":"理论加水量","formula":"理论加水量 = 目标配方总质量－其他原料投料总质量","use":"按配方总量反推补水量。","warn":"预配溶液带入的水、原料水分、蒸发损失及工艺损耗需纳入实际配方核算。"},{"no":33,"cat":"生产工艺与物料衡算","name":"物料平衡差异","formula":"差异 = 总投入－（合格品＋不合格品＋副产品＋损耗＋在制品净增加）","use":"核查投入产出是否平衡。","warn":"统计边界必须一致；在制品净增加=期末－期初，返工回流、外加水/辅料等应纳入。"},{"no":34,"cat":"生产工艺与物料衡算","name":"成品得率","formula":"成品得率(%) = 合格成品量 ÷ 投料量 ×100%","use":"核算生产得率。","warn":"统一批次、时间范围和质量单位；说明是否包含返工品。"},{"no":35,"cat":"生产工艺与物料衡算","name":"实际损耗率","formula":"实际损耗率(%) = 经物料平衡确认的实际损耗量 ÷ 投料量 ×100%","use":"统计真实工艺损耗。","warn":"一起 食安 行：不能简单用投料量减合格品量替代，否则会把不合格品、副产品和在制品变化混入。"},{"no":36,"cat":"生产工艺与物料衡算","name":"加工蒸发损失率","formula":"蒸发/加工损失率(%) =（加工前质量－加工后质量）÷加工前质量×100%","use":"计算蒸煮、浓缩、烘干等加工前后的质量变化。","warn":"该差值可能包含蒸发、滴漏、转移残留等，不一定全是水分蒸发；称量条件和工艺边界应一致。"},{"no":37,"cat":"生产工艺与物料衡算","name":"空隙率","formula":"空隙率(%) =（总体积－固体实际体积）÷总体积×100%","use":"用于粉体、颗粒或包装装填空隙分析。","warn":"先明确总体积、固体真体积或颗粒体积的测量方法；不同空隙率定义不可混用。"},{"no":38,"cat":"生产工艺与物料衡算","name":"容器装填率","formula":"装填率(%) = 实际装填体积 ÷ 容器有效容积 ×100%","use":"核对包装或容器装填情况。","warn":"分子分母同单位；有效容积和实际装填体积的测量口径需一致。"},{"no":39,"cat":"生产工艺与物料衡算","name":"净含量偏差率","formula":"偏差率(%) =（实际净含量－标注净含量）÷标注净含量×100%","use":"判断单件净含量相对标示量的偏差。","warn":"偏差率用于内部分析；定量包装商品是否合格，应按适用计量法规/规程的抽样方案、允许短缺量和平均实际含量要求判定。"},{"no":40,"cat":"生产工艺与物料衡算","name":"批次平均净含量","formula":"平均净含量 = Σ各件净含量 ÷ 抽样件数","use":"计算抽样产品的平均实际净含量。","warn":"平均值不能替代单件允许短缺量及抽样方案判定；去皮、称量设备和样本量应符合适用计量要求。"},{"no":41,"cat":"生产工艺与物料衡算","name":"解冻损失率","formula":"解冻损失率(%) =（解冻前质量－解冻后质量）÷解冻前质量×100%","use":"评价冷冻肉、水产品等解冻前后的质量损失。","warn":"统一沥水时间、解冻温度、包装状态和称量方法；避免把包装液或表面冰衣差异混入。"},{"no":42,"cat":"保质期与热加工","name":"Q₁₀温度系数","formula":"Q₁₀ = k(T+10) ÷ k(T)；加速换算常用：t₂=t₁×Q₁₀^((T₁－T₂)/10)","use":"根据温度变化估算反应速率或保质期变化。","warn":"仅适用于反应机理、品质指标和温度区间适配的模型；Q₁₀应有试验或可靠依据，不能直接套经验值。"},{"no":43,"cat":"保质期与热加工","name":"F₀值计算","formula":"F₀ = ∫10^((T(t)－121.1)/z)dt","use":"评价特定热力杀菌过程的等效致死量。","warn":"必须使用完整时间—温度数据及适用z值；不能用最高温度或单点温度代替积分。"},{"no":44,"cat":"检验检测与实验室","name":"总酸/可滴定酸计算框架","formula":"按方法标准：结果 =（滴定体积－空白体积）×滴定液浓度×反应换算系数 ÷ 试样量（再按单位换算）","use":"用于饮料、果汁、调味品等总酸或可滴定酸结果计算。","warn":"不是通用可直接套数公式；必须按具体方法确认空白、反应计量关系、酸的折算系数、稀释倍数和单位。"},{"no":45,"cat":"检验检测与实验室","name":"标准溶液配制称样量","formula":"m(g)=C(mol/L)×V(L)×M(g/mol)÷P","use":"根据目标物质的量浓度、体积、摩尔质量和试剂纯度计算称样量。","warn":"仅适用于以物质的量浓度表示的溶液；P用质量分数小数表示。容量瓶定容，注意试剂形态、结晶水及标准物质证书。"},{"no":46,"cat":"检验检测与实验室","name":"连续稀释倍数","formula":"总稀释倍数 = 各步稀释倍数连乘","use":"计算连续稀释后的总稀释倍数。","warn":"记录每一步稀释比例；稀释倍数与稀释因子（如10⁻¹）互为倒数。"},{"no":47,"cat":"检验检测与实验室","name":"菌落数简化估算","formula":"CFU/g(mL) = 菌落数 × 稀释倍数 ÷ 接种体积(mL)","use":"单一稀释度、特定计数条件下快速估算菌落数。","warn":"不替代GB 4789.2等方法中的平板选择、双平板均值、加权计算及修约规则。"},{"no":48,"cat":"检验检测与实验室","name":"微生物对数降低值","formula":"对数降低值 = log₁₀N₀－log₁₀Nₜ","use":"评价处理前后微生物数量降低程度。","warn":"前后菌数单位一致且均大于0；低于检出限时不能直接按0代入。"},{"no":49,"cat":"检验检测与实验室","name":"水分含量","formula":"水分(%) =（试样质量－干燥后质量）÷试样质量×100%","use":"按适用干燥失重法估算水分。","warn":"干燥失重不一定全部是水分，必须按产品适用检测标准选择方法。"},{"no":50,"cat":"检验检测与实验室","name":"灰分含量","formula":"灰分(%) = 灰分净质量 ÷ 试样质量×100%","use":"计算灰分含量。","warn":"灰分净质量需扣除坩埚质量；干基/湿基口径按方法标准。"},{"no":51,"cat":"检验检测与实验室","name":"平均值、标准差与CV","formula":"平均值=Σx/n；样本标准差s=√[Σ(x－平均值)²/(n－1)]；CV=s/平均值×100%","use":"分析检测数据的集中趋势与离散程度。","warn":"样本标准差至少需要2个数据；均值为0时CV无定义，比较前确认数据同方法同量纲。"},{"no":52,"cat":"质量管理与供应商评价","name":"合格率","formula":"合格率(%) = 合格数 ÷ 检验总数 ×100%","use":"统计来料、过程或成品合格情况。","warn":"批次、件数、样品数不可混用；统计口径应固定。"},{"no":53,"cat":"质量管理与供应商评价","name":"供应商加权评分","formula":"总分 = Σ（单项得分×对应权重）；权重合计=100%","use":"综合评价供应商质量、交付、整改等表现。","warn":"指标定义、评分尺度和权重由企业建立，不是法规统一要求。"},{"no":54,"cat":"冷链与仓储","name":"冷链温度超限累计时间","formula":"累计超限时长 = Σ（各超限区间结束时间－开始时间）","use":"统计运输、储存过程中温度超出设定范围的累计时长。","warn":"按监测频率识别连续超限区间；明确上限/下限、探头校准、缺失数据和报警延迟处理规则。"}],"table1":[["能量","千焦(kJ)",1,17,"kJ"],["蛋白质","克(g)",0.1,0.5,"g"],["脂肪","克(g)",0.1,0.5,"g"],["饱和脂肪(或饱和脂肪酸)","克(g)",0.1,0.1,"g"],["反式脂肪酸","克(g)",0.1,0.3,"g"],["单不饱和脂肪(或单不饱和脂肪酸)","克(g)",0.1,0.1,"g"],["多不饱和脂肪(或多不饱和脂肪酸)","克(g)",0.1,0.1,"g"],["n-3多不饱和脂肪酸(或ω-3多不饱和脂肪酸)","毫克(mg)",1,20,"mg"],["α-亚麻酸","毫克(mg)",1,5,"mg"],["二十碳五烯酸(EPA)","毫克(mg)",1,5,"mg"],["二十二碳六烯酸(DHA)","毫克(mg)",1,5,"mg"],["胆固醇","毫克(mg)",1,5,"mg"],["碳水化合物","克(g)",0.1,0.5,"g"],["糖","克(g)",0.1,0.5,"g"],["乳糖","克(g)",0.1,0.5,"g"],["膳食纤维[或可溶性膳食纤维、不溶性膳食纤维、膳食纤维(以单体成分计)]","克(g)",0.1,0.5,"g"],["钠","毫克(mg)",1,5,"mg"],["维生素A","微克视黄醇当量(μgRE)",1,10,"μgRE"],["维生素D","微克(μg)",0.1,0.1,"μg"],["维生素E","毫克α-生育酚当量(mgα-TE)",0.01,0.2,"mgα-TE"],["维生素K","微克(μg)",0.1,1.6,"μg"],["维生素B1(硫胺素)","毫克(mg)",0.01,0.03,"mg"],["维生素B2(核黄素)","毫克(mg)",0.01,0.03,"mg"],["维生素B6","毫克(mg)",0.01,0.03,"mg"],["维生素B12","微克(μg)",0.01,0.1,"μg"],["维生素C(抗坏血酸)","毫克(mg)",0.1,2.0,"mg"],["烟酸(烟酰胺)","毫克(mg)",0.1,0.3,"mg"],["叶酸","微克或微克叶酸当量(μg或μgDFE)",1,8,"μg"],["泛酸","毫克(mg)",0.01,0.1,"mg"],["生物素","微克(μg)",0.1,0.6,"μg"],["胆碱","毫克(mg)",0.1,9.0,"mg"],["钙","毫克(mg)",1,8,"mg"],["磷","毫克(mg)",1,14,"mg"],["钾","毫克(mg)",1,20,"mg"],["镁","毫克(mg)",1,3,"mg"],["铁","毫克(mg)",0.1,0.3,"mg"],["锌","毫克(mg)",0.01,0.1,"mg"],["碘","微克(μg)",0.1,3.0,"μg"],["硒","微克(μg)",0.1,1.0,"μg"],["铜","毫克(mg)",0.01,0.03,"mg"],["氟","毫克(mg)",0.01,0.02,"mg"],["锰","毫克(mg)",0.01,0.06,"mg"]],"nrv":[["能量",8400,"kJ","能量NRV；NRV%＝能量标示值÷8400×100%。能量相当于2000 kcal。"],["蛋白质",60,"g","NRV参考值。"],["脂肪",60,"g","NRV参考值。"],["饱和脂肪",20,"g","2025版使用“饱和脂肪”NRV；营养成分表标示饱和脂肪酸时，按标准及配套问答规定处理、折算。"],["碳水化合物",300,"g","碳水化合物NRV；糖没有独立NRV，不能用本数值计算糖NRV%。"],["膳食纤维",25,"g","以可溶性、不溶性膳食纤维或膳食纤维单体成分计标示时，均采用膳食纤维NRV。"],["维生素A",800,"μg RE",""],["维生素D",10,"μg","较2011版由5μg调整为10μg。"],["维生素E",14,"mg α-TE",""],["维生素K",80,"μg",""],["维生素B1",1.4,"mg",""],["维生素B2",1.4,"mg",""],["维生素B6",1.4,"mg",""],["维生素B12",2.4,"μg",""],["维生素C",100,"mg",""],["烟酸",14,"mg",""],["叶酸",400,"μg（或μg DFE）",""],["泛酸",5,"mg",""],["生物素",40,"μg","较2011版由30μg调整为40μg。"],["胆碱",500,"mg","较2011版由450mg调整为500mg。"],["钙",800,"mg",""],["磷",700,"mg",""],["钾",2000,"mg",""],["钠",2000,"mg","使用“盐”字描述钠含量时，2000mg钠相当于5g盐。"],["镁",300,"mg",""],["铁",15,"mg",""],["锌",11,"mg","较2011版由15mg调整为11mg。"],["碘",120,"μg","较2011版由150μg调整为120μg。"],["硒",60,"μg","较2011版由50μg调整为60μg。"],["铜",0.8,"mg","较2011版由1.5mg调整为0.8mg。"],["氟",1,"mg",""],["锰",3,"mg",""]],"nrv_none":[["糖","未规定NRV","—","无独立NRV；只标示含量，不计算NRV%。不要误用碳水化合物300g。"],["胆固醇","未规定NRV","—","GB 28050-2025已删除胆固醇NRV；不得沿用2011版≤300mg。"],["反式脂肪酸","未规定NRV","—","未规定NRV，不计算NRV%。"]],"nrv_src":[{"name":"能量","val":"8400","unit":"kJ","note":"能量NRV；NRV%＝能量标示值÷8400×100%。能量相当于2000 kcal。"},{"name":"蛋白质","val":"60","unit":"g","note":"NRV参考值。"},{"name":"脂肪","val":"60","unit":"g","note":"NRV参考值。"},{"name":"饱和脂肪","val":"20","unit":"g","note":"2025版使用“饱和脂肪”NRV；营养成分表标示饱和脂肪酸时，按标准及配套问答规定处理、折算。"},{"name":"碳水化合物","val":"300","unit":"g","note":"碳水化合物NRV；糖没有独立NRV，不能用本数值计算糖NRV%。"},{"name":"膳食纤维","val":"25","unit":"g","note":"以可溶性、不溶性膳食纤维或膳食纤维单体成分计标示时，均采用膳食纤维NRV。"},{"name":"维生素A","val":"800","unit":"μg RE","note":""},{"name":"维生素D","val":"10","unit":"μg","note":"较2011版由5μg调整为10μg。"},{"name":"维生素E","val":"14","unit":"mg α-TE","note":""},{"name":"维生素K","val":"80","unit":"μg","note":""},{"name":"维生素B1","val":"1.4","unit":"mg","note":""},{"name":"维生素B2","val":"1.4","unit":"mg","note":""},{"name":"维生素B6","val":"1.4","unit":"mg","note":""},{"name":"维生素B12","val":"2.4","unit":"μg","note":""},{"name":"维生素C","val":"100","unit":"mg","note":""},{"name":"烟酸","val":"14","unit":"mg","note":""},{"name":"叶酸","val":"400","unit":"μg（或μg DFE）","note":""},{"name":"泛酸","val":"5","unit":"mg","note":""},{"name":"生物素","val":"40","unit":"μg","note":"较2011版由30μg调整为40μg。"},{"name":"胆碱","val":"500","unit":"mg","note":"较2011版由450mg调整为500mg。"},{"name":"钙","val":"800","unit":"mg","note":""},{"name":"磷","val":"700","unit":"mg","note":""},{"name":"钾","val":"2000","unit":"mg","note":""},{"name":"钠","val":"2000","unit":"mg","note":"使用“盐”字描述钠含量时，2000mg钠相当于5g盐。"},{"name":"镁","val":"300","unit":"mg","note":""},{"name":"铁","val":"15","unit":"mg","note":""},{"name":"锌","val":"11","unit":"mg","note":"较2011版由15mg调整为11mg。"},{"name":"碘","val":"120","unit":"μg","note":"较2011版由150μg调整为120μg。"},{"name":"硒","val":"60","unit":"μg","note":"较2011版由50μg调整为60μg。"},{"name":"铜","val":"0.8","unit":"mg","note":"较2011版由1.5mg调整为0.8mg。"},{"name":"氟","val":"1","unit":"mg","note":""},{"name":"锰","val":"3","unit":"mg","note":""},{"name":"糖","val":"未规定NRV","unit":"—","note":"无独立NRV；只标示含量，不计算NRV%。不要误用碳水化合物300g。"},{"name":"胆固醇","val":"未规定NRV","unit":"—","note":"GB 28050-2025已删除胆固醇NRV；不得沿用2011版≤300mg。"},{"name":"反式脂肪酸","val":"未规定NRV","unit":"—","note":"未规定NRV，不计算NRV%。"}],"symbols":[{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"C₁","mean":"原液浓度","note":"原液中有效成分的浓度；与C₂使用同一单位，如mg/L。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"V₁","mean":"需要取用的原液体积","note":"按计算得到的原液体积；与V₂使用同一体积单位，如L或mL。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"C₂","mean":"目标工作液浓度","note":"希望配置得到的消毒液浓度；必须与C₁采用同一有效成分口径和浓度单位。"},{"scene":"消毒液稀释 C₁V₁=C₂V₂","sym":"V₂","mean":"目标工作液总体积","note":"最终需要配置的消毒液体积；不是加水量。"},{"scene":"消毒液稀释","sym":"C₁V₁","mean":"原液带入的有效成分量（按浓度×体积表示）","note":"在浓度单位和体积单位一致时，两边量纲相同；不代表可以混用质量分数与mg/L。"},{"scene":"营养标签NRV%","sym":"X","mean":"食品中某营养素/能量的含量标示值","note":"使用营养成分表中的标示值，单位须与NRV对应。"},{"scene":"营养标签NRV%","sym":"NRV","mean":"该营养素的营养素参考值","note":"从适用版本GB 28050附录A查取；例如蛋白质60g、碳水化合物300g、钠2000mg（2011版）。"},{"scene":"营养标签NRV%","sym":"NRV%","mean":"营养素参考值百分比","note":"X÷NRV×100%；未规定NRV的糖等营养成分不计算NRV%。"},{"scene":"能量计算","sym":"17 kJ/g","mean":"蛋白质/碳水化合物能量换算系数","note":"按适用标准及问答；输入量单位为g。"},{"scene":"能量计算","sym":"37 kJ/g","mean":"脂肪能量换算系数","note":"输入量单位为g。"},{"scene":"能量计算","sym":"8 kJ/g","mean":"膳食纤维能量换算系数","note":"当营养成分表标示膳食纤维时，按GB 28050-2025问答计算。"},{"scene":"能量计算","sym":"0 / 10 kJ/g","mean":"赤藓糖醇/其他糖醇建议能量系数","note":"依据国家卫健委GB 28050-2025问答；糖醇已纳入碳水计算时应避免重复计能。"},{"scene":"物料衡算","sym":"投入量","mean":"统计边界内进入工序/批次的物料总量","note":"需包含外加水、辅料等实际投入，并明确返工料口径。"}]}</script>
 <script>
 (function(){
 "use strict";
@@ -433,67 +483,159 @@ return {CALC:CALC, nrvOf:nrvOf, t1Of:t1Of, parseDate:parseDate, fmtDate:fmtDate,
         NRV_OPTS:NRV_OPTS, T1_OPTS:T1_OPTS};
 }
 /*CALC-END*/
+
 var CORE = makeCalc(D);
 var CALC = CORE.CALC;
 
-/* ---------- 主表渲染 ---------- */
-var cats = []; F.forEach(function(f){ if(cats.indexOf(f.cat)<0) cats.push(f.cat); });
-var curCat = "全部", curQ = "";
-function renderChips(){
-  var el = document.getElementById("chips"), h = '<button data-c="全部" class="on">全部（54）</button>';
-  cats.forEach(function(c){ var n = F.filter(function(f){return f.cat===c;}).length;
-    h += '<button data-c="'+esc(c)+'">'+esc(c)+'（'+n+'）</button>'; });
-  el.innerHTML = h;
-  el.onclick = function(e){ var b=e.target.closest("button"); if(!b) return; curCat=b.dataset.c;
-    el.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); }); renderTb(); };
-}
-function renderTb(){
-  var q = curQ.trim().toLowerCase();
-  var list = F.filter(function(f){
-    if(curCat!=="全部" && f.cat!==curCat) return false;
-    if(!q) return true;
-    return (f.name+" "+f.formula+" "+f.use+" "+f.warn+" "+f.cat).toLowerCase().indexOf(q)>=0;
-  });
-  document.getElementById("cnt").textContent = "共 "+list.length+" 条公式（全库 54 条）";
-  var h = "";
-  list.forEach(function(f){
-    h += '<tr data-no="'+f.no+'"><td class="no">'+f.no+'</td><td class="cat"><span class="cat-tag">'+esc(f.cat)+'</span></td>'
-      + '<td class="name">'+esc(f.name)+'</td><td class="fx">'+esc(f.formula)+'</td><td class="use">'+esc(f.use)+'</td>'
-      + '<td class="warn">'+esc(f.warn)+'</td><td class="act"><span>计算</span></td></tr>';
-  });
-  document.getElementById("tb").innerHTML = h || '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--c-text-3)">没有匹配的公式</td></tr>';
-}
-document.getElementById("tb").onclick = function(e){
-  var tr = e.target.closest("tr"); if(!tr || !tr.dataset.no) return; openCalc(+tr.dataset.no);
+/* ---------- 模块元数据（UI 层：图标/主题色/简介） ---------- */
+var CATS = [];
+F.forEach(function(f){ if(CATS.indexOf(f.cat)<0) CATS.push(f.cat); });
+var META = {
+  "营养标签与食品标签":   {ico:"🏷️", c:"#1f8a4c", soft:"#e6f4ec", sub:"能量、NRV%、修约、「0」界限值、包装表面积、比较声称"},
+  "生产日期与保质期":     {ico:"📅", c:"#e07b39", soft:"#fdf0e5", sub:"到期日推算、剩余保质期、库存周转天数"},
+  "消毒剂配置":           {ico:"🧴", c:"#2f80c3", soft:"#e8f1fa", sub:"稀释换算 C₁V₁=C₂V₂、有效成分质量、ppm 换算"},
+  "添加剂合规核算":       {ico:"⚗️", c:"#8e44ad", soft:"#f3e9f7", sub:"GB 2760 最大使用量、复配单体含量、累计带入量"},
+  "生产工艺与物料衡算":   {ico:"⚖️", c:"#16826f", soft:"#e4f2ef", sub:"得率、损耗、投料折算、配方放大、净含量偏差"},
+  "保质期与热加工":       {ico:"🔥", c:"#d94f3d", soft:"#fbeae7", sub:"Q₁₀ 温度系数、杀菌 F₀ 值"},
+  "检验检测与实验室":     {ico:"🔬", c:"#3b6fb5", soft:"#e9f0f9", sub:"稀释倍数、菌落估算、水分灰分、均值/标准差/CV"},
+  "质量管理与供应商评价": {ico:"✅", c:"#a07c1c", soft:"#f8f1de", sub:"合格率、供应商加权评分"},
+  "冷链与仓储":           {ico:"❄️", c:"#3fa7c9", soft:"#e7f4f9", sub:"冷链温度超限累计时间"}
 };
-document.getElementById("q").oninput = function(){ curQ = this.value; renderTb(); };
+function metaOf(cat){ return META[cat] || {ico:"📁", c:"#1f8a4c", soft:"#e6f4ec", sub:""}; }
+function catList(cat){ return F.filter(function(f){ return f.cat===cat; }); }
 
-/* ---------- 附表渲染 ---------- */
-function renderRefs(){
+/* ---------- 视图路由（hash：#/ 首页，#/c/N 分类，#/r/xxx 参考表） ---------- */
+function show(viewId){
+  ["view-home","view-cat","view-ref"].forEach(function(v){
+    document.getElementById(v).classList.toggle("on", v===viewId);
+  });
+  window.scrollTo(0,0);
+}
+function route(){
+  var h = location.hash || "#/";
+  var m;
+  if((m = /^#\/c\/(\d+)$/.exec(h))){
+    var i = +m[1];
+    if(i>=0 && i<CATS.length){ renderCat(i); show("view-cat"); return; }
+  } else if((m = /^#\/r\/(nrv|t1|sym)$/.exec(h))){
+    renderRef(m[1]); show("view-ref"); return;
+  }
+  show("view-home");
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- 首页渲染 ---------- */
+function fcardHtml(f, showCat){
+  var mt = metaOf(f.cat);
+  return '<div class="fcard" data-no="'+f.no+'" style="--mc:'+mt.c+';--mc-soft:'+mt.soft+'">'
+    + '<div class="fc-top"><span class="fc-no">№ '+f.no+'</span>'+(showCat?'<span class="fc-cat">'+esc(f.cat)+'</span>':'')+'</div>'
+    + '<div class="fc-name">'+esc(f.name)+'</div>'
+    + '<div class="fc-fx">'+esc(f.formula)+'</div>'
+    + '<div class="fc-use">'+esc(f.use)+'</div>'
+    + '<div class="fc-go">🧮 点击打开计算器 →</div></div>';
+}
+function renderHome(){
   var h = "";
-  NRV.forEach(function(r){ h += '<tr><td class="k">'+esc(r[0])+'</td><td class="num">'+r[1]+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'; });
-  NRVN.forEach(function(r){ h += '<tr class="none-nrv"><td class="k">'+esc(r[0])+'</td><td class="num">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'; });
-  document.getElementById("tbNrv").innerHTML = h;
+  CATS.forEach(function(c, i){
+    var mt = metaOf(c), list = catList(c);
+    var names = list.slice(0,4).map(function(f){ return f.name; }).join(" · ") + (list.length>4 ? " 等" : "");
+    h += '<div class="mod" data-i="'+i+'" style="--mc:'+mt.c+';--mc-soft:'+mt.soft+'">'
+      + '<div class="m-top"><div class="m-ico">'+mt.ico+'</div>'
+      + '<div><div class="m-name">'+esc(c)+'</div><div class="m-cnt">'+list.length+' 个公式</div></div></div>'
+      + '<div class="m-items">'+esc(names)+'</div>'
+      + '<div class="m-go">查看公式 <span class="arr">→</span></div></div>';
+  });
+  document.getElementById("mods").innerHTML = h;
+  var refs = [
+    ["nrv","🥗","NRV 参考值速查","GB 28050-2025 附录A · 32 项"],
+    ["t1","📏","表1「0」界限值与修约间隔","GB 28050-2025 表1 · 42 项"],
+    ["sym","🔤","参数符号解释","公式字母/上下标/单位 · 13 条"]
+  ];
   h = "";
-  T1.forEach(function(r){ h += '<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="num">'+r[2]+'</td><td class="num">≤'+r[3]+' '+esc(r[4])+'</td></tr>'; });
-  document.getElementById("tbT1").innerHTML = h;
-  h = "";
-  SYM.forEach(function(s){ h += '<tr><td class="k">'+esc(s.scene)+'</td><td class="num">'+esc(s.sym)+'</td><td>'+esc(s.mean)+'</td><td>'+esc(s.note)+'</td></tr>'; });
-  document.getElementById("tbSym").innerHTML = h;
+  refs.forEach(function(r){
+    h += '<div class="refcard" data-r="'+r[0]+'"><div class="r-ico">'+r[1]+'</div>'
+      + '<div><div class="r-name">'+r[2]+'</div><div class="r-sub">'+r[3]+'</div></div>'
+      + '<span class="r-arr">→</span></div>';
+  });
+  document.getElementById("refs").innerHTML = h;
   document.getElementById("stN").textContent = F.length;
-  document.getElementById("stC").textContent = cats.length;
+  document.getElementById("stC").textContent = CATS.length;
   document.getElementById("stT").textContent = T1.length;
   document.getElementById("stNrv").textContent = NRV.length;
 }
-
-/* ---------- 页签 ---------- */
-document.getElementById("tabs").onclick = function(e){
-  var b = e.target.closest("button"); if(!b) return;
-  this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
-  ["main","nrv","t1","sym"].forEach(function(t){ document.getElementById("pane-"+t).style.display = (t===b.dataset.t)?"":"none"; });
+document.getElementById("mods").onclick = function(e){
+  var el = e.target.closest(".mod"); if(!el) return;
+  location.hash = "#/c/" + el.dataset.i;
+};
+document.getElementById("refs").onclick = function(e){
+  var el = e.target.closest(".refcard"); if(!el) return;
+  location.hash = "#/r/" + el.dataset.r;
 };
 
-/* ---------- 计算器模态 ---------- */
+/* ---------- 搜索 ---------- */
+var qEl = document.getElementById("q"), clrEl = document.getElementById("qClr");
+qEl.oninput = function(){
+  var q = this.value.trim().toLowerCase();
+  clrEl.classList.toggle("show", !!q);
+  var normal = document.getElementById("home-normal"), search = document.getElementById("home-search");
+  if(!q){ normal.style.display=""; search.style.display="none"; return; }
+  var list = F.filter(function(f){
+    return (f.name+" "+f.formula+" "+f.use+" "+f.warn+" "+f.cat).toLowerCase().indexOf(q)>=0;
+  });
+  normal.style.display="none"; search.style.display="";
+  document.getElementById("sTitle").textContent = "搜索「"+this.value.trim()+"」 · "+list.length+" 条结果";
+  var h = "";
+  list.forEach(function(f){ h += fcardHtml(f, true); });
+  document.getElementById("sCards").innerHTML = h || '<div class="empty">没有匹配的公式，换个关键词试试</div>';
+};
+clrEl.onclick = function(){ qEl.value=""; qEl.oninput.call(qEl); qEl.focus(); };
+
+/* ---------- 分类详情页 ---------- */
+function renderCat(i){
+  var cat = CATS[i], mt = metaOf(cat), list = catList(cat);
+  document.getElementById("catCrumb").textContent = cat;
+  document.getElementById("catHead").style.setProperty("--mc", mt.c);
+  document.getElementById("catHead").style.setProperty("--mc-soft", mt.soft);
+  document.getElementById("catHead").innerHTML =
+    '<div class="c-ico">'+mt.ico+'</div><div><h2>'+esc(cat)+'</h2>'
+    + '<div class="c-sub">'+list.length+' 个公式 · '+esc(mt.sub)+'</div></div>';
+  var h = "";
+  list.forEach(function(f){ h += fcardHtml(f, false); });
+  document.getElementById("catCards").innerHTML = h;
+}
+document.getElementById("catBack").onclick = function(){ location.hash = "#/"; };
+document.getElementById("catCards").onclick = function(e){
+  var el = e.target.closest(".fcard"); if(el) openCalc(+el.dataset.no);
+};
+document.getElementById("sCards").onclick = function(e){
+  var el = e.target.closest(".fcard"); if(el) openCalc(+el.dataset.no);
+};
+
+/* ---------- 参考表页 ---------- */
+var REF_TITLE = {nrv:"NRV 参考值速查", t1:"表1「0」界限值与修约间隔", sym:"参数符号解释"};
+function renderRef(k){
+  document.getElementById("refCrumb").textContent = REF_TITLE[k];
+  ["nrv","t1","sym"].forEach(function(x){ document.getElementById("ref-"+x).style.display = (x===k)?"":"none"; });
+  if(k==="nrv" && !document.getElementById("tbNrv").innerHTML){
+    var h = "";
+    NRV.forEach(function(r){ h += '<tr><td class="k">'+esc(r[0])+'</td><td class="num">'+r[1]+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'; });
+    NRVN.forEach(function(r){ h += '<tr class="none-nrv"><td class="k">'+esc(r[0])+'</td><td class="num">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'; });
+    document.getElementById("tbNrv").innerHTML = h;
+  }
+  if(k==="t1" && !document.getElementById("tbT1").innerHTML){
+    var h2 = "";
+    T1.forEach(function(r){ h2 += '<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="num">'+r[2]+'</td><td class="num">≤'+r[3]+' '+esc(r[4])+'</td></tr>'; });
+    document.getElementById("tbT1").innerHTML = h2;
+  }
+  if(k==="sym" && !document.getElementById("tbSym").innerHTML){
+    var h3 = "";
+    SYM.forEach(function(s){ h3 += '<tr><td class="k">'+esc(s.scene)+'</td><td class="num">'+esc(s.sym)+'</td><td>'+esc(s.mean)+'</td><td>'+esc(s.note)+'</td></tr>'; });
+    document.getElementById("tbSym").innerHTML = h3;
+  }
+}
+document.getElementById("refBack").onclick = function(){ location.hash = "#/"; };
+
+/* ---------- 计算器模态（与 V1 相同逻辑） ---------- */
 var curNo = 0;
 function openCalc(no){
   curNo = no;
@@ -534,7 +676,6 @@ function todayStr(){ var d=new Date(); function p(x){return (x<10?"0":"")+x;} re
 function rowCols(){ return CALC[curNo].rows.cols; }
 function buildRows(n){
   var w = document.getElementById("rowWrap"); if(!w) return;
-  var cols = rowCols();
   var h = "";
   for(var i=0;i<n;i++) h += rowHtml(i);
   w.innerHTML = h;
@@ -601,7 +742,7 @@ document.getElementById("mX").onclick = function(){ document.getElementById("mas
 document.getElementById("mask").onclick = function(e){ if(e.target===this) this.classList.remove("open"); };
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") document.getElementById("mask").classList.remove("open"); });
 
-renderChips(); renderTb(); renderRefs();
+renderHome(); route();
 })();
 </script>
 </body>
