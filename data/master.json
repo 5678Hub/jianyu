@@ -1,15 +1,15 @@
 {
  "_meta": {
   "schema_version": "1.2",
-  "last_updated": "2026-12-26 20:11:37+08:00",
+  "last_updated": "2026-12-26 20:17:29+08:00",
   "encoding": "UTF-8",
   "bom": false,
   "source": "国抽(总局) + 20 个省级来源 2026 年抽检公告（仅 2026 年度）",
   "origin": "jianyu 食品安全抽检风险查询",
-  "record_count": 5598,
-  "by_canonical_count": 3215,
+  "record_count": 5652,
+  "by_canonical_count": 3238,
   "by_category_count": 39,
-  "by_item_count": 3215,
+  "by_item_count": 3238,
   "project_weight_count": 45,
   "description": "历史不合格明细主库，含 records 和预建索引",
   "record_schema": {
@@ -47,18 +47,18 @@
   "index_rebuilt": "v3_remap_2026-12-26",
   "calibrate_v9": "r0342/r0346 即食海带丝 → 水产制品-其他水产制品 / 表22-9",
   "calibrate_v10": "17 条 n=,c=,m=,M= 微生物采样计划 fail_raw 重新解析",
-  "data_version": "2026.12.26.2011",
+  "data_version": "2026.12.26.2017",
   "updated": "2026-12-26",
   "levels": {
-   "省抽": 4925,
+   "省抽": 4979,
    "国抽": 673
   },
   "sources": {
    "山东": 723,
    "辽宁": 206,
    "重庆": 370,
-   "浙江": 372,
-   "安徽": 392,
+   "浙江": 414,
+   "安徽": 404,
    "国抽": 673,
    "江西": 70,
    "甘肃": 227,
@@ -77,7 +77,7 @@
    "北京": 12
   },
   "years": {
-   "2026": 5598
+   "2026": 5652
   },
   "pending": {
    "note": "无：北京、湖北第1–10期已全部接回",
@@ -164491,15 +164491,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "2026-03-14",
-   "fail_raw": "甲硝唑║µ11.5g/kg║不得检出",
+   "fail_raw": "甲硝唑║11.5µg/kg║不得检出",
    "failed_items": [
     {
      "item": "甲硝唑",
      "item_norm": "甲硝唑",
-     "result": "µ11.5g/kg",
+     "result": "11.5µg/kg",
      "limit": "不得检出",
      "limit_normalized": "不得检出",
-     "result_normalized": "µ11.5g/kg"
+     "result_normalized": "11.5µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第35期",
@@ -165307,15 +165307,15 @@
    "prod_addr": "",
    "prod_date": "2026-06-14",
    "spec": "散称",
-   "fail_raw": "恩诺沙星║µ178g/kg║≤100g/kg",
+   "fail_raw": "恩诺沙星║178µg/kg║≤100g/kg",
    "failed_items": [
     {
      "item": "恩诺沙星",
      "item_norm": "恩诺沙星",
-     "result": "µ178g/kg",
+     "result": "178µg/kg",
      "limit": "≤100g/kg",
      "limit_normalized": "≤100g/kg",
-     "result_normalized": "µ178g/kg"
+     "result_normalized": "178µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第38期",
@@ -165717,15 +165717,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "2026-01-21",
-   "fail_raw": "甲硝唑║µ23.5g/kg║不得检出",
+   "fail_raw": "甲硝唑║23.5µg/kg║不得检出",
    "failed_items": [
     {
      "item": "甲硝唑",
      "item_norm": "甲硝唑",
-     "result": "µ23.5g/kg",
+     "result": "23.5µg/kg",
      "limit": "不得检出",
      "limit_normalized": "不得检出",
-     "result_normalized": "µ23.5g/kg"
+     "result_normalized": "23.5µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第39期",
@@ -166241,15 +166241,15 @@
    "prod_addr": "",
    "prod_date": "2026-05-10",
    "spec": "500毫升/瓶",
-   "fail_raw": "苯并[a]芘║µ26.8g/kg║≤10g/kg",
+   "fail_raw": "苯并[a]芘║26.8µg/kg║≤10g/kg",
    "failed_items": [
     {
      "item": "苯并[a]芘",
      "item_norm": "苯并[a]芘",
-     "result": "µ26.8g/kg",
+     "result": "26.8µg/kg",
      "limit": "≤10g/kg",
      "limit_normalized": "≤10g/kg",
-     "result_normalized": "µ26.8g/kg"
+     "result_normalized": "26.8µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第40期",
@@ -166373,15 +166373,15 @@
    "prod_addr": "",
    "prod_date": "2026-06-13",
    "spec": "散称",
-   "fail_raw": "恩诺沙星║µ122g/kg║≤100g/kg",
+   "fail_raw": "恩诺沙星║122µg/kg║≤100g/kg",
    "failed_items": [
     {
      "item": "恩诺沙星",
      "item_norm": "恩诺沙星",
-     "result": "µ122g/kg",
+     "result": "122µg/kg",
      "limit": "≤100g/kg",
      "limit_normalized": "≤100g/kg",
-     "result_normalized": "µ122g/kg"
+     "result_normalized": "122µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第41期",
@@ -166574,15 +166574,15 @@
    "prod_addr": "",
    "prod_date": "2026-05-09",
    "spec": "散装称重",
-   "fail_raw": "多西环素║µ109g/kg║≤10g/kg",
+   "fail_raw": "多西环素║109µg/kg║≤10g/kg",
    "failed_items": [
     {
      "item": "多西环素",
      "item_norm": "多西环素",
-     "result": "µ109g/kg",
+     "result": "109µg/kg",
      "limit": "≤10g/kg",
      "limit_normalized": "≤10g/kg",
-     "result_normalized": "µ109g/kg"
+     "result_normalized": "109µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第41期",
@@ -166639,15 +166639,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "2026-07-14",
-   "fail_raw": "多西环素║µ19.5g/kg║≤10g/kg",
+   "fail_raw": "多西环素║19.5µg/kg║≤10g/kg",
    "failed_items": [
     {
      "item": "多西环素",
      "item_norm": "多西环素",
-     "result": "µ19.5g/kg",
+     "result": "19.5µg/kg",
      "limit": "≤10g/kg",
      "limit_normalized": "≤10g/kg",
-     "result_normalized": "µ19.5g/kg"
+     "result_normalized": "19.5µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第42期",
@@ -166796,15 +166796,15 @@
    "prod_date": "2026-05-06",
    "spec": "105g／袋",
    "brand": "严桥李氏",
-   "fail_raw": "黄曲霉毒素B║µ41.1g/kg║≤20g/kg",
+   "fail_raw": "黄曲霉毒素B║41.1µg/kg║≤20g/kg",
    "failed_items": [
     {
      "item": "黄曲霉毒素B",
      "item_norm": "黄曲霉毒素B",
-     "result": "µ41.1g/kg",
+     "result": "41.1µg/kg",
      "limit": "≤20g/kg",
      "limit_normalized": "≤20g/kg",
-     "result_normalized": "µ41.1g/kg"
+     "result_normalized": "41.1µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第42期",
@@ -166995,15 +166995,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "2026-08-31",
-   "fail_raw": "恩诺沙星║µ993g/kg║≤100g/kg",
+   "fail_raw": "恩诺沙星║993µg/kg║≤100g/kg",
    "failed_items": [
     {
      "item": "恩诺沙星",
      "item_norm": "恩诺沙星",
-     "result": "µ993g/kg",
+     "result": "993µg/kg",
      "limit": "≤100g/kg",
      "limit_normalized": "≤100g/kg",
-     "result_normalized": "µ993g/kg"
+     "result_normalized": "993µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第42期",
@@ -167690,15 +167690,15 @@
    "prod_addr": "",
    "prod_date": "2026-06-13",
    "spec": "散称",
-   "fail_raw": "恩诺沙星║µ231g/kg║≤100g/kg",
+   "fail_raw": "恩诺沙星║231µg/kg║≤100g/kg",
    "failed_items": [
     {
      "item": "恩诺沙星",
      "item_norm": "恩诺沙星",
-     "result": "µ231g/kg",
+     "result": "231µg/kg",
      "limit": "≤100g/kg",
      "limit_normalized": "≤100g/kg",
-     "result_normalized": "µ231g/kg"
+     "result_normalized": "231µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第44期",
@@ -167972,15 +167972,15 @@
    "prod_addr": "",
    "prod_date": "2026-06-14",
    "spec": "散称",
-   "fail_raw": "恩诺沙星║µ248g/kg║≤100g/kg",
+   "fail_raw": "恩诺沙星║248µg/kg║≤100g/kg",
    "failed_items": [
     {
      "item": "恩诺沙星",
      "item_norm": "恩诺沙星",
-     "result": "µ248g/kg",
+     "result": "248µg/kg",
      "limit": "≤100g/kg",
      "limit_normalized": "≤100g/kg",
-     "result_normalized": "µ248g/kg"
+     "result_normalized": "248µg/kg"
     }
    ],
    "bulletin_no": "安徽-2026-第44期",
@@ -185156,6 +185156,1812 @@
    "bulletin_url": "http://amr.shandong.gov.cn/art/2026/4/1/art_392020_33246.html",
    "year": 2026,
    "id": "r5598"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "冰糖雪梨菊花茶",
+   "food_name_canonical": "冰糖雪梨菊花茶",
+   "big_category": "茶叶及相关制品",
+   "sub_category": "茶叶及相关制品-代用茶",
+   "category": "茶叶及相关制品-代用茶",
+   "sampler_name": "亳州花泽堂生物科技有限公司",
+   "sampler_addr": "安徽省亳州市亳州经济开发区桐花路翡翠庄园1号楼1405号2室",
+   "prod_name": "亳州松福堂生物科技有限公司",
+   "prod_addr": "安徽省亳州市谯城区紫苑路北侧庄周路西侧车间三层南侧301号",
+   "prod_date": "2025-10-25",
+   "spec": "散装称重",
+   "sampling_no": "GZJ25340000341839752",
+   "fail_raw": "霉菌║2400CFU/g║≤10³CFU/g",
+   "failed_items": [
+    {
+     "item": "霉菌",
+     "item_norm": "霉菌",
+     "result": "2400CFU/g",
+     "limit": "≤10³CFU/g",
+     "limit_normalized": "≤10³CFU/g",
+     "result_normalized": "2400CFU/g"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "note": "该产品为网抽食品：拼多多（手机App）；上海寻梦信息技术有限公司（拼多多）",
+   "year": 2026,
+   "id": "r5599"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "新港胡氏茶干",
+   "food_name_canonical": "新港胡氏茶干",
+   "big_category": "豆制品",
+   "sub_category": "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+   "category": "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+   "sampler_name": "芜湖市海燕豆制品有限公司",
+   "sampler_addr": "安徽省芜湖市繁昌区新港镇荷圩小区西1号网点至10号网点1楼、2楼",
+   "prod_name": "芜湖市海燕豆制品有限公司",
+   "prod_addr": "安徽省芜湖市繁昌区新港镇荷圩小区西1号至10号网点1楼、2楼",
+   "prod_date": "2026-03-12",
+   "spec": "35克/袋",
+   "sampling_no": "GZJ26340000341731063",
+   "fail_raw": "甜蜜素(以环己基氨基磺酸计)║0.694g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "甜蜜素(以环己基氨基磺酸计)",
+     "item_norm": "甜蜜素（以环己基氨基磺酸计）",
+     "result": "0.694g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.694g/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "note": "该产品为网抽食品：拼多多（手机App）；上海寻梦信息技术有限公司（拼多多）",
+   "year": 2026,
+   "id": "r5600"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "复合益生菌冻干粉",
+   "food_name_canonical": "复合益生菌冻干粉",
+   "big_category": "饮料",
+   "sub_category": "饮料-固体饮料",
+   "category": "饮料-固体饮料",
+   "sampler_name": "泉州市顺势信息科技有限公司",
+   "sampler_addr": "福建省泉州市鲤城区江南大街6号鼎盛大观商业街9ED106三楼",
+   "prod_name": "亳州市康源泰健康产业发展有限公司",
+   "prod_addr": "安徽省亳州市高新区菁华路东侧、茴香路南侧3栋2层",
+   "prod_date": "2026-01-30",
+   "spec": "300g（3g×100）/袋",
+   "brand": "万欢堂和图形",
+   "sampling_no": "SJC26340000341830098ZX",
+   "fail_raw": "乳酸菌数║<10CFU/g║≥106CFU/g",
+   "failed_items": [
+    {
+     "item": "乳酸菌数",
+     "item_norm": "乳酸菌数",
+     "result": "<10CFU/g",
+     "limit": "≥106CFU/g",
+     "limit_normalized": "≥106CFU/g",
+     "result_normalized": "<10CFU/g"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "note": "该产品为网抽食品：快手（手机App）；成都快购科技有限公司（快手）",
+   "year": 2026,
+   "id": "r5601"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "砂糖橘",
+   "food_name_canonical": "砂糖橘",
+   "big_category": "水果类",
+   "sub_category": "水果类-柑、橘",
+   "category": "食用农产品-水果类",
+   "sampler_name": "合肥市瑶海区杨军果品商行",
+   "sampler_addr": "合肥周谷堆大兴农产品国际物流园内水果交易中心D6幢28号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-01-26",
+   "sampling_no": "SBJ26340000344532714",
+   "fail_raw": "苯醚甲环唑║0.34mg/kg║≤0.2mg/kg；联苯菊酯║0.12mg/kg║≤0.05mg/kg",
+   "failed_items": [
+    {
+     "item": "苯醚甲环唑",
+     "item_norm": "苯醚甲环唑",
+     "result": "0.34mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.34mg/kg"
+    },
+    {
+     "item": "联苯菊酯",
+     "item_norm": "联苯菊酯",
+     "result": "0.12mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.12mg/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "year": 2026,
+   "id": "r5602"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "桂花酥糖",
+   "food_name_canonical": "桂花酥糖",
+   "big_category": "糖果制品",
+   "sub_category": "糖果制品-糖果",
+   "category": "糖果制品-糖果",
+   "sampler_name": "宿州市埇桥区新十佳购物中心",
+   "sampler_addr": "安徽省宿州市埇桥区拂晓大道与纺织西路交叉口冠景凯旋门10-103号",
+   "prod_name": "安徽省宿州市埇桥区付良汉食品厂",
+   "prod_addr": "安徽省宿州市时村老街中段",
+   "prod_date": "2025-11-09",
+   "spec": "散装称重",
+   "sampling_no": "GZJ26340000341730535",
+   "fail_raw": "大肠菌群║45;260;110;300;940CFU/g║n=5,c=2,m=10,M=10²CFU/g",
+   "failed_items": [
+    {
+     "item": "大肠菌群",
+     "item_norm": "大肠菌群",
+     "result": "45;260;110;300;940CFU/g",
+     "limit": "n=5,c=2,m=10,M=10²CFU/g",
+     "limit_normalized": "n=5,c=2,m=10,M=10²CFU/g",
+     "result_normalized": "45;260;110;300;940CFU/g"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "year": 2026,
+   "id": "r5603"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "黑红枸杞桑葚茶",
+   "food_name_canonical": "黑红枸杞桑葚茶",
+   "big_category": "茶叶及相关制品",
+   "sub_category": "茶叶及相关制品-代用茶",
+   "category": "茶叶及相关制品-代用茶",
+   "sampler_name": "亳州市蓝鲸生物科技有限公司",
+   "sampler_addr": "安徽省亳州市经开区养生大道南侧、漆园路西侧亳州现代中药产业创业基地B区8号",
+   "prod_name": "亳州市蓝鲸生物科技有限公司",
+   "prod_addr": "安徽省亳州市经济技术开发区养生大道南侧、漆园路西侧亳州现代中药产业创业基地B区8号楼B座",
+   "prod_date": "2025-11-10",
+   "spec": "250克（5克*50包）/袋",
+   "sampling_no": "GZJ25340000341839958",
+   "fail_raw": "霉菌║3300CFU/g║≤10³CFU/g",
+   "failed_items": [
+    {
+     "item": "霉菌",
+     "item_norm": "霉菌",
+     "result": "3300CFU/g",
+     "limit": "≤10³CFU/g",
+     "limit_normalized": "≤10³CFU/g",
+     "result_normalized": "3300CFU/g"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "note": "该产品为网抽食品：拼多多（手机App）；上海寻梦信息技术有限公司（拼多多）",
+   "year": 2026,
+   "id": "r5604"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "茄子",
+   "food_name_canonical": "茄子",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-茄子",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "蚌埠市淮上区张德全蔬菜商行",
+   "sampler_addr": "安徽省蚌埠市淮上区解放北路368号蔬菜二区019号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-04-09",
+   "sampling_no": "GZJ26340000341631262",
+   "fail_raw": "霜霉威和霜霉威盐酸盐║0.93mg/kg║≤0.3mg/kg",
+   "failed_items": [
+    {
+     "item": "霜霉威和霜霉威盐酸盐",
+     "item_norm": "霜霉威和霜霉威盐酸盐",
+     "result": "0.93mg/kg",
+     "limit": "≤0.3mg/kg",
+     "limit_normalized": "≤0.3mg/kg",
+     "result_normalized": "0.93mg/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "year": 2026,
+   "id": "r5605"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "咸鲜芝麻叶",
+   "food_name_canonical": "咸鲜芝麻叶",
+   "big_category": "蔬菜制品",
+   "sub_category": "蔬菜制品-酱腌菜",
+   "category": "蔬菜制品-酱腌菜",
+   "sampler_name": "安徽省爱未来文化发展有限公司",
+   "sampler_addr": "安徽省阜阳市颍州区清河街道双清湾水街A01-1-05商铺",
+   "prod_name": "临泉县黄岭大山食品有限公司",
+   "prod_addr": "安徽省阜阳市临泉县黄岭镇秦庄村委会李寨92号",
+   "prod_date": "2026-01-24",
+   "spec": "120克/袋",
+   "brand": "黄岭大山和字母和图形",
+   "sampling_no": "GZJ26340000341730402",
+   "fail_raw": "铅(以Pb计)║0.347mg/kg║≤0.27mg/kg",
+   "failed_items": [
+    {
+     "item": "铅(以Pb计)",
+     "item_norm": "铅（以Pb计）",
+     "result": "0.347mg/kg",
+     "limit": "≤0.27mg/kg",
+     "limit_normalized": "≤0.27mg/kg",
+     "result_normalized": "0.347mg/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第26期",
+   "bulletin_date": "2026-06-24",
+   "bulletin_url": "不合格信息_按省市/安徽/26_2026年第26期_监督抽检产品不合格信息.xls",
+   "year": 2026,
+   "id": "r5606"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "牛肉",
+   "food_name_canonical": "牛肉",
+   "big_category": "畜禽肉及副产品",
+   "sub_category": "畜禽肉及副产品-牛肉",
+   "category": "食用农产品-畜禽肉及副产品",
+   "sampler_name": "蒙城县新发地葛义刚食品店",
+   "sampler_addr": "安徽省亳州市蒙城县新发地市场5号厅A-05-X01、F01、F02",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-25",
+   "fail_raw": "地塞米松║2.32µg/kg║≤1.0µg/kg",
+   "failed_items": [
+    {
+     "item": "地塞米松",
+     "item_norm": "地塞米松",
+     "result": "2.32µg/kg",
+     "limit": "≤1.0µg/kg",
+     "limit_normalized": "≤1.0µg/kg",
+     "result_normalized": "2.32µg/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第30期",
+   "bulletin_date": "2026-09-02",
+   "bulletin_url": "不合格信息_按省市/安徽/30_2026年第30期_监督抽检产品不合格信息.pdf",
+   "year": 2026,
+   "id": "r5607"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "香蕉",
+   "food_name_canonical": "香蕉",
+   "big_category": "水果类",
+   "sub_category": "水果类-香蕉",
+   "category": "食用农产品-水果类",
+   "sampler_name": "亳州市谯城区李玉增香蕉批发店",
+   "sampler_addr": "亳州市谯城区蔬菜批发市场香蕉区4号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-01",
+   "fail_raw": "噻虫嗪║0.079mg/kg║≤0.02mg/kg；噻虫胺║0.054mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫嗪",
+     "item_norm": "噻虫嗪",
+     "result": "0.079mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.079mg/kg"
+    },
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.054mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.054mg/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第30期",
+   "bulletin_date": "2026-09-02",
+   "bulletin_url": "不合格信息_按省市/安徽/30_2026年第30期_监督抽检产品不合格信息.pdf",
+   "year": 2026,
+   "id": "r5608"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "盐水鸭腿",
+   "food_name_canonical": "盐水鸭腿",
+   "big_category": "肉制品",
+   "sub_category": "肉制品-酱卤肉制品",
+   "category": "肉制品-酱卤肉制品",
+   "sampler_name": "安徽桐国味道食品科技有限公司",
+   "sampler_addr": "安徽省安庆市桐城市大关镇农民工创业园8号",
+   "prod_name": "安徽桐国味道食品科技有限公司",
+   "prod_addr": "安徽省安庆市桐城市大关镇农民工创业园8号",
+   "prod_date": "2026-08-31",
+   "spec": "180g/袋",
+   "fail_raw": "菌落总数║210000；290000；1200；1500；280000CFU/g║n=5,c=2,m=10000,M=100000CFU/g",
+   "failed_items": [
+    {
+     "item": "菌落总数",
+     "item_norm": "菌落总数",
+     "result": "210000；290000；1200；1500；280000CFU/g",
+     "limit": "n=5,c=2,m=10000,M=100000CFU/g",
+     "limit_normalized": "n=5,c=2,m=10000,M=100000CFU/g",
+     "result_normalized": "210000；290000；1200；1500；280000CFU/g"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第37期",
+   "bulletin_date": "2026-11-05",
+   "bulletin_url": "不合格信息_按省市/安徽/37_2026年第37期_监督抽检产品不合格信息.pdf",
+   "note": "该产品为网抽食品：拼多多（手机App）；上海寻梦信息技术有限公司（拼多多）",
+   "year": 2026,
+   "id": "r5609"
+  },
+  {
+   "source": "安徽",
+   "level": "省抽",
+   "province": "安徽",
+   "food_name_raw": "原浆酒",
+   "food_name_canonical": "原浆酒",
+   "big_category": "酒类",
+   "sub_category": "酒类-白酒",
+   "category": "酒类-白酒",
+   "sampler_name": "亳州市谯城区万地玛特购物中心超市（个体工商户）",
+   "sampler_addr": "安徽省亳州市谯城区华佗镇芦苏路60号",
+   "prod_name": "亳州市天源酒厂",
+   "prod_addr": "安徽省亳州市谯城区古井镇古井大道48号",
+   "prod_date": "2018-12-08",
+   "spec": "450ml/瓶，酒精度：42%vol",
+   "brand": "天源和图形",
+   "fail_raw": "三氯蔗糖║0.00292g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "三氯蔗糖",
+     "item_norm": "三氯蔗糖",
+     "result": "0.00292g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00292g/kg"
+    }
+   ],
+   "bulletin_no": "安徽-2026-第37期",
+   "bulletin_date": "2026-11-05",
+   "bulletin_url": "不合格信息_按省市/安徽/37_2026年第37期_监督抽检产品不合格信息.pdf",
+   "year": 2026,
+   "id": "r5610"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "辣椒",
+   "food_name_canonical": "辣椒",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-辣椒",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "温州菜篮子农副产品批发交易市场李润民蔬菜店",
+   "sampler_addr": "浙江省温州市瓯海区娄桥街道温州菜篮子农副产品批发交易市场大棚7-10",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-09",
+   "fail_raw": "联苯菊酯║0.98mg/kg║≤0.5mg/kg；氯氟氰菊酯和高效氯氟氰菊酯║0.47mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "联苯菊酯",
+     "item_norm": "联苯菊酯",
+     "result": "0.98mg/kg",
+     "limit": "≤0.5mg/kg",
+     "limit_normalized": "≤0.5mg/kg",
+     "result_normalized": "0.98mg/kg"
+    },
+    {
+     "item": "氯氟氰菊酯和高效氯氟氰菊酯",
+     "item_norm": "氯氟氰菊酯和高效氯氟氰菊酯",
+     "result": "0.47mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.47mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5611"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "茄子",
+   "food_name_canonical": "茄子",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-茄子",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "海宁市海洲街道王美用蔬菜批发部（个体工商户）",
+   "sampler_addr": "浙江省嘉兴市海宁市海洲街道联合路917号7幢干蔬菜区7-107、108",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-08",
+   "fail_raw": "镉(以Cd计)║0.126mg/kg║≤0.05mg/kg",
+   "failed_items": [
+    {
+     "item": "镉(以Cd计)",
+     "item_norm": "镉（以Cd计）",
+     "result": "0.126mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.126mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5612"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "水晶年糕",
+   "food_name_canonical": "水晶年糕",
+   "big_category": "粮食加工品",
+   "sub_category": "粮食加工品-米粉制品",
+   "category": "粮食加工品-米粉制品",
+   "sampler_name": "温州咏尚贸易有限公司下吕浦分公司",
+   "sampler_addr": "浙江省温州市鹿城区温迪路256号雄鹰组团10幢105号",
+   "prod_name": "慈溪市禾欣年糕厂",
+   "prod_addr": "宁波慈溪市观海卫镇杜家桥村罗鸣南路185-3号",
+   "prod_date": "2026-07-21",
+   "spec": "400克/袋",
+   "fail_raw": "菌落总数║（1）2.0×10⁵；（2）3.5×10⁵；（3）2.7×10³；（4）2.6×10⁵；（5）1.8×10⁵CFU/g║n=5,c=2,m=10⁴,M=10⁵CFU/g",
+   "failed_items": [
+    {
+     "item": "菌落总数",
+     "item_norm": "菌落总数",
+     "result": "（1）2.0×10⁵；（2）3.5×10⁵；（3）2.7×10³；（4）2.6×10⁵；（5）1.8×10⁵CFU/g",
+     "limit": "n=5,c=2,m=10⁴,M=10⁵CFU/g",
+     "limit_normalized": "n=5,c=2,m=10⁴,M=10⁵CFU/g",
+     "result_normalized": "（1）2.0×10⁵；（2）3.5×10⁵；（3）2.7×10³；（4）2.6×10⁵；（5）1.8×10⁵CFU/g"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5613"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "拔丝蛋糕（自制）",
+   "food_name_canonical": "拔丝蛋糕（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-糕点（自制）",
+   "category": "餐饮食品-糕点（自制）",
+   "sampler_name": "杭州振大商贸有限公司",
+   "sampler_addr": "浙江省杭州市下城区武林街道中山北路236号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-08",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.111g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.111g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.111g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5614"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "莴苣干",
+   "food_name_canonical": "莴苣干",
+   "big_category": "蔬菜制品",
+   "sub_category": "蔬菜制品-蔬菜干制品",
+   "category": "蔬菜制品-蔬菜干制品",
+   "sampler_name": "衢州市柯城阿姐食品商行",
+   "sampler_addr": "浙江省衢州市柯城区府山街道百岁坊31号（衢州市南湖蔬菜禽蛋市场内）",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-18",
+   "fail_raw": "亮蓝║0.00493g/kg║不得使用；柠檬黄║0.0185g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "亮蓝",
+     "item_norm": "亮蓝",
+     "result": "0.00493g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00493g/kg"
+    },
+    {
+     "item": "柠檬黄",
+     "item_norm": "柠檬黄",
+     "result": "0.0185g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0185g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5615"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "龙眼",
+   "food_name_canonical": "龙眼",
+   "big_category": "水果类",
+   "sub_category": "水果类-龙眼",
+   "category": "食用农产品-水果类",
+   "sampler_name": "丽水市金品果业商行",
+   "sampler_addr": "浙江省丽水市莲都区南明山街道缙青路525号7GP-26号商铺",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "二氧化硫残留量║0.109g/kg║≤0.05g/kg",
+   "failed_items": [
+    {
+     "item": "二氧化硫残留量",
+     "item_norm": "二氧化硫残留量",
+     "result": "0.109g/kg",
+     "limit": "≤0.05g/kg",
+     "limit_normalized": "≤0.05g/kg",
+     "result_normalized": "0.109g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5616"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "萝卜",
+   "food_name_canonical": "萝卜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-萝卜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "丽水市莲都区信虎蔬菜店（个体工商户）",
+   "sampler_addr": "浙江省丽水市莲都区南明山街道缙青路525号惠民农批市场蔬菜类9-10号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "噻虫嗪║1.10mg/kg║≤0.3mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫嗪",
+     "item_norm": "噻虫嗪",
+     "result": "1.10mg/kg",
+     "limit": "≤0.3mg/kg",
+     "limit_normalized": "≤0.3mg/kg",
+     "result_normalized": "1.10mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5617"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "姜",
+   "food_name_canonical": "姜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-姜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "丽水市春秀蔬菜经营部",
+   "sampler_addr": "浙江省丽水市莲都区南明山街道缙青路525号丽水市惠民农产品批发市场内蔬菜类6-7号摊位",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "噻虫胺║0.55mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.55mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.55mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5618"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "小黄鱼",
+   "food_name_canonical": "小黄鱼",
+   "big_category": "水产品",
+   "sub_category": "水产品-海水鱼",
+   "category": "食用农产品-水产品",
+   "sampler_name": "丹霞路农贸市场张志根摊位",
+   "sampler_addr": "浙江省温州市乐清市城南街道丹霞路488号丹霞路农贸市场海鲜区A04号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-26",
+   "fail_raw": "甲硝唑║208µg/kg║不得检出",
+   "failed_items": [
+    {
+     "item": "甲硝唑",
+     "item_norm": "甲硝唑",
+     "result": "208µg/kg",
+     "limit": "不得检出",
+     "limit_normalized": "不得检出",
+     "result_normalized": "208µg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5619"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "泰式奶茶（自制）",
+   "food_name_canonical": "泰式奶茶（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-奶茶（自制）",
+   "category": "餐饮食品-奶茶（自制）",
+   "sampler_name": "宁波市北仑区新碶爱乐烘焙店",
+   "sampler_addr": "浙江省宁波市北仑区新碶街道四明山路210、212、214号一层",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-27",
+   "fail_raw": "日落黄║0.138g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "日落黄",
+     "item_norm": "日落黄",
+     "result": "0.138g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.138g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5620"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "荷兰豆",
+   "food_name_canonical": "荷兰豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-食荚豌豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "绍兴市上虞区心乐生鲜超市（个体工商户）",
+   "sampler_addr": "浙江省绍兴市上虞区崧厦街道伞件市场边",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-25",
+   "fail_raw": "吡唑醚菌酯║0.15mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "吡唑醚菌酯",
+     "item_norm": "吡唑醚菌酯",
+     "result": "0.15mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.15mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5621"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "绿茶",
+   "food_name_canonical": "绿茶",
+   "big_category": "茶叶及相关制品",
+   "sub_category": "茶叶及相关制品-茶叶",
+   "category": "茶叶及相关制品-茶叶",
+   "sampler_name": "安吉风景茶业有限公司",
+   "sampler_addr": "浙江省湖州市安吉县递铺街道赤虹桥路29号(安吉中国白茶城)9幢15号(自主申报)",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-17",
+   "fail_raw": "氰戊菊酯和S-氰戊菊酯║0.52mg/kg║≤0.1mg/kg",
+   "failed_items": [
+    {
+     "item": "氰戊菊酯和S-氰戊菊酯",
+     "item_norm": "氰戊菊酯和S-氰戊菊酯",
+     "result": "0.52mg/kg",
+     "limit": "≤0.1mg/kg",
+     "limit_normalized": "≤0.1mg/kg",
+     "result_normalized": "0.52mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5622"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "超软浮云曲奇",
+   "food_name_canonical": "超软浮云曲奇",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "杭州园月食品有限公司",
+   "sampler_addr": "浙江省杭州市余杭区仁和街道双陈村姚家坝61-1号5楼",
+   "prod_name": "杭州园月食品有限公司",
+   "prod_addr": "浙江省杭州市余杭区仁和街道双陈村姚家坝61-1号五楼",
+   "prod_date": "2026-08-12",
+   "spec": "260克/罐",
+   "fail_raw": "大肠菌群║60,85,50,40,1.7×10²CFU/g║n=5,c=2,m=10,M=10²CFU/g",
+   "failed_items": [
+    {
+     "item": "大肠菌群",
+     "item_norm": "大肠菌群",
+     "result": "60,85,50,40,1.7×10²CFU/g",
+     "limit": "n=5,c=2,m=10,M=10²CFU/g",
+     "limit_normalized": "n=5,c=2,m=10,M=10²CFU/g",
+     "result_normalized": "60,85,50,40,1.7×10²CFU/g"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5623"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "食荚豌豆",
+   "food_name_canonical": "食荚豌豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-食荚豌豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "吴兴富强蔬菜经营部",
+   "sampler_addr": "浙江省湖州市吴兴区八里店镇湖州城商农副产品集散（物流）中心8幢065号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-03",
+   "fail_raw": "吡唑醚菌酯║0.099mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "吡唑醚菌酯",
+     "item_norm": "吡唑醚菌酯",
+     "result": "0.099mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.099mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第39期",
+   "bulletin_date": "2026-12-04",
+   "bulletin_url": "不合格信息_按省市/浙江/39_2026年第39期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5624"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "甘草桃肉",
+   "food_name_canonical": "甘草桃肉",
+   "big_category": "水果制品",
+   "sub_category": "水果制品-蜜饯",
+   "category": "水果制品-蜜饯",
+   "sampler_name": "桐乡市副食品批发市场蒋晟批发部",
+   "sampler_addr": "浙江省嘉兴市桐乡市振东新区世纪大道989号桐乡副食品批发市场110号",
+   "prod_name": "杭州鑫成食品有限公司",
+   "prod_addr": "杭州临平区塘栖镇柴家坞村",
+   "prod_date": "2026-08-14",
+   "spec": "180克/罐",
+   "brand": "一枝梅和图形",
+   "fail_raw": "菌落总数║5.4×10³,3.8×10³,4.3×10³,4.4×10³,3.4×10³CFU/g║n=5,c=2,m=10³,M=10⁴CFU/g",
+   "failed_items": [
+    {
+     "item": "菌落总数",
+     "item_norm": "菌落总数",
+     "result": "5.4×10³,3.8×10³,4.3×10³,4.4×10³,3.4×10³CFU/g",
+     "limit": "n=5,c=2,m=10³,M=10⁴CFU/g",
+     "limit_normalized": "n=5,c=2,m=10³,M=10⁴CFU/g",
+     "result_normalized": "5.4×10³,3.8×10³,4.3×10³,4.4×10³,3.4×10³CFU/g"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5625"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "可可味饼干",
+   "food_name_canonical": "可可味饼干",
+   "big_category": "饼干",
+   "sub_category": "饼干-饼干",
+   "category": "饼干-饼干",
+   "sampler_name": "浙江欧恒食品有限公司",
+   "sampler_addr": "浙江省丽水市遂昌县云峰街道工业园区洋浩区块",
+   "prod_name": "浙江欧恒食品有限公司",
+   "prod_addr": "浙江省丽水市遂昌县云峰街道工业园区洋浩区块",
+   "prod_date": "2026-07-29",
+   "spec": "计量称重",
+   "fail_raw": "山梨酸及其钾盐(以山梨酸计)║0.0535g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "山梨酸及其钾盐(以山梨酸计)",
+     "item_norm": "山梨酸及其钾盐（以山梨酸计）",
+     "result": "0.0535g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0535g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "note": "复检不合格",
+   "year": 2026,
+   "id": "r5626"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "姜",
+   "food_name_canonical": "姜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-姜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "绍兴市柯桥区柯桥蒋年芳蔬菜店",
+   "sampler_addr": "绍兴市柯桥区柯桥街道兴越综合市场",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-09",
+   "fail_raw": "噻虫胺║1.32mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "1.32mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "1.32mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5627"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "龙眼",
+   "food_name_canonical": "龙眼",
+   "big_category": "水果类",
+   "sub_category": "水果类-龙眼",
+   "category": "食用农产品-水果类",
+   "sampler_name": "海宁市大多市商贸有限公司大多市生活广场店",
+   "sampler_addr": "浙江省嘉兴市海宁市海洲街道江南世家35幢101、201、301、401室",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-06",
+   "fail_raw": "二氧化硫残留量║0.131g/kg║≤0.05g/kg",
+   "failed_items": [
+    {
+     "item": "二氧化硫残留量",
+     "item_norm": "二氧化硫残留量",
+     "result": "0.131g/kg",
+     "limit": "≤0.05g/kg",
+     "limit_normalized": "≤0.05g/kg",
+     "result_normalized": "0.131g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5628"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "腌大蒜",
+   "food_name_canonical": "腌大蒜",
+   "big_category": "蔬菜制品",
+   "sub_category": "蔬菜制品-酱腌菜",
+   "category": "蔬菜制品-酱腌菜",
+   "sampler_name": "庆元县菇城农贸市场余步英摊位",
+   "sampler_addr": "庆元县菇城农贸市场内",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-08-13",
+   "fail_raw": "防腐剂混合使用时各自用量占其最大使用量的比例之和║1.16║≤1；三氯蔗糖║0.304g/kg║≤0.25g/kg",
+   "failed_items": [
+    {
+     "item": "防腐剂混合使用时各自用量占其最大使用量的比例之和",
+     "item_norm": "防腐剂混合使用时各自用量占其最大使用量的比例之和",
+     "result": "1.16",
+     "limit": "≤1",
+     "limit_normalized": "≤1",
+     "result_normalized": "1.16"
+    },
+    {
+     "item": "三氯蔗糖",
+     "item_norm": "三氯蔗糖",
+     "result": "0.304g/kg",
+     "limit": "≤0.25g/kg",
+     "limit_normalized": "≤0.25g/kg",
+     "result_normalized": "0.304g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5629"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "无矾油条（自制）",
+   "food_name_canonical": "无矾油条（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-油饼油条（自制）",
+   "category": "餐饮食品-油饼油条（自制）",
+   "sampler_name": "杭州市上城区棠惠早餐店",
+   "sampler_addr": "浙江省杭州市上城区四季青街道运新花苑一区3幢21临",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-09",
+   "fail_raw": "铝的残留量(干样品,以Al计)║140mg/kg║≤100mg/kg",
+   "failed_items": [
+    {
+     "item": "铝的残留量(干样品,以Al计)",
+     "item_norm": "铝的残留量（干样品,以Al计）",
+     "result": "140mg/kg",
+     "limit": "≤100mg/kg",
+     "limit_normalized": "≤100mg/kg",
+     "result_normalized": "140mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5630"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "凉皮（自制）",
+   "food_name_canonical": "凉皮（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-凉皮（自制）",
+   "category": "餐饮食品-凉皮（自制）",
+   "sampler_name": "杭州钱塘新区霞霞面馆",
+   "sampler_addr": "浙江省杭州市钱塘区下沙街道银沙路39、41号一楼",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-04",
+   "fail_raw": "柠檬黄║0.00408g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "柠檬黄",
+     "item_norm": "柠檬黄",
+     "result": "0.00408g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00408g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5631"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "手工烧饼",
+   "food_name_canonical": "手工烧饼",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "淳安县淳之朴土特产店",
+   "sampler_addr": "浙江省淳安县梓桐镇杜井街文佳路56号",
+   "prod_name": "淳安县千岛湖镇中西食品厂",
+   "prod_addr": "淳安县千岛湖镇茂畈村",
+   "prod_date": "2026-09-02",
+   "spec": "268克／袋",
+   "brand": "水雲齋",
+   "fail_raw": "大肠菌群║24,<10,610,<10,<10CFU/g║n=5,c=2,m=10,M=100CFU/g",
+   "failed_items": [
+    {
+     "item": "大肠菌群",
+     "item_norm": "大肠菌群",
+     "result": "24,<10,610,<10,<10CFU/g",
+     "limit": "n=5,c=2,m=10,M=100CFU/g",
+     "limit_normalized": "n=5,c=2,m=10,M=100CFU/g",
+     "result_normalized": "24,<10,610,<10,<10CFU/g"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5632"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "莴苣干",
+   "food_name_canonical": "莴苣干",
+   "big_category": "蔬菜制品",
+   "sub_category": "蔬菜制品-蔬菜干制品",
+   "category": "蔬菜制品-蔬菜干制品",
+   "sampler_name": "衢州市柯城和气调味品总汇",
+   "sampler_addr": "衢州市南湖菜市场40号营业房",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-07-10",
+   "fail_raw": "亮蓝║0.00149g/kg║不得使用；柠檬黄║0.00518g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "亮蓝",
+     "item_norm": "亮蓝",
+     "result": "0.00149g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00149g/kg"
+    },
+    {
+     "item": "柠檬黄",
+     "item_norm": "柠檬黄",
+     "result": "0.00518g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00518g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5633"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "荷兰豆",
+   "food_name_canonical": "荷兰豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-食荚豌豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "杭州涓选网络科技有限公司诸暨西施大街分公司",
+   "sampler_addr": "浙江省绍兴市诸暨市暨阳街道西施大街77号青悦城负1楼B1",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "吡唑醚菌酯║0.27mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "吡唑醚菌酯",
+     "item_norm": "吡唑醚菌酯",
+     "result": "0.27mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.27mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "note": "复检不合格",
+   "year": 2026,
+   "id": "r5634"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "绿茶",
+   "food_name_canonical": "绿茶",
+   "big_category": "茶叶及相关制品",
+   "sub_category": "茶叶及相关制品-茶叶",
+   "category": "茶叶及相关制品-茶叶",
+   "sampler_name": "松阳县树香茶行（个体工商户）",
+   "sampler_addr": "浙江省丽水市松阳县西屏街道浙南茶叶市场B区06号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-07-10",
+   "fail_raw": "吡虫啉║0.66mg/kg║≤0.5mg/kg",
+   "failed_items": [
+    {
+     "item": "吡虫啉",
+     "item_norm": "吡虫啉",
+     "result": "0.66mg/kg",
+     "limit": "≤0.5mg/kg",
+     "limit_normalized": "≤0.5mg/kg",
+     "result_normalized": "0.66mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5635"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "泰式手标红奶茶（自制）",
+   "food_name_canonical": "泰式手标红奶茶（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-奶茶（自制）",
+   "category": "餐饮食品-奶茶（自制）",
+   "sampler_name": "台州市椒江就是泰餐饮店（个体工商户）",
+   "sampler_addr": "浙江省台州市椒江区白云街道耀达路99号现代新天地1002号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-03",
+   "fail_raw": "日落黄║0.0501g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "日落黄",
+     "item_norm": "日落黄",
+     "result": "0.0501g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0501g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5636"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "南瓜红糖馒头（自制）",
+   "food_name_canonical": "南瓜红糖馒头（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-馒头花卷（自制）",
+   "category": "餐饮食品-馒头花卷（自制）",
+   "sampler_name": "黄昌夫摊位",
+   "sampler_addr": "浙江省台州市临海市古城街道人民路128号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "甜蜜素(以环己基氨基磺酸计)║0.219g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "甜蜜素(以环己基氨基磺酸计)",
+     "item_norm": "甜蜜素（以环己基氨基磺酸计）",
+     "result": "0.219g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.219g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5637"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "红糖馒头（自制）",
+   "food_name_canonical": "红糖馒头（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-馒头花卷（自制）",
+   "category": "餐饮食品-馒头花卷（自制）",
+   "sampler_name": "临海市燕柯早餐店（个体工商户）",
+   "sampler_addr": "浙江省台州市临海市古城街道白云社区皇后路20号（自主申报）",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-02",
+   "fail_raw": "甜蜜素(以环己基氨基磺酸计)║0.442g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "甜蜜素(以环己基氨基磺酸计)",
+     "item_norm": "甜蜜素（以环己基氨基磺酸计）",
+     "result": "0.442g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.442g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第40期",
+   "bulletin_date": "2026-12-14",
+   "bulletin_url": "不合格信息_按省市/浙江/40_2026年第40期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5638"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "包装饮用水",
+   "food_name_canonical": "包装饮用水",
+   "big_category": "饮料",
+   "sub_category": "饮料-其他类饮用水",
+   "category": "饮料-其他类饮用水",
+   "sampler_name": "杭州临平月之源桶装水经营部（个体工商户）",
+   "sampler_addr": "浙江省杭州市临平区运河街道五洲路53号5幢137室",
+   "prod_name": "杭州创先饮品有限公司",
+   "prod_addr": "浙江省杭州市临平区运河街道新洲路8号4幢1楼118室",
+   "prod_date": "2026-10-17",
+   "spec": "16.5L/桶",
+   "brand": "千岛一湖龙岭",
+   "fail_raw": "铜绿假单胞菌║4.4×10²,未检出,6.0×10²,4.0×10²,27CFU/250mL║n=5,c=0,m=0CFU/250mL",
+   "failed_items": [
+    {
+     "item": "铜绿假单胞菌",
+     "item_norm": "铜绿假单胞菌",
+     "result": "4.4×10²,未检出,6.0×10²,4.0×10²,27CFU/250mL",
+     "limit": "n=5,c=0,m=0CFU/250mL",
+     "limit_normalized": "n=5,c=0,m=0CFU/250mL",
+     "result_normalized": "4.4×10²,未检出,6.0×10²,4.0×10²,27CFU/250mL"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5639"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "精选老姜",
+   "food_name_canonical": "老姜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-姜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "昆山润华商业有限公司浙江富阳分公司",
+   "sampler_addr": "浙江省杭州市富阳区富春街道孙权路209号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-10-28",
+   "fail_raw": "噻虫胺║0.60mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.60mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.60mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5640"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "核桃芝麻糕",
+   "food_name_canonical": "核桃芝麻糕",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "缙云县缙特土特产商行",
+   "sampler_addr": "浙江省丽水市缙云县五云街道仙都路79号",
+   "prod_name": "浙江老土地食品有限公司",
+   "prod_addr": "浙江省缙云县东渡工业区",
+   "prod_date": "2026-09-04",
+   "spec": "380克/盒",
+   "fail_raw": "柠檬黄║0.00180g/kg║不得使用；苋菜红║0.00808g/kg║不得使用；日落黄║0.00896g/kg║不得使用；亮蓝║0.00484g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "柠檬黄",
+     "item_norm": "柠檬黄",
+     "result": "0.00180g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00180g/kg"
+    },
+    {
+     "item": "苋菜红",
+     "item_norm": "苋菜红",
+     "result": "0.00808g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00808g/kg"
+    },
+    {
+     "item": "日落黄",
+     "item_norm": "日落黄",
+     "result": "0.00896g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00896g/kg"
+    },
+    {
+     "item": "亮蓝",
+     "item_norm": "亮蓝",
+     "result": "0.00484g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00484g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5641"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "豇豆",
+   "food_name_canonical": "豇豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-豇豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "余姚市庆宇蔬菜摊",
+   "sampler_addr": "余姚市三七市镇菜市场",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-10-12",
+   "fail_raw": "噻虫胺║0.069mg/kg║≤0.01mg/kg；倍硫磷║0.37mg/kg║≤0.05mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.069mg/kg",
+     "limit": "≤0.01mg/kg",
+     "limit_normalized": "≤0.01mg/kg",
+     "result_normalized": "0.069mg/kg"
+    },
+    {
+     "item": "倍硫磷",
+     "item_norm": "倍硫磷",
+     "result": "0.37mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.37mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5642"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "海蜇（自制）",
+   "food_name_canonical": "海蜇",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-生食动物性水产品（自制）",
+   "category": "餐饮食品-生食动物性水产品（自制）",
+   "sampler_name": "乐清城南余之味餐饮服务有限公司",
+   "sampler_addr": "浙江省温州市乐清市城南街道旭阳路1001号1幢101号-109号、154号-169号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-10-20",
+   "fail_raw": "铝的残留量(以即食海蜇中Al计)║700mg/kg║≤500mg/kg",
+   "failed_items": [
+    {
+     "item": "铝的残留量(以即食海蜇中Al计)",
+     "item_norm": "铝的残留量（以即食海蜇中Al计）",
+     "result": "700mg/kg",
+     "limit": "≤500mg/kg",
+     "limit_normalized": "≤500mg/kg",
+     "result_normalized": "700mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5643"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "生姜",
+   "food_name_canonical": "生姜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-姜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "平阳县鲜悦蔬菜经营部",
+   "sampler_addr": "浙江省温州市平阳县水头镇兴贸路一楼（平阳县水头兴贸菜市场192号摊位）",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-10-09",
+   "fail_raw": "噻虫胺║0.41mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.41mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.41mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5644"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "荷兰豆",
+   "food_name_canonical": "荷兰豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-食荚豌豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "义乌市韩亮鲜肉店",
+   "sampler_addr": "浙江省金华市义乌市中心菜市场",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-22",
+   "fail_raw": "噻虫胺║0.031mg/kg║≤0.01mg/kg；烯酰吗啉║0.20mg/kg║≤0.15mg/kg；多菌灵║0.050mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.031mg/kg",
+     "limit": "≤0.01mg/kg",
+     "limit_normalized": "≤0.01mg/kg",
+     "result_normalized": "0.031mg/kg"
+    },
+    {
+     "item": "烯酰吗啉",
+     "item_norm": "烯酰吗啉",
+     "result": "0.20mg/kg",
+     "limit": "≤0.15mg/kg",
+     "limit_normalized": "≤0.15mg/kg",
+     "result_normalized": "0.20mg/kg"
+    },
+    {
+     "item": "多菌灵",
+     "item_norm": "多菌灵",
+     "result": "0.050mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.050mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5645"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "桃子",
+   "food_name_canonical": "桃子",
+   "big_category": "水果类",
+   "sub_category": "水果类-桃",
+   "category": "食用农产品-水果类",
+   "sampler_name": "浙江福泰隆连锁超市有限公司下渎口店",
+   "sampler_addr": "浙江省金华市金东区多湖街道下渎口村博士街618号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-22",
+   "fail_raw": "苯醚甲环唑║1.17mg/kg║≤0.5mg/kg",
+   "failed_items": [
+    {
+     "item": "苯醚甲环唑",
+     "item_norm": "苯醚甲环唑",
+     "result": "1.17mg/kg",
+     "limit": "≤0.5mg/kg",
+     "limit_normalized": "≤0.5mg/kg",
+     "result_normalized": "1.17mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5646"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "豆腐",
+   "food_name_canonical": "豆腐",
+   "big_category": "豆制品",
+   "sub_category": "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+   "category": "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+   "sampler_name": "杭州余杭闲林综合农贸市场绍富豆制品店",
+   "sampler_addr": "浙江省杭州市余杭区闲林街道杭州余杭闲林综合农贸市场072-1",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-15",
+   "fail_raw": "山梨酸及其钾盐(以山梨酸计)║0.194g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "山梨酸及其钾盐(以山梨酸计)",
+     "item_norm": "山梨酸及其钾盐（以山梨酸计）",
+     "result": "0.194g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.194g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5647"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "餐盘（已消毒）",
+   "food_name_canonical": "餐盘",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-复用餐饮具（餐馆自行消毒）",
+   "category": "餐饮食品-复用餐饮具（餐馆自行消毒）",
+   "sampler_name": "温州市鹿城区大南宋红波餐饮店",
+   "sampler_addr": "浙江省温州市鹿城区虞师里213号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-20",
+   "fail_raw": "大肠菌群║检出大肠菌群/50cm²║不得检出",
+   "failed_items": [
+    {
+     "item": "大肠菌群",
+     "item_norm": "大肠菌群",
+     "result": "检出大肠菌群/50cm²",
+     "limit": "不得检出",
+     "limit_normalized": "不得检出",
+     "result_normalized": "检出大肠菌群/50cm²"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5648"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "腊鸡腿",
+   "food_name_canonical": "腊鸡腿",
+   "big_category": "肉制品",
+   "sub_category": "肉制品-腌腊肉制品",
+   "category": "肉制品-腌腊肉制品",
+   "sampler_name": "诸暨市姚克玲食品商店",
+   "sampler_addr": "浙江省绍兴市诸暨市大唐农贸市场",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-17",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.0276g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.0276g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0276g/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5649"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "小黄鱼",
+   "food_name_canonical": "小黄鱼",
+   "big_category": "水产品",
+   "sub_category": "水产品-海水鱼",
+   "category": "食用农产品-水产品",
+   "sampler_name": "丽水莲都鼎谷生鲜超市",
+   "sampler_addr": "浙江省丽水市莲都区白云街道金桥东街115、117、119、121号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-15",
+   "fail_raw": "恩诺沙星║379µg/kg║≤100µg/kg",
+   "failed_items": [
+    {
+     "item": "恩诺沙星",
+     "item_norm": "恩诺沙星",
+     "result": "379µg/kg",
+     "limit": "≤100µg/kg",
+     "limit_normalized": "≤100µg/kg",
+     "result_normalized": "379µg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5650"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "油条（自制）",
+   "food_name_canonical": "油条（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-油饼油条（自制）",
+   "category": "餐饮食品-油饼油条（自制）",
+   "sampler_name": "苍南县灵溪镇大包小包早餐店",
+   "sampler_addr": "浙江省温州市苍南县灵溪镇华侨路83-85号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-16",
+   "fail_raw": "铝的残留量(干样品,以Al计)║140mg/kg║≤100mg/kg",
+   "failed_items": [
+    {
+     "item": "铝的残留量(干样品,以Al计)",
+     "item_norm": "铝的残留量（干样品,以Al计）",
+     "result": "140mg/kg",
+     "limit": "≤100mg/kg",
+     "limit_normalized": "≤100mg/kg",
+     "result_normalized": "140mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5651"
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "鳊鱼",
+   "food_name_canonical": "鳊鱼",
+   "big_category": "水产品",
+   "sub_category": "水产品-淡水鱼",
+   "category": "食用农产品-水产品",
+   "sampler_name": "丽水市莲都区杰杰食品店",
+   "sampler_addr": "浙江省丽水市莲都区括苍北路365号MT新嬉里商业中心负一层B1区",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-09-17",
+   "fail_raw": "恩诺沙星║255µg/kg║≤100µg/kg",
+   "failed_items": [
+    {
+     "item": "恩诺沙星",
+     "item_norm": "恩诺沙星",
+     "result": "255µg/kg",
+     "limit": "≤100µg/kg",
+     "limit_normalized": "≤100µg/kg",
+     "result_normalized": "255µg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第41期",
+   "bulletin_date": "2026-12-21",
+   "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5652"
   }
  ],
  "by_canonical": {
@@ -185211,6 +187017,7 @@
    "餐饮食品-油饼油条（自制）",
    "餐饮食品-油饼油条（自制）",
    "餐饮食品-油饼油条（自制）",
+   "餐饮食品-油饼油条（自制）",
    "餐饮食品-油饼油条（自制）"
   ],
   "桑叶挂面": [
@@ -185218,6 +187025,8 @@
    "粮食加工品-挂面"
   ],
   "龙眼": [
+   "水果类-龙眼",
+   "水果类-龙眼",
    "水果类-龙眼",
    "水果类-龙眼",
    "水果类-龙眼",
@@ -185311,6 +187120,8 @@
    "调味品-其他香辛料调味品",
    "调味品-其他香辛料调味品",
    "调味品-其他香辛料调味品",
+   "蔬菜-姜",
+   "蔬菜-姜",
    "蔬菜-姜",
    "蔬菜-姜",
    "蔬菜-姜",
@@ -185596,6 +187407,7 @@
    "水果类-香蕉",
    "水果类-香蕉",
    "水果类-香蕉",
+   "水果类-香蕉",
    "水果类-香蕉"
   ],
   "虾爬子": [
@@ -185633,6 +187445,7 @@
    "调味品-辣椒、花椒、辣椒粉、花椒粉",
    "调味品-辣椒、花椒、辣椒粉、花椒粉",
    "调味品-辣椒、花椒、辣椒粉、花椒粉",
+   "蔬菜-辣椒",
    "蔬菜-辣椒",
    "蔬菜-辣椒",
    "蔬菜-辣椒",
@@ -186253,6 +188066,7 @@
   "牛肉": [
    "畜禽肉及副产品-牛肉",
    "畜禽肉及副产品-牛肉",
+   "畜禽肉及副产品-牛肉",
    "畜禽肉及副产品-牛肉"
   ],
   "虎皮三明治蛋糕": [
@@ -186407,6 +188221,8 @@
    "饮料-茶饮料",
    "茶叶及相关制品-茶叶",
    "茶叶及相关制品-茶叶",
+   "茶叶及相关制品-茶叶",
+   "茶叶及相关制品-茶叶",
    "茶叶及相关制品-茶叶"
   ],
   "玫瑰花露酒": [
@@ -186461,7 +188277,8 @@
    "蔬菜-姜",
    "调味品-其他香辛料调味品",
    "调味品-其他香辛料调味品",
-   "调味品-其他香辛料调味品"
+   "调味品-其他香辛料调味品",
+   "蔬菜-姜"
   ],
   "圆碗": [
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -186824,6 +188641,7 @@
    "蔬菜-豇豆",
    "蔬菜-豇豆",
    "蔬菜-豇豆",
+   "蔬菜-豇豆",
    "蔬菜-豇豆"
   ],
   "百年宋楼彩瓷6年": [
@@ -186927,6 +188745,7 @@
    "蔬菜-姜",
    "蔬菜-姜",
    "蔬菜-姜",
+   "蔬菜-姜",
    "蔬菜-姜"
   ],
   "淡水鱼": [
@@ -186962,9 +188781,11 @@
    "水果类-柑、橘",
    "水果类-柑、橘",
    "水果类-柑、橘",
-   "水果类-柑橘"
+   "水果类-柑橘",
+   "水果类-柑、橘"
   ],
   "餐盘": [
+   "餐饮食品-复用餐饮具（餐馆自行消毒）",
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -187420,6 +189241,9 @@
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
+   "蔬菜-食荚豌豆",
+   "蔬菜-食荚豌豆",
+   "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆"
   ],
   "山茶油": [
@@ -187626,6 +189450,7 @@
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
+   "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆"
   ],
   "亿年峯天然矿泉水": [
@@ -187706,12 +189531,15 @@
    "蔬菜制品-蔬菜干制品",
    "蔬菜制品-蔬菜干制品",
    "蔬菜制品-蔬菜干制品",
+   "蔬菜制品-蔬菜干制品",
+   "蔬菜制品-蔬菜干制品",
    "蔬菜制品-蔬菜干制品"
   ],
   "陈年五年绍兴花雕酒": [
    "酒类-黄酒"
   ],
   "鳊鱼": [
+   "水产品-淡水鱼",
    "水产品-淡水鱼",
    "水产品-淡水鱼",
    "水产品-淡水鱼",
@@ -187742,6 +189570,7 @@
    "蔬菜制品-酱腌菜"
   ],
   "红糖馒头（自制）": [
+   "餐饮食品-馒头花卷（自制）",
    "餐饮食品-馒头花卷（自制）",
    "餐饮食品-馒头花卷（自制）",
    "餐饮食品-馒头花卷（自制）",
@@ -187826,6 +189655,7 @@
    "饮料-包装饮用水",
    "饮料-包装饮用水",
    "饮料-包装饮用水",
+   "饮料-其他类饮用水",
    "饮料-其他类饮用水"
   ],
   "葵花籽油": [
@@ -188139,6 +189969,7 @@
    "肉制品-酱卤肉制品"
   ],
   "萝卜": [
+   "蔬菜-萝卜",
    "蔬菜-萝卜",
    "蔬菜-萝卜",
    "蔬菜-萝卜",
@@ -191189,6 +193020,8 @@
    "蔬菜-茄子",
    "蔬菜-茄子",
    "蔬菜-茄子",
+   "蔬菜-茄子",
+   "蔬菜-茄子",
    "蔬菜-茄子"
   ],
   "草鱼": [
@@ -191900,6 +193733,7 @@
    "餐饮食品-除上述类别的餐饮加工自制食品"
   ],
   "凉皮（自制）": [
+   "餐饮食品-凉皮（自制）",
    "餐饮食品-凉皮（自制）",
    "餐饮食品-凉皮（自制）",
    "餐饮食品-凉皮（自制）",
@@ -194799,7 +196633,8 @@
    "茶叶及相关制品-茶叶"
   ],
   "豆腐": [
-   "豆制品-豆制品"
+   "豆制品-豆制品",
+   "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
   ],
   "盒装龙眼": [
    "水果类-龙眼",
@@ -195863,6 +197698,7 @@
    "调味品-其他液体调味料"
   ],
   "泰式奶茶（自制）": [
+   "餐饮食品-奶茶（自制）",
    "餐饮食品-奶茶（自制）"
   ],
   "肉松椒盐伍仁糕": [
@@ -197186,6 +199022,76 @@
   ],
   "乌龙茶（含茶制品）": [
    "茶叶及相关制品-茶叶"
+  ],
+  "冰糖雪梨菊花茶": [
+   "茶叶及相关制品-代用茶"
+  ],
+  "新港胡氏茶干": [
+   "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
+  ],
+  "复合益生菌冻干粉": [
+   "饮料-固体饮料"
+  ],
+  "桂花酥糖": [
+   "糖果制品-糖果"
+  ],
+  "黑红枸杞桑葚茶": [
+   "茶叶及相关制品-代用茶"
+  ],
+  "咸鲜芝麻叶": [
+   "蔬菜制品-酱腌菜"
+  ],
+  "盐水鸭腿": [
+   "肉制品-酱卤肉制品"
+  ],
+  "原浆酒": [
+   "酒类-白酒"
+  ],
+  "水晶年糕": [
+   "粮食加工品-米粉制品"
+  ],
+  "拔丝蛋糕（自制）": [
+   "餐饮食品-糕点（自制）"
+  ],
+  "小黄鱼": [
+   "水产品-海水鱼",
+   "水产品-海水鱼"
+  ],
+  "超软浮云曲奇": [
+   "糕点-糕点"
+  ],
+  "甘草桃肉": [
+   "水果制品-蜜饯"
+  ],
+  "可可味饼干": [
+   "饼干-饼干"
+  ],
+  "腌大蒜": [
+   "蔬菜制品-酱腌菜"
+  ],
+  "无矾油条（自制）": [
+   "餐饮食品-油饼油条（自制）"
+  ],
+  "手工烧饼": [
+   "糕点-糕点"
+  ],
+  "泰式手标红奶茶（自制）": [
+   "餐饮食品-奶茶（自制）"
+  ],
+  "南瓜红糖馒头（自制）": [
+   "餐饮食品-馒头花卷（自制）"
+  ],
+  "核桃芝麻糕": [
+   "糕点-糕点"
+  ],
+  "海蜇": [
+   "餐饮食品-生食动物性水产品（自制）"
+  ],
+  "桃子": [
+   "水果类-桃"
+  ],
+  "腊鸡腿": [
+   "肉制品-腌腊肉制品"
   ]
  },
  "by_category": {
@@ -198074,7 +199980,20 @@
    "蔬菜-食荚豌豆",
    "蔬菜-辣椒",
    "蔬菜-山药",
-   "蔬菜-山药"
+   "蔬菜-山药",
+   "蔬菜-茄子",
+   "蔬菜-辣椒",
+   "蔬菜-茄子",
+   "蔬菜-萝卜",
+   "蔬菜-姜",
+   "蔬菜-食荚豌豆",
+   "蔬菜-食荚豌豆",
+   "蔬菜-姜",
+   "蔬菜-食荚豌豆",
+   "蔬菜-姜",
+   "蔬菜-豇豆",
+   "蔬菜-姜",
+   "蔬菜-食荚豌豆"
   ],
   "餐饮食品": [
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -199102,7 +201021,17 @@
    "餐饮食品-除上述类别的餐饮加工自制食品",
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
    "餐饮食品-除上述类别的餐饮加工自制食品",
-   "餐饮食品-复用餐饮具（餐馆自行消毒）"
+   "餐饮食品-复用餐饮具（餐馆自行消毒）",
+   "餐饮食品-糕点（自制）",
+   "餐饮食品-奶茶（自制）",
+   "餐饮食品-油饼油条（自制）",
+   "餐饮食品-凉皮（自制）",
+   "餐饮食品-奶茶（自制）",
+   "餐饮食品-馒头花卷（自制）",
+   "餐饮食品-馒头花卷（自制）",
+   "餐饮食品-生食动物性水产品（自制）",
+   "餐饮食品-复用餐饮具（餐馆自行消毒）",
+   "餐饮食品-油饼油条（自制）"
   ],
   "粮食加工品": [
    "粮食加工品-挂面",
@@ -199258,7 +201187,8 @@
    "粮食加工品-其他谷物粉类制成品",
    "粮食加工品-谷物加工品",
    "粮食加工品-挂面",
-   "粮食加工品-生湿面制品"
+   "粮食加工品-生湿面制品",
+   "粮食加工品-米粉制品"
   ],
   "水果类": [
    "水果类-龙眼",
@@ -199625,7 +201555,12 @@
    "水果类-芒果",
    "水果类-龙眼",
    "水果类-芒果",
-   "水果类-梨"
+   "水果类-梨",
+   "水果类-柑、橘",
+   "水果类-香蕉",
+   "水果类-龙眼",
+   "水果类-龙眼",
+   "水果类-桃"
   ],
   "水产制品": [
    "水产制品-预制动物性水产干制品",
@@ -199795,7 +201730,8 @@
    "水果制品-蜜饯",
    "水果制品-蜜饯",
    "水果制品-蜜饯",
-   "水果制品-水果干制品"
+   "水果制品-水果干制品",
+   "水果制品-蜜饯"
   ],
   "糕点": [
    "糕点-糕点",
@@ -200164,6 +202100,9 @@
    "糕点-糕点",
    "糕点-糕点",
    "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
    "糕点-糕点"
   ],
   "豆制品": [
@@ -200234,6 +202173,8 @@
    "豆制品-其他豆制品",
    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
    "豆制品-非发酵性豆制品",
+   "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+   "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
   ],
   "饮料": [
@@ -200578,7 +202519,9 @@
    "饮料-其他类饮用水",
    "饮料-其他类饮用水",
    "饮料-碳酸饮料（汽水）",
-   "饮料-蛋白饮料"
+   "饮料-蛋白饮料",
+   "饮料-固体饮料",
+   "饮料-其他类饮用水"
   ],
   "酒类": [
    "酒类-黄酒",
@@ -200796,7 +202739,8 @@
    "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
    "酒类-其他蒸馏酒",
    "酒类-白酒",
-   "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
+   "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
+   "酒类-白酒"
   ],
   "鲜蛋": [
    "鲜蛋-鸡蛋",
@@ -201249,7 +203193,11 @@
    "蔬菜制品-酱腌菜",
    "蔬菜制品-酱腌菜",
    "蔬菜制品-酱腌菜",
-   "蔬菜制品-酱腌菜"
+   "蔬菜制品-酱腌菜",
+   "蔬菜制品-酱腌菜",
+   "蔬菜制品-蔬菜干制品",
+   "蔬菜制品-酱腌菜",
+   "蔬菜制品-蔬菜干制品"
   ],
   "方便食品": [
    "方便食品-其他类方便食品",
@@ -201929,6 +203877,9 @@
    "水产品-海水虾",
    "水产品-其他水产品",
    "水产品-海水鱼",
+   "水产品-淡水鱼",
+   "水产品-海水鱼",
+   "水产品-海水鱼",
    "水产品-淡水鱼"
   ],
   "食用油、油脂及其制品": [
@@ -202138,6 +204089,10 @@
    "茶叶及相关制品-茶叶",
    "茶叶及相关制品-茶叶",
    "茶叶及相关制品-茶叶",
+   "茶叶及相关制品-茶叶",
+   "茶叶及相关制品-代用茶",
+   "茶叶及相关制品-代用茶",
+   "茶叶及相关制品-茶叶",
    "茶叶及相关制品-茶叶"
   ],
   "蜂产品": [
@@ -202241,7 +204196,8 @@
    "糖果制品-糖果",
    "糖果制品-果冻",
    "糖果制品-糖果",
-   "糖果制品-果冻"
+   "糖果制品-果冻",
+   "糖果制品-糖果"
   ],
   "肉制品": [
    "肉制品-酱卤肉制品",
@@ -202416,7 +204372,9 @@
    "肉制品-酱卤肉制品",
    "肉制品-酱卤肉制品",
    "肉制品-酱卤肉制品",
-   "肉制品-酱卤肉制品"
+   "肉制品-酱卤肉制品",
+   "肉制品-酱卤肉制品",
+   "肉制品-腌腊肉制品"
   ],
   "畜禽肉及副产品": [
    "畜禽肉及副产品-牛肉",
@@ -202443,7 +204401,8 @@
    "畜禽肉及副产品-鸡肉",
    "畜禽肉及副产品-其他畜副产品",
    "畜禽肉及副产品-牛肉",
-   "畜禽肉及副产品-畜禽肉及副产品"
+   "畜禽肉及副产品-畜禽肉及副产品",
+   "畜禽肉及副产品-牛肉"
   ],
   "特殊膳食食品": [
    "特殊膳食食品-运动营养食品",
@@ -202537,6 +204496,7 @@
    "特殊膳食食品-运动营养食品"
   ],
   "饼干": [
+   "饼干-饼干",
    "饼干-饼干",
    "饼干-饼干",
    "饼干-饼干",
@@ -202919,6 +204879,7 @@
    "餐饮食品",
    "餐饮食品",
    "餐饮食品",
+   "餐饮食品",
    "餐饮食品"
   ],
   "桑叶挂面": [
@@ -202926,6 +204887,8 @@
    "粮食加工品"
   ],
   "龙眼": [
+   "水果类",
+   "水果类",
    "水果类",
    "水果类",
    "水果类",
@@ -203019,6 +204982,8 @@
    "调味品",
    "调味品",
    "调味品",
+   "蔬菜",
+   "蔬菜",
    "蔬菜",
    "蔬菜",
    "蔬菜",
@@ -203304,6 +205269,7 @@
    "水果类",
    "水果类",
    "水果类",
+   "水果类",
    "水果类"
   ],
   "虾爬子": [
@@ -203341,6 +205307,7 @@
    "调味品",
    "调味品",
    "调味品",
+   "蔬菜",
    "蔬菜",
    "蔬菜",
    "蔬菜",
@@ -203961,6 +205928,7 @@
   "牛肉": [
    "畜禽肉及副产品",
    "畜禽肉及副产品",
+   "畜禽肉及副产品",
    "畜禽肉及副产品"
   ],
   "虎皮三明治蛋糕": [
@@ -204115,6 +206083,8 @@
    "饮料",
    "茶叶及相关制品",
    "茶叶及相关制品",
+   "茶叶及相关制品",
+   "茶叶及相关制品",
    "茶叶及相关制品"
   ],
   "玫瑰花露酒": [
@@ -204169,7 +206139,8 @@
    "蔬菜",
    "调味品",
    "调味品",
-   "调味品"
+   "调味品",
+   "蔬菜"
   ],
   "圆碗": [
    "餐饮食品",
@@ -204532,6 +206503,7 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "百年宋楼彩瓷6年": [
@@ -204635,6 +206607,7 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "淡水鱼": [
@@ -204670,9 +206643,11 @@
    "水果类",
    "水果类",
    "水果类",
+   "水果类",
    "水果类"
   ],
   "餐盘": [
+   "餐饮食品",
    "餐饮食品",
    "餐饮食品",
    "餐饮食品",
@@ -205128,6 +207103,9 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
+   "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "山茶油": [
@@ -205334,6 +207312,7 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "亿年峯天然矿泉水": [
@@ -205414,12 +207393,15 @@
    "蔬菜制品",
    "蔬菜制品",
    "蔬菜制品",
+   "蔬菜制品",
+   "蔬菜制品",
    "蔬菜制品"
   ],
   "陈年五年绍兴花雕酒": [
    "酒类"
   ],
   "鳊鱼": [
+   "水产品",
    "水产品",
    "水产品",
    "水产品",
@@ -205450,6 +207432,7 @@
    "蔬菜制品"
   ],
   "红糖馒头（自制）": [
+   "餐饮食品",
    "餐饮食品",
    "餐饮食品",
    "餐饮食品",
@@ -205514,6 +207497,7 @@
    "炒货食品及坚果制品"
   ],
   "包装饮用水": [
+   "饮料",
    "饮料",
    "饮料",
    "饮料",
@@ -205847,6 +207831,7 @@
    "肉制品"
   ],
   "萝卜": [
+   "蔬菜",
    "蔬菜",
    "蔬菜",
    "蔬菜",
@@ -208897,6 +210882,8 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "草鱼": [
@@ -209608,6 +211595,7 @@
    "餐饮食品"
   ],
   "凉皮（自制）": [
+   "餐饮食品",
    "餐饮食品",
    "餐饮食品",
    "餐饮食品",
@@ -212507,6 +214495,7 @@
    "茶叶及相关制品"
   ],
   "豆腐": [
+   "豆制品",
    "豆制品"
   ],
   "盒装龙眼": [
@@ -213571,6 +215560,7 @@
    "调味品"
   ],
   "泰式奶茶（自制）": [
+   "餐饮食品",
    "餐饮食品"
   ],
   "肉松椒盐伍仁糕": [
@@ -214894,6 +216884,76 @@
   ],
   "乌龙茶（含茶制品）": [
    "茶叶及相关制品"
+  ],
+  "冰糖雪梨菊花茶": [
+   "茶叶及相关制品"
+  ],
+  "新港胡氏茶干": [
+   "豆制品"
+  ],
+  "复合益生菌冻干粉": [
+   "饮料"
+  ],
+  "桂花酥糖": [
+   "糖果制品"
+  ],
+  "黑红枸杞桑葚茶": [
+   "茶叶及相关制品"
+  ],
+  "咸鲜芝麻叶": [
+   "蔬菜制品"
+  ],
+  "盐水鸭腿": [
+   "肉制品"
+  ],
+  "原浆酒": [
+   "酒类"
+  ],
+  "水晶年糕": [
+   "粮食加工品"
+  ],
+  "拔丝蛋糕（自制）": [
+   "餐饮食品"
+  ],
+  "小黄鱼": [
+   "水产品",
+   "水产品"
+  ],
+  "超软浮云曲奇": [
+   "糕点"
+  ],
+  "甘草桃肉": [
+   "水果制品"
+  ],
+  "可可味饼干": [
+   "饼干"
+  ],
+  "腌大蒜": [
+   "蔬菜制品"
+  ],
+  "无矾油条（自制）": [
+   "餐饮食品"
+  ],
+  "手工烧饼": [
+   "糕点"
+  ],
+  "泰式手标红奶茶（自制）": [
+   "餐饮食品"
+  ],
+  "南瓜红糖馒头（自制）": [
+   "餐饮食品"
+  ],
+  "核桃芝麻糕": [
+   "糕点"
+  ],
+  "海蜇": [
+   "餐饮食品"
+  ],
+  "桃子": [
+   "水果类"
+  ],
+  "腊鸡腿": [
+   "肉制品"
   ]
  },
  "project_weight": {
@@ -214997,6 +217057,7 @@
     "餐饮食品-油饼油条（自制）",
     "餐饮食品-油饼油条（自制）",
     "餐饮食品-油饼油条（自制）",
+    "餐饮食品-油饼油条（自制）",
     "餐饮食品-油饼油条（自制）"
    ],
    "桑叶挂面": [
@@ -215004,6 +217065,8 @@
     "粮食加工品-挂面"
    ],
    "龙眼": [
+    "水果类-龙眼",
+    "水果类-龙眼",
     "水果类-龙眼",
     "水果类-龙眼",
     "水果类-龙眼",
@@ -215097,6 +217160,8 @@
     "调味品-其他香辛料调味品",
     "调味品-其他香辛料调味品",
     "调味品-其他香辛料调味品",
+    "蔬菜-姜",
+    "蔬菜-姜",
     "蔬菜-姜",
     "蔬菜-姜",
     "蔬菜-姜",
@@ -215382,6 +217447,7 @@
     "水果类-香蕉",
     "水果类-香蕉",
     "水果类-香蕉",
+    "水果类-香蕉",
     "水果类-香蕉"
    ],
    "虾爬子": [
@@ -215419,6 +217485,7 @@
     "调味品-辣椒、花椒、辣椒粉、花椒粉",
     "调味品-辣椒、花椒、辣椒粉、花椒粉",
     "调味品-辣椒、花椒、辣椒粉、花椒粉",
+    "蔬菜-辣椒",
     "蔬菜-辣椒",
     "蔬菜-辣椒",
     "蔬菜-辣椒",
@@ -216039,6 +218106,7 @@
    "牛肉": [
     "畜禽肉及副产品-牛肉",
     "畜禽肉及副产品-牛肉",
+    "畜禽肉及副产品-牛肉",
     "畜禽肉及副产品-牛肉"
    ],
    "虎皮三明治蛋糕": [
@@ -216193,6 +218261,8 @@
     "饮料-茶饮料",
     "茶叶及相关制品-茶叶",
     "茶叶及相关制品-茶叶",
+    "茶叶及相关制品-茶叶",
+    "茶叶及相关制品-茶叶",
     "茶叶及相关制品-茶叶"
    ],
    "玫瑰花露酒": [
@@ -216247,7 +218317,8 @@
     "蔬菜-姜",
     "调味品-其他香辛料调味品",
     "调味品-其他香辛料调味品",
-    "调味品-其他香辛料调味品"
+    "调味品-其他香辛料调味品",
+    "蔬菜-姜"
    ],
    "圆碗": [
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -216610,6 +218681,7 @@
     "蔬菜-豇豆",
     "蔬菜-豇豆",
     "蔬菜-豇豆",
+    "蔬菜-豇豆",
     "蔬菜-豇豆"
    ],
    "百年宋楼彩瓷6年": [
@@ -216713,6 +218785,7 @@
     "蔬菜-姜",
     "蔬菜-姜",
     "蔬菜-姜",
+    "蔬菜-姜",
     "蔬菜-姜"
    ],
    "淡水鱼": [
@@ -216748,9 +218821,11 @@
     "水果类-柑、橘",
     "水果类-柑、橘",
     "水果类-柑、橘",
-    "水果类-柑橘"
+    "水果类-柑橘",
+    "水果类-柑、橘"
    ],
    "餐盘": [
+    "餐饮食品-复用餐饮具（餐馆自行消毒）",
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -217206,6 +219281,9 @@
     "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆",
+    "蔬菜-食荚豌豆",
+    "蔬菜-食荚豌豆",
+    "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆"
    ],
    "山茶油": [
@@ -217412,6 +219490,7 @@
     "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆",
+    "蔬菜-食荚豌豆",
     "蔬菜-食荚豌豆"
    ],
    "亿年峯天然矿泉水": [
@@ -217492,12 +219571,15 @@
     "蔬菜制品-蔬菜干制品",
     "蔬菜制品-蔬菜干制品",
     "蔬菜制品-蔬菜干制品",
+    "蔬菜制品-蔬菜干制品",
+    "蔬菜制品-蔬菜干制品",
     "蔬菜制品-蔬菜干制品"
    ],
    "陈年五年绍兴花雕酒": [
     "酒类-黄酒"
    ],
    "鳊鱼": [
+    "水产品-淡水鱼",
     "水产品-淡水鱼",
     "水产品-淡水鱼",
     "水产品-淡水鱼",
@@ -217528,6 +219610,7 @@
     "蔬菜制品-酱腌菜"
    ],
    "红糖馒头（自制）": [
+    "餐饮食品-馒头花卷（自制）",
     "餐饮食品-馒头花卷（自制）",
     "餐饮食品-馒头花卷（自制）",
     "餐饮食品-馒头花卷（自制）",
@@ -217612,6 +219695,7 @@
     "饮料-包装饮用水",
     "饮料-包装饮用水",
     "饮料-包装饮用水",
+    "饮料-其他类饮用水",
     "饮料-其他类饮用水"
    ],
    "葵花籽油": [
@@ -217925,6 +220009,7 @@
     "肉制品-酱卤肉制品"
    ],
    "萝卜": [
+    "蔬菜-萝卜",
     "蔬菜-萝卜",
     "蔬菜-萝卜",
     "蔬菜-萝卜",
@@ -220975,6 +223060,8 @@
     "蔬菜-茄子",
     "蔬菜-茄子",
     "蔬菜-茄子",
+    "蔬菜-茄子",
+    "蔬菜-茄子",
     "蔬菜-茄子"
    ],
    "草鱼": [
@@ -221686,6 +223773,7 @@
     "餐饮食品-除上述类别的餐饮加工自制食品"
    ],
    "凉皮（自制）": [
+    "餐饮食品-凉皮（自制）",
     "餐饮食品-凉皮（自制）",
     "餐饮食品-凉皮（自制）",
     "餐饮食品-凉皮（自制）",
@@ -224585,7 +226673,8 @@
     "茶叶及相关制品-茶叶"
    ],
    "豆腐": [
-    "豆制品-豆制品"
+    "豆制品-豆制品",
+    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
    ],
    "盒装龙眼": [
     "水果类-龙眼",
@@ -225649,6 +227738,7 @@
     "调味品-其他液体调味料"
    ],
    "泰式奶茶（自制）": [
+    "餐饮食品-奶茶（自制）",
     "餐饮食品-奶茶（自制）"
    ],
    "肉松椒盐伍仁糕": [
@@ -226972,6 +229062,76 @@
    ],
    "乌龙茶（含茶制品）": [
     "茶叶及相关制品-茶叶"
+   ],
+   "冰糖雪梨菊花茶": [
+    "茶叶及相关制品-代用茶"
+   ],
+   "新港胡氏茶干": [
+    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
+   ],
+   "复合益生菌冻干粉": [
+    "饮料-固体饮料"
+   ],
+   "桂花酥糖": [
+    "糖果制品-糖果"
+   ],
+   "黑红枸杞桑葚茶": [
+    "茶叶及相关制品-代用茶"
+   ],
+   "咸鲜芝麻叶": [
+    "蔬菜制品-酱腌菜"
+   ],
+   "盐水鸭腿": [
+    "肉制品-酱卤肉制品"
+   ],
+   "原浆酒": [
+    "酒类-白酒"
+   ],
+   "水晶年糕": [
+    "粮食加工品-米粉制品"
+   ],
+   "拔丝蛋糕（自制）": [
+    "餐饮食品-糕点（自制）"
+   ],
+   "小黄鱼": [
+    "水产品-海水鱼",
+    "水产品-海水鱼"
+   ],
+   "超软浮云曲奇": [
+    "糕点-糕点"
+   ],
+   "甘草桃肉": [
+    "水果制品-蜜饯"
+   ],
+   "可可味饼干": [
+    "饼干-饼干"
+   ],
+   "腌大蒜": [
+    "蔬菜制品-酱腌菜"
+   ],
+   "无矾油条（自制）": [
+    "餐饮食品-油饼油条（自制）"
+   ],
+   "手工烧饼": [
+    "糕点-糕点"
+   ],
+   "泰式手标红奶茶（自制）": [
+    "餐饮食品-奶茶（自制）"
+   ],
+   "南瓜红糖馒头（自制）": [
+    "餐饮食品-馒头花卷（自制）"
+   ],
+   "核桃芝麻糕": [
+    "糕点-糕点"
+   ],
+   "海蜇": [
+    "餐饮食品-生食动物性水产品（自制）"
+   ],
+   "桃子": [
+    "水果类-桃"
+   ],
+   "腊鸡腿": [
+    "肉制品-腌腊肉制品"
    ]
   },
   "by_category": {
@@ -227860,7 +230020,20 @@
     "蔬菜-食荚豌豆",
     "蔬菜-辣椒",
     "蔬菜-山药",
-    "蔬菜-山药"
+    "蔬菜-山药",
+    "蔬菜-茄子",
+    "蔬菜-辣椒",
+    "蔬菜-茄子",
+    "蔬菜-萝卜",
+    "蔬菜-姜",
+    "蔬菜-食荚豌豆",
+    "蔬菜-食荚豌豆",
+    "蔬菜-姜",
+    "蔬菜-食荚豌豆",
+    "蔬菜-姜",
+    "蔬菜-豇豆",
+    "蔬菜-姜",
+    "蔬菜-食荚豌豆"
    ],
    "餐饮食品": [
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -228888,7 +231061,17 @@
     "餐饮食品-除上述类别的餐饮加工自制食品",
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
     "餐饮食品-除上述类别的餐饮加工自制食品",
-    "餐饮食品-复用餐饮具（餐馆自行消毒）"
+    "餐饮食品-复用餐饮具（餐馆自行消毒）",
+    "餐饮食品-糕点（自制）",
+    "餐饮食品-奶茶（自制）",
+    "餐饮食品-油饼油条（自制）",
+    "餐饮食品-凉皮（自制）",
+    "餐饮食品-奶茶（自制）",
+    "餐饮食品-馒头花卷（自制）",
+    "餐饮食品-馒头花卷（自制）",
+    "餐饮食品-生食动物性水产品（自制）",
+    "餐饮食品-复用餐饮具（餐馆自行消毒）",
+    "餐饮食品-油饼油条（自制）"
    ],
    "粮食加工品": [
     "粮食加工品-挂面",
@@ -229044,7 +231227,8 @@
     "粮食加工品-其他谷物粉类制成品",
     "粮食加工品-谷物加工品",
     "粮食加工品-挂面",
-    "粮食加工品-生湿面制品"
+    "粮食加工品-生湿面制品",
+    "粮食加工品-米粉制品"
    ],
    "水果类": [
     "水果类-龙眼",
@@ -229411,7 +231595,12 @@
     "水果类-芒果",
     "水果类-龙眼",
     "水果类-芒果",
-    "水果类-梨"
+    "水果类-梨",
+    "水果类-柑、橘",
+    "水果类-香蕉",
+    "水果类-龙眼",
+    "水果类-龙眼",
+    "水果类-桃"
    ],
    "水产制品": [
     "水产制品-预制动物性水产干制品",
@@ -229581,7 +231770,8 @@
     "水果制品-蜜饯",
     "水果制品-蜜饯",
     "水果制品-蜜饯",
-    "水果制品-水果干制品"
+    "水果制品-水果干制品",
+    "水果制品-蜜饯"
    ],
    "糕点": [
     "糕点-糕点",
@@ -229950,6 +232140,9 @@
     "糕点-糕点",
     "糕点-糕点",
     "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
     "糕点-糕点"
    ],
    "豆制品": [
@@ -230020,6 +232213,8 @@
     "豆制品-其他豆制品",
     "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
     "豆制品-非发酵性豆制品",
+    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
+    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
     "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）"
    ],
    "饮料": [
@@ -230364,7 +232559,9 @@
     "饮料-其他类饮用水",
     "饮料-其他类饮用水",
     "饮料-碳酸饮料（汽水）",
-    "饮料-蛋白饮料"
+    "饮料-蛋白饮料",
+    "饮料-固体饮料",
+    "饮料-其他类饮用水"
    ],
    "酒类": [
     "酒类-黄酒",
@@ -230582,7 +232779,8 @@
     "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
     "酒类-其他蒸馏酒",
     "酒类-白酒",
-    "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
+    "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
+    "酒类-白酒"
    ],
    "鲜蛋": [
     "鲜蛋-鸡蛋",
@@ -231035,7 +233233,11 @@
     "蔬菜制品-酱腌菜",
     "蔬菜制品-酱腌菜",
     "蔬菜制品-酱腌菜",
-    "蔬菜制品-酱腌菜"
+    "蔬菜制品-酱腌菜",
+    "蔬菜制品-酱腌菜",
+    "蔬菜制品-蔬菜干制品",
+    "蔬菜制品-酱腌菜",
+    "蔬菜制品-蔬菜干制品"
    ],
    "方便食品": [
     "方便食品-其他类方便食品",
@@ -231715,6 +233917,9 @@
     "水产品-海水虾",
     "水产品-其他水产品",
     "水产品-海水鱼",
+    "水产品-淡水鱼",
+    "水产品-海水鱼",
+    "水产品-海水鱼",
     "水产品-淡水鱼"
    ],
    "食用油、油脂及其制品": [
@@ -231924,6 +234129,10 @@
     "茶叶及相关制品-茶叶",
     "茶叶及相关制品-茶叶",
     "茶叶及相关制品-茶叶",
+    "茶叶及相关制品-茶叶",
+    "茶叶及相关制品-代用茶",
+    "茶叶及相关制品-代用茶",
+    "茶叶及相关制品-茶叶",
     "茶叶及相关制品-茶叶"
    ],
    "蜂产品": [
@@ -232027,7 +234236,8 @@
     "糖果制品-糖果",
     "糖果制品-果冻",
     "糖果制品-糖果",
-    "糖果制品-果冻"
+    "糖果制品-果冻",
+    "糖果制品-糖果"
    ],
    "肉制品": [
     "肉制品-酱卤肉制品",
@@ -232202,7 +234412,9 @@
     "肉制品-酱卤肉制品",
     "肉制品-酱卤肉制品",
     "肉制品-酱卤肉制品",
-    "肉制品-酱卤肉制品"
+    "肉制品-酱卤肉制品",
+    "肉制品-酱卤肉制品",
+    "肉制品-腌腊肉制品"
    ],
    "畜禽肉及副产品": [
     "畜禽肉及副产品-牛肉",
@@ -232229,7 +234441,8 @@
     "畜禽肉及副产品-鸡肉",
     "畜禽肉及副产品-其他畜副产品",
     "畜禽肉及副产品-牛肉",
-    "畜禽肉及副产品-畜禽肉及副产品"
+    "畜禽肉及副产品-畜禽肉及副产品",
+    "畜禽肉及副产品-牛肉"
    ],
    "特殊膳食食品": [
     "特殊膳食食品-运动营养食品",
@@ -232323,6 +234536,7 @@
     "特殊膳食食品-运动营养食品"
    ],
    "饼干": [
+    "饼干-饼干",
     "饼干-饼干",
     "饼干-饼干",
     "饼干-饼干",
@@ -232705,6 +234919,7 @@
     "餐饮食品",
     "餐饮食品",
     "餐饮食品",
+    "餐饮食品",
     "餐饮食品"
    ],
    "桑叶挂面": [
@@ -232712,6 +234927,8 @@
     "粮食加工品"
    ],
    "龙眼": [
+    "水果类",
+    "水果类",
     "水果类",
     "水果类",
     "水果类",
@@ -232805,6 +235022,8 @@
     "调味品",
     "调味品",
     "调味品",
+    "蔬菜",
+    "蔬菜",
     "蔬菜",
     "蔬菜",
     "蔬菜",
@@ -233090,6 +235309,7 @@
     "水果类",
     "水果类",
     "水果类",
+    "水果类",
     "水果类"
    ],
    "虾爬子": [
@@ -233127,6 +235347,7 @@
     "调味品",
     "调味品",
     "调味品",
+    "蔬菜",
     "蔬菜",
     "蔬菜",
     "蔬菜",
@@ -233747,6 +235968,7 @@
    "牛肉": [
     "畜禽肉及副产品",
     "畜禽肉及副产品",
+    "畜禽肉及副产品",
     "畜禽肉及副产品"
    ],
    "虎皮三明治蛋糕": [
@@ -233901,6 +236123,8 @@
     "饮料",
     "茶叶及相关制品",
     "茶叶及相关制品",
+    "茶叶及相关制品",
+    "茶叶及相关制品",
     "茶叶及相关制品"
    ],
    "玫瑰花露酒": [
@@ -233955,7 +236179,8 @@
     "蔬菜",
     "调味品",
     "调味品",
-    "调味品"
+    "调味品",
+    "蔬菜"
    ],
    "圆碗": [
     "餐饮食品",
@@ -234318,6 +236543,7 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "百年宋楼彩瓷6年": [
@@ -234421,6 +236647,7 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "淡水鱼": [
@@ -234456,9 +236683,11 @@
     "水果类",
     "水果类",
     "水果类",
+    "水果类",
     "水果类"
    ],
    "餐盘": [
+    "餐饮食品",
     "餐饮食品",
     "餐饮食品",
     "餐饮食品",
@@ -234914,6 +237143,9 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
+    "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "山茶油": [
@@ -235120,6 +237352,7 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "亿年峯天然矿泉水": [
@@ -235200,12 +237433,15 @@
     "蔬菜制品",
     "蔬菜制品",
     "蔬菜制品",
+    "蔬菜制品",
+    "蔬菜制品",
     "蔬菜制品"
    ],
    "陈年五年绍兴花雕酒": [
     "酒类"
    ],
    "鳊鱼": [
+    "水产品",
     "水产品",
     "水产品",
     "水产品",
@@ -235236,6 +237472,7 @@
     "蔬菜制品"
    ],
    "红糖馒头（自制）": [
+    "餐饮食品",
     "餐饮食品",
     "餐饮食品",
     "餐饮食品",
@@ -235300,6 +237537,7 @@
     "炒货食品及坚果制品"
    ],
    "包装饮用水": [
+    "饮料",
     "饮料",
     "饮料",
     "饮料",
@@ -235633,6 +237871,7 @@
     "肉制品"
    ],
    "萝卜": [
+    "蔬菜",
     "蔬菜",
     "蔬菜",
     "蔬菜",
@@ -238683,6 +240922,8 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "草鱼": [
@@ -239394,6 +241635,7 @@
     "餐饮食品"
    ],
    "凉皮（自制）": [
+    "餐饮食品",
     "餐饮食品",
     "餐饮食品",
     "餐饮食品",
@@ -242293,6 +244535,7 @@
     "茶叶及相关制品"
    ],
    "豆腐": [
+    "豆制品",
     "豆制品"
    ],
    "盒装龙眼": [
@@ -243357,6 +245600,7 @@
     "调味品"
    ],
    "泰式奶茶（自制）": [
+    "餐饮食品",
     "餐饮食品"
    ],
    "肉松椒盐伍仁糕": [
@@ -244680,6 +246924,76 @@
    ],
    "乌龙茶（含茶制品）": [
     "茶叶及相关制品"
+   ],
+   "冰糖雪梨菊花茶": [
+    "茶叶及相关制品"
+   ],
+   "新港胡氏茶干": [
+    "豆制品"
+   ],
+   "复合益生菌冻干粉": [
+    "饮料"
+   ],
+   "桂花酥糖": [
+    "糖果制品"
+   ],
+   "黑红枸杞桑葚茶": [
+    "茶叶及相关制品"
+   ],
+   "咸鲜芝麻叶": [
+    "蔬菜制品"
+   ],
+   "盐水鸭腿": [
+    "肉制品"
+   ],
+   "原浆酒": [
+    "酒类"
+   ],
+   "水晶年糕": [
+    "粮食加工品"
+   ],
+   "拔丝蛋糕（自制）": [
+    "餐饮食品"
+   ],
+   "小黄鱼": [
+    "水产品",
+    "水产品"
+   ],
+   "超软浮云曲奇": [
+    "糕点"
+   ],
+   "甘草桃肉": [
+    "水果制品"
+   ],
+   "可可味饼干": [
+    "饼干"
+   ],
+   "腌大蒜": [
+    "蔬菜制品"
+   ],
+   "无矾油条（自制）": [
+    "餐饮食品"
+   ],
+   "手工烧饼": [
+    "糕点"
+   ],
+   "泰式手标红奶茶（自制）": [
+    "餐饮食品"
+   ],
+   "南瓜红糖馒头（自制）": [
+    "餐饮食品"
+   ],
+   "核桃芝麻糕": [
+    "糕点"
+   ],
+   "海蜇": [
+    "餐饮食品"
+   ],
+   "桃子": [
+    "水果类"
+   ],
+   "腊鸡腿": [
+    "肉制品"
    ]
   }
  }
