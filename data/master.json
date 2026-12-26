@@ -168044,10 +168044,10 @@
    "source": "北京",
    "level": "省抽",
    "province": "北京",
-   "food_name_raw": "绿豆芽",
-   "food_name_canonical": "绿豆芽",
+   "food_name_raw": "芹菜",
+   "food_name_canonical": "芹菜",
    "big_category": "蔬菜",
-   "sub_category": "蔬菜-豆芽",
+   "sub_category": "蔬菜-芹菜",
    "category": "食用农产品-蔬菜",
    "sampler_name": "北京腾梦商贸有限公司",
    "sampler_addr": "北京市北京经济技术开发区（通州）马驹桥镇新海小区西侧（北京市新海小区农贸市场有限公司）83104",
@@ -168423,7 +168423,7 @@
    "big_category": "方便食品",
    "sub_category": "方便食品-方便米粉（米线）",
    "category": "方便食品-方便米粉（米线）",
-   "sampler_name": "大营四街店北京美惠万家商业有限公司南菜园街店",
+   "sampler_name": "北京美惠万家商业有限公司南菜园街店",
    "sampler_addr": "B1009,KB1001 KB1010北京市西城区建功南里1、2号楼-1层1-3、1层1-1、2层1-2",
    "prod_name": "南阳宛禾香食品有限公司",
    "prod_addr": "子村河南省南阳市宛城区红泥湾镇庞庄村马庵组6号",
@@ -168446,7 +168446,7 @@
    "bulletin_url": "https://scjgj.beijing.gov.cn/zwxx/gs/202611/t20261116_4937208.html",
    "year": 2026,
    "id": "r5112",
-   "note": ""
+   "note": "大营四街店（网店）"
   },
   {
    "source": "湖北",
