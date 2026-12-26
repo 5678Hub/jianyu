@@ -1,15 +1,15 @@
 {
  "_meta": {
   "schema_version": "1.2",
-  "last_updated": "2026-12-26 20:17:29+08:00",
+  "last_updated": "2026-12-26 20:28:28+08:00",
   "encoding": "UTF-8",
   "bom": false,
   "source": "国抽(总局) + 20 个省级来源 2026 年抽检公告（仅 2026 年度）",
   "origin": "jianyu 食品安全抽检风险查询",
-  "record_count": 5652,
-  "by_canonical_count": 3238,
+  "record_count": 5684,
+  "by_canonical_count": 3262,
   "by_category_count": 39,
-  "by_item_count": 3238,
+  "by_item_count": 3262,
   "project_weight_count": 45,
   "description": "历史不合格明细主库，含 records 和预建索引",
   "record_schema": {
@@ -47,10 +47,10 @@
   "index_rebuilt": "v3_remap_2026-12-26",
   "calibrate_v9": "r0342/r0346 即食海带丝 → 水产制品-其他水产制品 / 表22-9",
   "calibrate_v10": "17 条 n=,c=,m=,M= 微生物采样计划 fail_raw 重新解析",
-  "data_version": "2026.12.26.2017",
+  "data_version": "2026.12.26.2028",
   "updated": "2026-12-26",
   "levels": {
-   "省抽": 4979,
+   "省抽": 5011,
    "国抽": 673
   },
   "sources": {
@@ -74,10 +74,12 @@
    "广西": 360,
    "天津": 49,
    "青海": 108,
-   "北京": 12
+   "北京": 12,
+   "吉林": 9,
+   "海南": 23
   },
   "years": {
-   "2026": 5652
+   "2026": 5684
   },
   "pending": {
    "note": "无：北京、湖北第1–10期已全部接回",
@@ -186962,6 +186964,1100 @@
    "bulletin_url": "不合格信息_按省市/浙江/41_2026年第41期_食品抽检不合格.pdf",
    "year": 2026,
    "id": "r5652"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "橙子",
+   "food_name_canonical": "橙子",
+   "big_category": "水果类",
+   "sub_category": "水果类-橙",
+   "category": "食用农产品-水果类",
+   "sampler_name": "长春市瑞江水果摊床",
+   "sampler_addr": "长春市高新开发区林园路市场内B区-066",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-01-05",
+   "fail_raw": "苯醚甲环唑║0.33mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "苯醚甲环唑",
+     "item_norm": "苯醚甲环唑",
+     "result": "0.33mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.33mg/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-1期",
+   "bulletin_date": "2026-02-06",
+   "bulletin_url": "不合格信息_按省市/吉林/01_2026年第1期_食品抽检不合格.pdf",
+   "note": "供应商：长春市代赢果业有限公司",
+   "year": 2026,
+   "id": "r5653"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "橙子",
+   "food_name_canonical": "橙子",
+   "big_category": "水果类",
+   "sub_category": "水果类-橙",
+   "category": "食用农产品-水果类",
+   "sampler_name": "高新园区林园路市场海琴水果摊床",
+   "sampler_addr": "林园路市场水果类柜台",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-01-10",
+   "fail_raw": "苯醚甲环唑║0.33mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "苯醚甲环唑",
+     "item_norm": "苯醚甲环唑",
+     "result": "0.33mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.33mg/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-1期",
+   "bulletin_date": "2026-02-06",
+   "bulletin_url": "不合格信息_按省市/吉林/01_2026年第1期_食品抽检不合格.pdf",
+   "note": "供应商：长春市宽城区果郡王食品部",
+   "year": 2026,
+   "id": "r5654"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "笨尖椒（辣椒）",
+   "food_name_canonical": "笨尖椒（辣椒）",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-辣椒",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "辽源市经济开发区宏盛超市集采体验店",
+   "sampler_addr": "吉林省辽源市经济开发区连阳西路与甲六路交汇处（辽源市高速客运站1号站舍楼）022号房",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-02-11",
+   "fail_raw": "噻虫胺║0.086mg/kg║≤0.05mg/kg；噻虫嗪║3.2mg/kg║≤1mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.086mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.086mg/kg"
+    },
+    {
+     "item": "噻虫嗪",
+     "item_norm": "噻虫嗪",
+     "result": "3.2mg/kg",
+     "limit": "≤1mg/kg",
+     "limit_normalized": "≤1mg/kg",
+     "result_normalized": "3.2mg/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-3期",
+   "bulletin_date": "2026-04-02",
+   "bulletin_url": "不合格信息_按省市/吉林/03_2026年第3期_食品抽检不合格.pdf",
+   "note": "供应商：辽源市西安区小炜蔬菜批发店",
+   "year": 2026,
+   "id": "r5655"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "香蕉",
+   "food_name_canonical": "香蕉",
+   "big_category": "水果类",
+   "sub_category": "水果类-香蕉",
+   "category": "食用农产品-水果类",
+   "sampler_name": "绿园区吕聚元果蔬超市",
+   "sampler_addr": "长春市绿园区北环城路4778号平房南1门市",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-02-09",
+   "spec": "散装称重",
+   "fail_raw": "噻虫嗪║0.040mg/kg║≤0.02mg/kg；噻虫胺║0.027mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫嗪",
+     "item_norm": "噻虫嗪",
+     "result": "0.040mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.040mg/kg"
+    },
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.027mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.027mg/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-3期",
+   "bulletin_date": "2026-04-02",
+   "bulletin_url": "不合格信息_按省市/吉林/03_2026年第3期_食品抽检不合格.pdf",
+   "note": "供应商：小樊香蕉",
+   "year": 2026,
+   "id": "r5656"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "黄瓜籽粉（冲调谷物制品）（方便食品）",
+   "food_name_canonical": "黄瓜籽粉（冲调谷物制品）（方便食品）",
+   "big_category": "方便食品",
+   "sub_category": "方便食品-冲调类方便食品",
+   "category": "方便食品-冲调类方便食品",
+   "sampler_name": "九台区城西时代好又多食品超市",
+   "sampler_addr": "吉林省长春市九台区站前路1号二楼、三楼",
+   "prod_name": "吉林省大桥食品有限公司",
+   "prod_addr": "吉林省长春市长江路开发区北凯旋路与兴工路交汇处东行500米一汽旭发工业园A9栋",
+   "prod_date": "2025-12-24",
+   "spec": "480g(20×24)/袋",
+   "brand": "益辈子和图形",
+   "fail_raw": "霉菌║240，180，190，200，120CFU/g║n=5,c=2,m=50,M=100CFU/g",
+   "failed_items": [
+    {
+     "item": "霉菌",
+     "item_norm": "霉菌",
+     "result": "240，180，190，200，120CFU/g",
+     "limit": "n=5,c=2,m=50,M=100CFU/g",
+     "limit_normalized": "n=5,c=2,m=50,M=100CFU/g",
+     "result_normalized": "240，180，190，200，120CFU/g"
+    }
+   ],
+   "bulletin_no": "吉林-2026-4期",
+   "bulletin_date": "2026-05-28",
+   "bulletin_url": "不合格信息_按省市/吉林/04_2026年第4期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5657"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "纯粮烧酒",
+   "food_name_canonical": "纯粮烧酒",
+   "big_category": "酒类",
+   "sub_category": "酒类-白酒",
+   "category": "酒类-白酒",
+   "sampler_name": "辽源市双亿惠商贸有限公司红城分公司",
+   "sampler_addr": "吉林省辽源市西安区新世界购物广场仙城大街1888号-109门市",
+   "prod_name": "吉林省德东酒业有限责任公司",
+   "prod_addr": "吉林省德惠市布海镇",
+   "prod_date": "2025-05-12",
+   "spec": "1L/桶，52%vol",
+   "brand": "德东和图形",
+   "fail_raw": "纽甜║0.000215g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "纽甜",
+     "item_norm": "纽甜",
+     "result": "0.000215g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.000215g/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-4期",
+   "bulletin_date": "2026-05-28",
+   "bulletin_url": "不合格信息_按省市/吉林/04_2026年第4期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5658"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "红高粱酒",
+   "food_name_canonical": "红高粱酒",
+   "big_category": "酒类",
+   "sub_category": "酒类-白酒",
+   "category": "酒类-白酒",
+   "sampler_name": "高新技术产业开发区多小丫食品超市（个体工商户）",
+   "sampler_addr": "长春市高新开发区超强街以西、超强西街以东澳海澜苑一期7号楼103号",
+   "prod_name": "长春市世宝酒业有限责任公司",
+   "prod_addr": "吉林省长春市榆树市五棵树镇东风大街909号",
+   "prod_date": "2026-04-09",
+   "spec": "1L/瓶，50%vol",
+   "brand": "榆德",
+   "fail_raw": "纽甜║0.000151g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "纽甜",
+     "item_norm": "纽甜",
+     "result": "0.000151g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.000151g/kg"
+    }
+   ],
+   "bulletin_no": "吉林-2026-6期",
+   "bulletin_date": "2026-07-16",
+   "bulletin_url": "不合格信息_按省市/吉林/06_2026年第6期_食品抽检不合格.pdf",
+   "note": "网络平台名称：北京三快科技有限公司（美团网）",
+   "year": 2026,
+   "id": "r5659"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "茶缸酒（白酒）",
+   "food_name_canonical": "茶缸酒（白酒）",
+   "big_category": "酒类",
+   "sub_category": "酒类-白酒",
+   "category": "酒类-白酒",
+   "sampler_name": "敦化市星淇生鲜大卖场",
+   "sampler_addr": "敦化市民主街建设委1组",
+   "prod_name": "吉林•公主岭市三奇酿酒有限责任公司",
+   "prod_addr": "公主岭市公伊路87号",
+   "prod_date": "2018-01-04",
+   "spec": "200ml/瓶酒精度：40%vol",
+   "brand": "百年公主",
+   "fail_raw": "酒精度║33.6%vol║39.0~41.0%vol",
+   "failed_items": [
+    {
+     "item": "酒精度",
+     "item_norm": "酒精度",
+     "result": "33.6%vol",
+     "limit": "39.0~41.0%vol",
+     "limit_normalized": "39.0~41.0%vol",
+     "result_normalized": "33.6%vol"
+    }
+   ],
+   "bulletin_no": "吉林-2026-7期",
+   "bulletin_date": "2026-10-09",
+   "bulletin_url": "不合格信息_按省市/吉林/07_2026年第7期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5660"
+  },
+  {
+   "source": "吉林",
+   "level": "省抽",
+   "province": "吉林",
+   "food_name_raw": "冻梨味汽水",
+   "food_name_canonical": "冻梨味汽水",
+   "big_category": "饮料",
+   "sub_category": "饮料-碳酸饮料（汽水）",
+   "category": "饮料-碳酸饮料（汽水）",
+   "sampler_name": "榆树市大坡镇新万福隆超市",
+   "sampler_addr": "吉林省长春市榆树市大坡镇兴业时代广场一楼大厅",
+   "prod_name": "通化市莲池葡萄酒有限公司",
+   "prod_addr": "吉林省梅河口市祥民路440号",
+   "prod_date": "2025-12-01",
+   "spec": "248ml/瓶",
+   "brand": "莫小乔",
+   "fail_raw": "酵母║96CFU/mL║≤20CFU/mL",
+   "failed_items": [
+    {
+     "item": "酵母",
+     "item_norm": "酵母",
+     "result": "96CFU/mL",
+     "limit": "≤20CFU/mL",
+     "limit_normalized": "≤20CFU/mL",
+     "result_normalized": "96CFU/mL"
+    }
+   ],
+   "bulletin_no": "吉林-2026-7期",
+   "bulletin_date": "2026-10-09",
+   "bulletin_url": "不合格信息_按省市/吉林/07_2026年第7期_食品抽检不合格.pdf",
+   "year": 2026,
+   "id": "r5661"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "定安黑猪腊肠（特级）",
+   "food_name_canonical": "定安黑猪腊肠（特级）",
+   "big_category": "肉制品",
+   "sub_category": "肉制品-熏煮香肠火腿制品",
+   "category": "肉制品-熏煮香肠火腿制品",
+   "sampler_name": "定安雷鸣龙园香腊味制品加工厂",
+   "sampler_addr": "海南省定安县雷鸣镇龙楼下村26号",
+   "prod_name": "定安雷鸣龙园香腊味制品加工厂",
+   "prod_addr": "海南省定安县雷鸣镇龙楼下村26号",
+   "prod_date": "2026-05-08",
+   "spec": "500克/袋",
+   "fail_raw": "红2G║g/kg║不得检出",
+   "failed_items": [
+    {
+     "item": "红2G",
+     "item_norm": "红2G",
+     "result": "g/kg",
+     "limit": "不得检出",
+     "limit_normalized": "不得检出",
+     "result_normalized": "g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-15期",
+   "bulletin_date": "2026-09-04",
+   "bulletin_url": "不合格信息_按省市/海南/15_2026年第15期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5662"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "杨梅",
+   "food_name_canonical": "杨梅",
+   "big_category": "水果类",
+   "sub_category": "水果类-杨梅",
+   "category": "食用农产品-水果类",
+   "sampler_name": "海口琼山唐亚二水果店",
+   "sampler_addr": "海南省海口市琼山区凤翔街道办中山南路海口南北水果市场A区2号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-19",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.00951g/kg║不得使用；甜蜜素(以环己基氨基磺酸计)║0.0958g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.00951g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.00951g/kg"
+    },
+    {
+     "item": "甜蜜素(以环己基氨基磺酸计)",
+     "item_norm": "甜蜜素（以环己基氨基磺酸计）",
+     "result": "0.0958g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0958g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-15期",
+   "bulletin_date": "2026-09-04",
+   "bulletin_url": "不合格信息_按省市/海南/15_2026年第15期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5663"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "A级—桂花香荔枝（粒果）",
+   "food_name_canonical": "A级—桂花香荔枝（粒果）",
+   "big_category": "水果类",
+   "sub_category": "水果类-荔枝",
+   "category": "食用农产品-水果类",
+   "sampler_name": "海口琼山小清柠水果商行（个体工商户）",
+   "sampler_addr": "海南省海口市琼山区滨江街道办409号滨江新城二期QS0325006地块项目A区S3#楼1层107号商铺",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-04-19",
+   "fail_raw": "除虫脲║0.69mg/kg║≤0.5mg/kg",
+   "failed_items": [
+    {
+     "item": "除虫脲",
+     "item_norm": "除虫脲",
+     "result": "0.69mg/kg",
+     "limit": "≤0.5mg/kg",
+     "limit_normalized": "≤0.5mg/kg",
+     "result_normalized": "0.69mg/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-15期",
+   "bulletin_date": "2026-09-04",
+   "bulletin_url": "不合格信息_按省市/海南/15_2026年第15期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5664"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "海南米露酒",
+   "food_name_canonical": "海南米露酒",
+   "big_category": "酒类",
+   "sub_category": "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
+   "category": "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
+   "sampler_name": "海南宏健商业投资有限公司",
+   "sampler_addr": "海南省三亚市吉阳区上海世家大酒店负一楼",
+   "prod_name": "海南万宁瑞鑫食品有限公司",
+   "prod_addr": "海南省万宁市礼记镇三星村委会深西村后坡",
+   "prod_date": "2025-10-06",
+   "spec": "580ml/瓶，27％vol",
+   "fail_raw": "酒精度║24.7%vol║26.0-28.0%vol",
+   "failed_items": [
+    {
+     "item": "酒精度",
+     "item_norm": "酒精度",
+     "result": "24.7%vol",
+     "limit": "26.0-28.0%vol",
+     "limit_normalized": "26.0-28.0%vol",
+     "result_normalized": "24.7%vol"
+    }
+   ],
+   "bulletin_no": "海南-2026-17期",
+   "bulletin_date": "2026-09-18",
+   "bulletin_url": "不合格信息_按省市/海南/17_2026年第17期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5665"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "老婆饼",
+   "food_name_canonical": "老婆饼",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "东方八所一米光烘焙店（个体工商户）",
+   "sampler_addr": "海南省东方市八所镇园林西路43号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-06-11",
+   "fail_raw": "过氧化值(以脂肪计)║0.49g/100g║≤0.25g/100g",
+   "failed_items": [
+    {
+     "item": "过氧化值(以脂肪计)",
+     "item_norm": "过氧化值（以脂肪计）",
+     "result": "0.49g/100g",
+     "limit": "≤0.25g/100g",
+     "limit_normalized": "≤0.25g/100g",
+     "result_normalized": "0.49g/100g"
+    }
+   ],
+   "bulletin_no": "海南-2026-17期",
+   "bulletin_date": "2026-09-18",
+   "bulletin_url": "不合格信息_按省市/海南/17_2026年第17期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5666"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "芒果",
+   "food_name_canonical": "芒果",
+   "big_category": "水果类",
+   "sub_category": "水果类-芒果",
+   "category": "食用农产品-水果类",
+   "sampler_name": "琼中营根李兰花水果摊",
+   "sampler_addr": "海南省琼中黎族苗族自治县营根镇海榆路新二区新水果市场16号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-06-09",
+   "fail_raw": "苯醚甲环唑║0.22mg/kg║≤0.2mg/kg；吡虫啉║0.25mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "苯醚甲环唑",
+     "item_norm": "苯醚甲环唑",
+     "result": "0.22mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.22mg/kg"
+    },
+    {
+     "item": "吡虫啉",
+     "item_norm": "吡虫啉",
+     "result": "0.25mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.25mg/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-17期",
+   "bulletin_date": "2026-09-18",
+   "bulletin_url": "不合格信息_按省市/海南/17_2026年第17期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5667"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "蜜酥老式月饼（五仁味）",
+   "food_name_canonical": "蜜酥老式月饼（五仁味）",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "儋州乐卖特商贸有限公司",
+   "sampler_addr": "海南省儋州市那大人民中路大勇商业文化广场第三层",
+   "prod_name": "武汉苏满味食品有限公司",
+   "prod_addr": "湖北省武汉市长江新区三里桥街工业园区武汉科态节能科技产业园3号楼4层",
+   "prod_date": "2026-08-07",
+   "spec": "计量称重",
+   "brand": "仙御味和XIANYUWEI和图形",
+   "fail_raw": "菌落总数║120000，110000，140000，100000，150000CFU/g║n=5；c=2，m=10000，M=100000CFU/g",
+   "failed_items": [
+    {
+     "item": "菌落总数",
+     "item_norm": "菌落总数",
+     "result": "120000，110000，140000，100000，150000CFU/g",
+     "limit": "n=5",
+     "limit_normalized": "n=5",
+     "result_normalized": "120000，110000，140000，100000，150000CFU/g"
+    },
+    {
+     "item": "c=2，m=10000，M=100000CFU/g",
+     "item_norm": "c=2，m=10000，M=100000CFU/g",
+     "result": "",
+     "limit": "",
+     "limit_normalized": "",
+     "result_normalized": ""
+    }
+   ],
+   "bulletin_no": "海南-2026-18期",
+   "bulletin_date": "2026-09-23",
+   "bulletin_url": "不合格信息_按省市/海南/18_2026年第18期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5668"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "桃山皮月饼牛奶巧克力味",
+   "food_name_canonical": "桃山皮月饼牛奶巧克力味",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "儋州万家惠商贸有限公司",
+   "sampler_addr": "海南省儋州市白马井镇中心大道“海岸曼谷”4、5楼裙楼、4、5楼地下室",
+   "prod_name": "武汉市巧乐惠食品有限公司",
+   "prod_addr": "武汉市黄陂区前川街桃花村、油岗村合盛弘昌电工机械产业园4号厂房栋/单元4层1号",
+   "prod_date": "2026-08-01",
+   "spec": "计量称重",
+   "brand": "老三鎮艺术字和Laosanzhen和图形",
+   "fail_raw": "菌落总数║22000，60000，30000，52000，47000CFU/g║n=5；c=2，m=10000，M=100000CFU/g",
+   "failed_items": [
+    {
+     "item": "菌落总数",
+     "item_norm": "菌落总数",
+     "result": "22000，60000，30000，52000，47000CFU/g",
+     "limit": "n=5",
+     "limit_normalized": "n=5",
+     "result_normalized": "22000，60000，30000，52000，47000CFU/g"
+    },
+    {
+     "item": "c=2，m=10000，M=100000CFU/g",
+     "item_norm": "c=2，m=10000，M=100000CFU/g",
+     "result": "",
+     "limit": "",
+     "limit_normalized": "",
+     "result_normalized": ""
+    }
+   ],
+   "bulletin_no": "海南-2026-18期",
+   "bulletin_date": "2026-09-23",
+   "bulletin_url": "不合格信息_按省市/海南/18_2026年第18期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5669"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "琼式酥皮莲蓉蛋黄月饼",
+   "food_name_canonical": "琼式酥皮莲蓉蛋黄月饼",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "海口秀英蔡笃强小作坊",
+   "sampler_addr": "海南省海口市秀英区石山镇北铺墟097号",
+   "prod_name": "海口秀英蔡笃强小作坊",
+   "prod_addr": "海南省海口市秀英区石山镇北铺墟097号",
+   "prod_date": "2026-08-26",
+   "spec": "500克（125克×4个）/筒",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.0944g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.0944g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0944g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-18期",
+   "bulletin_date": "2026-09-23",
+   "bulletin_url": "不合格信息_按省市/海南/18_2026年第18期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5670"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "豆蓉月饼",
+   "food_name_canonical": "豆蓉月饼",
+   "big_category": "糕点",
+   "sub_category": "糕点-糕点",
+   "category": "糕点-糕点",
+   "sampler_name": "澄迈桥头海容副食店",
+   "sampler_addr": "海南省澄迈县桥头镇农贸市场内16号",
+   "prod_name": "澄迈金江冠香饼店",
+   "prod_addr": "澄迈县金江镇向阳路七巷6号",
+   "prod_date": "2026-08-25",
+   "spec": "450克（112.5克×4个）/",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.271g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.271g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.271g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-18期",
+   "bulletin_date": "2026-09-23",
+   "bulletin_url": "不合格信息_按省市/海南/18_2026年第18期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5671"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "红莲蓉蛋黄（月饼）",
+   "food_name_canonical": "红莲蓉蛋黄（月饼）",
+   "big_category": "糕点",
+   "sub_category": "糕点-月饼",
+   "category": "糕点-月饼",
+   "sampler_name": "澄迈金江冠香饼店",
+   "sampler_addr": "海南省澄迈县金江镇向阳路七巷6号",
+   "prod_name": "澄迈金江冠香饼店",
+   "prod_addr": "海南省澄迈县金江镇向阳路七巷6号",
+   "prod_date": "2026-08-26",
+   "spec": "450克（112.5克×4个）/",
+   "fail_raw": "脱氢乙酸及其钠盐(以脱氢乙酸计)║0.138g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "脱氢乙酸及其钠盐(以脱氢乙酸计)",
+     "item_norm": "脱氢乙酸及其钠盐（以脱氢乙酸计）",
+     "result": "0.138g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.138g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-18期",
+   "bulletin_date": "2026-09-23",
+   "bulletin_url": "不合格信息_按省市/海南/18_2026年第18期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5672"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "【散装】酸菜约250g/份",
+   "food_name_canonical": "【散装】酸菜约250g/份",
+   "big_category": "蔬菜制品",
+   "sub_category": "蔬菜制品-酱腌菜",
+   "category": "蔬菜制品-酱腌菜",
+   "sampler_name": "琼中营根陈亚庆光鸡光鸭摊",
+   "sampler_addr": "琼中县集贸市场117号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-06-02",
+   "fail_raw": "二氧化硫残留量║2.32g/kg║≤0.1g/kg",
+   "failed_items": [
+    {
+     "item": "二氧化硫残留量",
+     "item_norm": "二氧化硫残留量",
+     "result": "2.32g/kg",
+     "limit": "≤0.1g/kg",
+     "limit_normalized": "≤0.1g/kg",
+     "result_normalized": "2.32g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-19期",
+   "bulletin_date": "2026-10-15",
+   "bulletin_url": "不合格信息_按省市/海南/19_2026年第19期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5673"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "油柑",
+   "food_name_canonical": "油柑",
+   "big_category": "水果类",
+   "sub_category": "水果类-柑、橘",
+   "category": "食用农产品-水果类",
+   "sampler_name": "海口琼山廖世华水果店",
+   "sampler_addr": "海南省海口市琼山区凤翔街道办中山南路20号南北水果市场C区1号铺面",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-19",
+   "fail_raw": "三氯蔗糖║0.214g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "三氯蔗糖",
+     "item_norm": "三氯蔗糖",
+     "result": "0.214g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.214g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-19期",
+   "bulletin_date": "2026-10-15",
+   "bulletin_url": "不合格信息_按省市/海南/19_2026年第19期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5674"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "胡萝卜",
+   "food_name_canonical": "胡萝卜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-胡萝卜",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "临高县临城欧凯生活购物广场",
+   "sampler_addr": "临高县临城镇跃进路西门市场门口西侧面",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-24",
+   "fail_raw": "噻虫胺║0.35mg/kg║≤0.2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "0.35mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.35mg/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-19期",
+   "bulletin_date": "2026-10-15",
+   "bulletin_url": "不合格信息_按省市/海南/19_2026年第19期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5675"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "卡佩罗肉桂饼干",
+   "food_name_canonical": "卡佩罗肉桂饼干",
+   "big_category": "饼干",
+   "sub_category": "饼干-饼干",
+   "category": "饼干-饼干",
+   "sampler_name": "深圳市罗湖华润万家商业科技有限公司海口分公司",
+   "sampler_addr": "海南省海口市龙华区金贸街道金贸东路与国贸三横街交口海口万象城B1层B101号商铺",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2025-04-01",
+   "spec": "350克/袋",
+   "brand": "Campiello",
+   "fail_raw": "过氧化值(以脂肪计)║0.38g/100g║≤0.25g/100g",
+   "failed_items": [
+    {
+     "item": "过氧化值(以脂肪计)",
+     "item_norm": "过氧化值（以脂肪计）",
+     "result": "0.38g/100g",
+     "limit": "≤0.25g/100g",
+     "limit_normalized": "≤0.25g/100g",
+     "result_normalized": "0.38g/100g"
+    }
+   ],
+   "bulletin_no": "海南-2026-19期",
+   "bulletin_date": "2026-10-15",
+   "bulletin_url": "不合格信息_按省市/海南/19_2026年第19期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5676"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "花卷（自制）",
+   "food_name_canonical": "花卷（自制）",
+   "big_category": "餐饮食品",
+   "sub_category": "餐饮食品-馒头花卷（自制）",
+   "category": "餐饮食品-馒头花卷（自制）",
+   "sampler_name": "白沙牙叉同庆酒楼",
+   "sampler_addr": "海南省白沙黎族自治县牙叉镇桥北路金凯壹号33号铺面",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-07",
+   "fail_raw": "柠檬黄║0.0116g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "柠檬黄",
+     "item_norm": "柠檬黄",
+     "result": "0.0116g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0116g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-20期",
+   "bulletin_date": "2026-11-20",
+   "bulletin_url": "不合格信息_按省市/海南/20_2026年第20期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5677"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "黄肚鱼（海水鱼）",
+   "food_name_canonical": "黄肚鱼（海水鱼）",
+   "big_category": "水产品",
+   "sub_category": "水产品-海水鱼",
+   "category": "食用农产品-水产品",
+   "sampler_name": "海口美兰麦万美海鱼摊",
+   "sampler_addr": "海南省海口市美兰区白龙街道青年路白龙综合市场8-1号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-06-09",
+   "fail_raw": "挥发性盐基氮║68.7mg/100g║≤30mg/100g",
+   "failed_items": [
+    {
+     "item": "挥发性盐基氮",
+     "item_norm": "挥发性盐基氮",
+     "result": "68.7mg/100g",
+     "limit": "≤30mg/100g",
+     "limit_normalized": "≤30mg/100g",
+     "result_normalized": "68.7mg/100g"
+    }
+   ],
+   "bulletin_no": "海南-2026-20期",
+   "bulletin_date": "2026-11-20",
+   "bulletin_url": "不合格信息_按省市/海南/20_2026年第20期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5678"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "橄榄",
+   "food_name_canonical": "橄榄",
+   "big_category": "水果类",
+   "sub_category": "水果类-橄榄",
+   "category": "食用农产品-水果类",
+   "sampler_name": "海口秀英吉氏果之都水果店",
+   "sampler_addr": "海南省海口市秀英区海秀镇白水塘路25号骏豪仕家11＃商务楼1层D11-128商铺",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-14",
+   "fail_raw": "三氯蔗糖║0.0984g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "三氯蔗糖",
+     "item_norm": "三氯蔗糖",
+     "result": "0.0984g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0984g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-20期",
+   "bulletin_date": "2026-11-20",
+   "bulletin_url": "不合格信息_按省市/海南/20_2026年第20期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5679"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "小白菜（普通白菜）",
+   "food_name_canonical": "小白菜",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-普通白菜（小白菜、小油菜、青菜）",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "临高县养老服务中心（和舍镇中心分院）",
+   "sampler_addr": "海南省临高县和舍镇昌盛街",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-20",
+   "fail_raw": "噻虫胺║9.05mg/kg║≤2mg/kg",
+   "failed_items": [
+    {
+     "item": "噻虫胺",
+     "item_norm": "噻虫胺",
+     "result": "9.05mg/kg",
+     "limit": "≤2mg/kg",
+     "limit_normalized": "≤2mg/kg",
+     "result_normalized": "9.05mg/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-20期",
+   "bulletin_date": "2026-11-20",
+   "bulletin_url": "不合格信息_按省市/海南/20_2026年第20期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5680"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "虾干",
+   "food_name_canonical": "虾干",
+   "big_category": "水产制品",
+   "sub_category": "水产制品-其他水产制品",
+   "category": "水产制品-其他水产制品",
+   "sampler_name": "儋州那大海来客干货店",
+   "sampler_addr": "海南省儋州市那大镇乐民市场旁平房北12号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-23",
+   "fail_raw": "胭脂红║0.0108g/kg║不得使用；日落黄║0.0325g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "胭脂红",
+     "item_norm": "胭脂红",
+     "result": "0.0108g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0108g/kg"
+    },
+    {
+     "item": "日落黄",
+     "item_norm": "日落黄",
+     "result": "0.0325g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0325g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-21期",
+   "bulletin_date": "2026-11-27",
+   "bulletin_url": "不合格信息_按省市/海南/21_2026年第21期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5681"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "海南红糖",
+   "food_name_canonical": "海南红糖",
+   "big_category": "食糖",
+   "sub_category": "食糖-红糖",
+   "category": "食糖-红糖",
+   "sampler_name": "琼海嘉积胡图涂特产店（个体工商户）",
+   "sampler_addr": "海南省琼海市嘉积镇银海路万和丽园7号楼6号铺面",
+   "prod_name": "琼海嘉积椰鳌食品厂",
+   "prod_addr": "海南省琼海市嘉积镇豪华路201号",
+   "prod_date": "2026-03-01",
+   "spec": "500克/罐",
+   "brand": "椰鳌",
+   "fail_raw": "总糖分║84.1g/100g║≥85.0g/100g；不溶于水杂质║1553mg/kg║≤250mg/kg；干燥失重║6.07g/100g║≤4.5g/100g",
+   "failed_items": [
+    {
+     "item": "总糖分",
+     "item_norm": "总糖分",
+     "result": "84.1g/100g",
+     "limit": "≥85.0g/100g",
+     "limit_normalized": "≥85.0g/100g",
+     "result_normalized": "84.1g/100g"
+    },
+    {
+     "item": "不溶于水杂质",
+     "item_norm": "不溶于水杂质",
+     "result": "1553mg/kg",
+     "limit": "≤250mg/kg",
+     "limit_normalized": "≤250mg/kg",
+     "result_normalized": "1553mg/kg"
+    },
+    {
+     "item": "干燥失重",
+     "item_norm": "干燥失重",
+     "result": "6.07g/100g",
+     "limit": "≤4.5g/100g",
+     "limit_normalized": "≤4.5g/100g",
+     "result_normalized": "6.07g/100g"
+    }
+   ],
+   "bulletin_no": "海南-2026-21期",
+   "bulletin_date": "2026-11-27",
+   "bulletin_url": "不合格信息_按省市/海南/21_2026年第21期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5682"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "冰鲜金鲳鱼（海水鱼）",
+   "food_name_canonical": "冰鲜金鲳鱼（海水鱼）",
+   "big_category": "水产品",
+   "sub_category": "水产品-海水鱼",
+   "category": "食用农产品-水产品",
+   "sampler_name": "海南旺佳旺商贸有限公司水木清华店",
+   "sampler_addr": "海南省海口市秀英区白水塘路11-1号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-04-26",
+   "fail_raw": "呋喃西林代谢物║.44g/kg║不得检出",
+   "failed_items": [
+    {
+     "item": "呋喃西林代谢物",
+     "item_norm": "呋喃西林代谢物",
+     "result": ".44g/kg",
+     "limit": "不得检出",
+     "limit_normalized": "不得检出",
+     "result_normalized": ".44g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-21期",
+   "bulletin_date": "2026-11-27",
+   "bulletin_url": "不合格信息_按省市/海南/21_2026年第21期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5683"
+  },
+  {
+   "source": "海南",
+   "level": "省抽",
+   "province": "海南",
+   "food_name_raw": "巨浪大切香辣味薯片（膨化食品）",
+   "food_name_canonical": "巨浪大切香辣味薯片（膨化食品）",
+   "big_category": "薯类和膨化食品",
+   "sub_category": "薯类和膨化食品-膨化食品",
+   "category": "薯类和膨化食品-膨化食品",
+   "sampler_name": "海口远大购物中心有限公司",
+   "sampler_addr": "海南省海口市秀英区长滨四路7号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-04",
+   "spec": "150克/罐",
+   "fail_raw": "三氯蔗糖║0.0186g/kg║不得使用",
+   "failed_items": [
+    {
+     "item": "三氯蔗糖",
+     "item_norm": "三氯蔗糖",
+     "result": "0.0186g/kg",
+     "limit": "不得使用",
+     "limit_normalized": "不得使用",
+     "result_normalized": "0.0186g/kg"
+    }
+   ],
+   "bulletin_no": "海南-2026-21期",
+   "bulletin_date": "2026-11-27",
+   "bulletin_url": "不合格信息_按省市/海南/21_2026年第21期_监督抽检不合格产品信息表.pdf",
+   "year": 2026,
+   "id": "r5684"
   }
  ],
  "by_canonical": {
@@ -187344,6 +188440,7 @@
    "水果类-芒果",
    "水果类-芒果",
    "水果类-芒果",
+   "水果类-芒果",
    "水果类-芒果"
   ],
   "中老年加钙黑芝麻糊": [
@@ -187362,6 +188459,7 @@
    "调味品-其他香辛料调味品"
   ],
   "香蕉": [
+   "水果类-香蕉",
    "水果类-香蕉",
    "水果类-香蕉",
    "水果类-香蕉",
@@ -187978,6 +189076,7 @@
    "蔬菜-胡萝卜",
    "蔬菜-胡萝卜",
    "蔬菜-胡萝卜",
+   "蔬菜-胡萝卜",
    "蔬菜-胡萝卜"
   ],
   "有机干红葡萄酒": [
@@ -188017,6 +189116,7 @@
    "蔬菜制品-酱腌菜"
   ],
   "小白菜": [
+   "蔬菜-普通白菜（小白菜、小油菜、青菜）",
    "蔬菜-普通白菜（小白菜、小油菜、青菜）",
    "蔬菜-普通白菜（小白菜、小油菜、青菜）"
   ],
@@ -190884,6 +191984,7 @@
    "餐饮食品-馒头花卷（自制）"
   ],
   "杨梅": [
+   "水果类-杨梅",
    "水果类-杨梅",
    "水果类-杨梅",
    "水果类-杨梅",
@@ -197180,6 +198281,7 @@
   ],
   "橄榄": [
    "水果类-橄榄",
+   "水果类-橄榄",
    "水果类-橄榄"
   ],
   "生粉（玉米淀粉）": [
@@ -198390,6 +199492,7 @@
    "蔬菜制品-蔬菜干制品"
   ],
   "红高粱酒": [
+   "酒类-白酒",
    "酒类-白酒"
   ],
   "香酥小麻花（咸味）": [
@@ -199092,6 +200195,79 @@
   ],
   "腊鸡腿": [
    "肉制品-腌腊肉制品"
+  ],
+  "橙子": [
+   "水果类-橙",
+   "水果类-橙"
+  ],
+  "笨尖椒（辣椒）": [
+   "蔬菜-辣椒"
+  ],
+  "黄瓜籽粉（冲调谷物制品）（方便食品）": [
+   "方便食品-冲调类方便食品"
+  ],
+  "纯粮烧酒": [
+   "酒类-白酒"
+  ],
+  "茶缸酒（白酒）": [
+   "酒类-白酒"
+  ],
+  "冻梨味汽水": [
+   "饮料-碳酸饮料（汽水）"
+  ],
+  "定安黑猪腊肠（特级）": [
+   "肉制品-熏煮香肠火腿制品"
+  ],
+  "A级—桂花香荔枝（粒果）": [
+   "水果类-荔枝"
+  ],
+  "海南米露酒": [
+   "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
+  ],
+  "老婆饼": [
+   "糕点-糕点"
+  ],
+  "蜜酥老式月饼（五仁味）": [
+   "糕点-糕点"
+  ],
+  "桃山皮月饼牛奶巧克力味": [
+   "糕点-糕点"
+  ],
+  "琼式酥皮莲蓉蛋黄月饼": [
+   "糕点-糕点"
+  ],
+  "豆蓉月饼": [
+   "糕点-糕点"
+  ],
+  "红莲蓉蛋黄（月饼）": [
+   "糕点-月饼"
+  ],
+  "【散装】酸菜约250g/份": [
+   "蔬菜制品-酱腌菜"
+  ],
+  "油柑": [
+   "水果类-柑、橘"
+  ],
+  "卡佩罗肉桂饼干": [
+   "饼干-饼干"
+  ],
+  "花卷（自制）": [
+   "餐饮食品-馒头花卷（自制）"
+  ],
+  "黄肚鱼（海水鱼）": [
+   "水产品-海水鱼"
+  ],
+  "虾干": [
+   "水产制品-其他水产制品"
+  ],
+  "海南红糖": [
+   "食糖-红糖"
+  ],
+  "冰鲜金鲳鱼（海水鱼）": [
+   "水产品-海水鱼"
+  ],
+  "巨浪大切香辣味薯片（膨化食品）": [
+   "薯类和膨化食品-膨化食品"
   ]
  },
  "by_category": {
@@ -199993,7 +201169,10 @@
    "蔬菜-姜",
    "蔬菜-豇豆",
    "蔬菜-姜",
-   "蔬菜-食荚豌豆"
+   "蔬菜-食荚豌豆",
+   "蔬菜-辣椒",
+   "蔬菜-胡萝卜",
+   "蔬菜-普通白菜（小白菜、小油菜、青菜）"
   ],
   "餐饮食品": [
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -201031,7 +202210,8 @@
    "餐饮食品-馒头花卷（自制）",
    "餐饮食品-生食动物性水产品（自制）",
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
-   "餐饮食品-油饼油条（自制）"
+   "餐饮食品-油饼油条（自制）",
+   "餐饮食品-馒头花卷（自制）"
   ],
   "粮食加工品": [
    "粮食加工品-挂面",
@@ -201560,7 +202740,15 @@
    "水果类-香蕉",
    "水果类-龙眼",
    "水果类-龙眼",
-   "水果类-桃"
+   "水果类-桃",
+   "水果类-橙",
+   "水果类-橙",
+   "水果类-香蕉",
+   "水果类-杨梅",
+   "水果类-荔枝",
+   "水果类-芒果",
+   "水果类-柑、橘",
+   "水果类-橄榄"
   ],
   "水产制品": [
    "水产制品-预制动物性水产干制品",
@@ -201616,6 +202804,7 @@
    "水产制品-其他水产制品",
    "水产制品-其他水产制品",
    "水产制品-熟制动物性水产制品",
+   "水产制品-其他水产制品",
    "水产制品-其他水产制品",
    "水产制品-其他水产制品",
    "水产制品-其他水产制品",
@@ -202103,7 +203292,13 @@
    "糕点-糕点",
    "糕点-糕点",
    "糕点-糕点",
-   "糕点-糕点"
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-糕点",
+   "糕点-月饼"
   ],
   "豆制品": [
    "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
@@ -202521,7 +203716,8 @@
    "饮料-碳酸饮料（汽水）",
    "饮料-蛋白饮料",
    "饮料-固体饮料",
-   "饮料-其他类饮用水"
+   "饮料-其他类饮用水",
+   "饮料-碳酸饮料（汽水）"
   ],
   "酒类": [
    "酒类-黄酒",
@@ -202740,7 +203936,11 @@
    "酒类-其他蒸馏酒",
    "酒类-白酒",
    "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
-   "酒类-白酒"
+   "酒类-白酒",
+   "酒类-白酒",
+   "酒类-白酒",
+   "酒类-白酒",
+   "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
   ],
   "鲜蛋": [
    "鲜蛋-鸡蛋",
@@ -203197,7 +204397,8 @@
    "蔬菜制品-酱腌菜",
    "蔬菜制品-蔬菜干制品",
    "蔬菜制品-酱腌菜",
-   "蔬菜制品-蔬菜干制品"
+   "蔬菜制品-蔬菜干制品",
+   "蔬菜制品-酱腌菜"
   ],
   "方便食品": [
    "方便食品-其他类方便食品",
@@ -203310,7 +204511,8 @@
    "方便食品-冲调类方便食品",
    "方便食品-方便粉丝",
    "方便食品-冲调类方便食品",
-   "方便食品-调味面制品"
+   "方便食品-调味面制品",
+   "方便食品-冲调类方便食品"
   ],
   "调味品": [
    "调味品-其他香辛料调味品",
@@ -203880,7 +205082,9 @@
    "水产品-淡水鱼",
    "水产品-海水鱼",
    "水产品-海水鱼",
-   "水产品-淡水鱼"
+   "水产品-淡水鱼",
+   "水产品-海水鱼",
+   "水产品-海水鱼"
   ],
   "食用油、油脂及其制品": [
    "食用油、油脂及其制品-食用植物油",
@@ -204374,7 +205578,8 @@
    "肉制品-酱卤肉制品",
    "肉制品-酱卤肉制品",
    "肉制品-酱卤肉制品",
-   "肉制品-腌腊肉制品"
+   "肉制品-腌腊肉制品",
+   "肉制品-熏煮香肠火腿制品"
   ],
   "畜禽肉及副产品": [
    "畜禽肉及副产品-牛肉",
@@ -204496,6 +205701,7 @@
    "特殊膳食食品-运动营养食品"
   ],
   "饼干": [
+   "饼干-饼干",
    "饼干-饼干",
    "饼干-饼干",
    "饼干-饼干",
@@ -204702,6 +205908,7 @@
    "食糖-红糖",
    "食糖-红糖",
    "食糖-红糖",
+   "食糖-红糖",
    "食糖-红糖"
   ],
   "薯类和膨化食品": [
@@ -204731,6 +205938,7 @@
    "薯类和膨化食品-干制薯类",
    "薯类和膨化食品-干制薯类",
    "薯类和膨化食品-干制薯类",
+   "薯类和膨化食品-膨化食品",
    "薯类和膨化食品-膨化食品",
    "薯类和膨化食品-膨化食品",
    "薯类和膨化食品-膨化食品",
@@ -205206,6 +206414,7 @@
    "水果类",
    "水果类",
    "水果类",
+   "水果类",
    "水果类"
   ],
   "中老年加钙黑芝麻糊": [
@@ -205224,6 +206433,7 @@
    "调味品"
   ],
   "香蕉": [
+   "水果类",
    "水果类",
    "水果类",
    "水果类",
@@ -205840,6 +207050,7 @@
    "蔬菜",
    "蔬菜",
    "蔬菜",
+   "蔬菜",
    "蔬菜"
   ],
   "有机干红葡萄酒": [
@@ -205879,6 +207090,7 @@
    "蔬菜制品"
   ],
   "小白菜": [
+   "蔬菜",
    "蔬菜",
    "蔬菜"
   ],
@@ -208746,6 +209958,7 @@
    "餐饮食品"
   ],
   "杨梅": [
+   "水果类",
    "水果类",
    "水果类",
    "水果类",
@@ -215042,6 +216255,7 @@
   ],
   "橄榄": [
    "水果类",
+   "水果类",
    "水果类"
   ],
   "生粉（玉米淀粉）": [
@@ -216252,6 +217466,7 @@
    "蔬菜制品"
   ],
   "红高粱酒": [
+   "酒类",
    "酒类"
   ],
   "香酥小麻花（咸味）": [
@@ -216954,6 +218169,79 @@
   ],
   "腊鸡腿": [
    "肉制品"
+  ],
+  "橙子": [
+   "水果类",
+   "水果类"
+  ],
+  "笨尖椒（辣椒）": [
+   "蔬菜"
+  ],
+  "黄瓜籽粉（冲调谷物制品）（方便食品）": [
+   "方便食品"
+  ],
+  "纯粮烧酒": [
+   "酒类"
+  ],
+  "茶缸酒（白酒）": [
+   "酒类"
+  ],
+  "冻梨味汽水": [
+   "饮料"
+  ],
+  "定安黑猪腊肠（特级）": [
+   "肉制品"
+  ],
+  "A级—桂花香荔枝（粒果）": [
+   "水果类"
+  ],
+  "海南米露酒": [
+   "酒类"
+  ],
+  "老婆饼": [
+   "糕点"
+  ],
+  "蜜酥老式月饼（五仁味）": [
+   "糕点"
+  ],
+  "桃山皮月饼牛奶巧克力味": [
+   "糕点"
+  ],
+  "琼式酥皮莲蓉蛋黄月饼": [
+   "糕点"
+  ],
+  "豆蓉月饼": [
+   "糕点"
+  ],
+  "红莲蓉蛋黄（月饼）": [
+   "糕点"
+  ],
+  "【散装】酸菜约250g/份": [
+   "蔬菜制品"
+  ],
+  "油柑": [
+   "水果类"
+  ],
+  "卡佩罗肉桂饼干": [
+   "饼干"
+  ],
+  "花卷（自制）": [
+   "餐饮食品"
+  ],
+  "黄肚鱼（海水鱼）": [
+   "水产品"
+  ],
+  "虾干": [
+   "水产制品"
+  ],
+  "海南红糖": [
+   "食糖"
+  ],
+  "冰鲜金鲳鱼（海水鱼）": [
+   "水产品"
+  ],
+  "巨浪大切香辣味薯片（膨化食品）": [
+   "薯类和膨化食品"
   ]
  },
  "project_weight": {
@@ -217384,6 +218672,7 @@
     "水果类-芒果",
     "水果类-芒果",
     "水果类-芒果",
+    "水果类-芒果",
     "水果类-芒果"
    ],
    "中老年加钙黑芝麻糊": [
@@ -217402,6 +218691,7 @@
     "调味品-其他香辛料调味品"
    ],
    "香蕉": [
+    "水果类-香蕉",
     "水果类-香蕉",
     "水果类-香蕉",
     "水果类-香蕉",
@@ -218018,6 +219308,7 @@
     "蔬菜-胡萝卜",
     "蔬菜-胡萝卜",
     "蔬菜-胡萝卜",
+    "蔬菜-胡萝卜",
     "蔬菜-胡萝卜"
    ],
    "有机干红葡萄酒": [
@@ -218057,6 +219348,7 @@
     "蔬菜制品-酱腌菜"
    ],
    "小白菜": [
+    "蔬菜-普通白菜（小白菜、小油菜、青菜）",
     "蔬菜-普通白菜（小白菜、小油菜、青菜）",
     "蔬菜-普通白菜（小白菜、小油菜、青菜）"
    ],
@@ -220924,6 +222216,7 @@
     "餐饮食品-馒头花卷（自制）"
    ],
    "杨梅": [
+    "水果类-杨梅",
     "水果类-杨梅",
     "水果类-杨梅",
     "水果类-杨梅",
@@ -227220,6 +228513,7 @@
    ],
    "橄榄": [
     "水果类-橄榄",
+    "水果类-橄榄",
     "水果类-橄榄"
    ],
    "生粉（玉米淀粉）": [
@@ -228430,6 +229724,7 @@
     "蔬菜制品-蔬菜干制品"
    ],
    "红高粱酒": [
+    "酒类-白酒",
     "酒类-白酒"
    ],
    "香酥小麻花（咸味）": [
@@ -229132,6 +230427,79 @@
    ],
    "腊鸡腿": [
     "肉制品-腌腊肉制品"
+   ],
+   "橙子": [
+    "水果类-橙",
+    "水果类-橙"
+   ],
+   "笨尖椒（辣椒）": [
+    "蔬菜-辣椒"
+   ],
+   "黄瓜籽粉（冲调谷物制品）（方便食品）": [
+    "方便食品-冲调类方便食品"
+   ],
+   "纯粮烧酒": [
+    "酒类-白酒"
+   ],
+   "茶缸酒（白酒）": [
+    "酒类-白酒"
+   ],
+   "冻梨味汽水": [
+    "饮料-碳酸饮料（汽水）"
+   ],
+   "定安黑猪腊肠（特级）": [
+    "肉制品-熏煮香肠火腿制品"
+   ],
+   "A级—桂花香荔枝（粒果）": [
+    "水果类-荔枝"
+   ],
+   "海南米露酒": [
+    "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
+   ],
+   "老婆饼": [
+    "糕点-糕点"
+   ],
+   "蜜酥老式月饼（五仁味）": [
+    "糕点-糕点"
+   ],
+   "桃山皮月饼牛奶巧克力味": [
+    "糕点-糕点"
+   ],
+   "琼式酥皮莲蓉蛋黄月饼": [
+    "糕点-糕点"
+   ],
+   "豆蓉月饼": [
+    "糕点-糕点"
+   ],
+   "红莲蓉蛋黄（月饼）": [
+    "糕点-月饼"
+   ],
+   "【散装】酸菜约250g/份": [
+    "蔬菜制品-酱腌菜"
+   ],
+   "油柑": [
+    "水果类-柑、橘"
+   ],
+   "卡佩罗肉桂饼干": [
+    "饼干-饼干"
+   ],
+   "花卷（自制）": [
+    "餐饮食品-馒头花卷（自制）"
+   ],
+   "黄肚鱼（海水鱼）": [
+    "水产品-海水鱼"
+   ],
+   "虾干": [
+    "水产制品-其他水产制品"
+   ],
+   "海南红糖": [
+    "食糖-红糖"
+   ],
+   "冰鲜金鲳鱼（海水鱼）": [
+    "水产品-海水鱼"
+   ],
+   "巨浪大切香辣味薯片（膨化食品）": [
+    "薯类和膨化食品-膨化食品"
    ]
   },
   "by_category": {
@@ -230033,7 +231401,10 @@
     "蔬菜-姜",
     "蔬菜-豇豆",
     "蔬菜-姜",
-    "蔬菜-食荚豌豆"
+    "蔬菜-食荚豌豆",
+    "蔬菜-辣椒",
+    "蔬菜-胡萝卜",
+    "蔬菜-普通白菜（小白菜、小油菜、青菜）"
    ],
    "餐饮食品": [
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -231071,7 +232442,8 @@
     "餐饮食品-馒头花卷（自制）",
     "餐饮食品-生食动物性水产品（自制）",
     "餐饮食品-复用餐饮具（餐馆自行消毒）",
-    "餐饮食品-油饼油条（自制）"
+    "餐饮食品-油饼油条（自制）",
+    "餐饮食品-馒头花卷（自制）"
    ],
    "粮食加工品": [
     "粮食加工品-挂面",
@@ -231600,7 +232972,15 @@
     "水果类-香蕉",
     "水果类-龙眼",
     "水果类-龙眼",
-    "水果类-桃"
+    "水果类-桃",
+    "水果类-橙",
+    "水果类-橙",
+    "水果类-香蕉",
+    "水果类-杨梅",
+    "水果类-荔枝",
+    "水果类-芒果",
+    "水果类-柑、橘",
+    "水果类-橄榄"
    ],
    "水产制品": [
     "水产制品-预制动物性水产干制品",
@@ -231656,6 +233036,7 @@
     "水产制品-其他水产制品",
     "水产制品-其他水产制品",
     "水产制品-熟制动物性水产制品",
+    "水产制品-其他水产制品",
     "水产制品-其他水产制品",
     "水产制品-其他水产制品",
     "水产制品-其他水产制品",
@@ -232143,7 +233524,13 @@
     "糕点-糕点",
     "糕点-糕点",
     "糕点-糕点",
-    "糕点-糕点"
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-糕点",
+    "糕点-月饼"
    ],
    "豆制品": [
     "豆制品-非发酵性豆制品（豆干、豆腐、豆皮等）",
@@ -232561,7 +233948,8 @@
     "饮料-碳酸饮料（汽水）",
     "饮料-蛋白饮料",
     "饮料-固体饮料",
-    "饮料-其他类饮用水"
+    "饮料-其他类饮用水",
+    "饮料-碳酸饮料（汽水）"
    ],
    "酒类": [
     "酒类-黄酒",
@@ -232780,7 +234168,11 @@
     "酒类-其他蒸馏酒",
     "酒类-白酒",
     "酒类-以蒸馏酒及食用酒精为酒基的配制酒",
-    "酒类-白酒"
+    "酒类-白酒",
+    "酒类-白酒",
+    "酒类-白酒",
+    "酒类-白酒",
+    "酒类-以蒸馏酒及食用酒精为酒基的配制酒"
    ],
    "鲜蛋": [
     "鲜蛋-鸡蛋",
@@ -233237,7 +234629,8 @@
     "蔬菜制品-酱腌菜",
     "蔬菜制品-蔬菜干制品",
     "蔬菜制品-酱腌菜",
-    "蔬菜制品-蔬菜干制品"
+    "蔬菜制品-蔬菜干制品",
+    "蔬菜制品-酱腌菜"
    ],
    "方便食品": [
     "方便食品-其他类方便食品",
@@ -233350,7 +234743,8 @@
     "方便食品-冲调类方便食品",
     "方便食品-方便粉丝",
     "方便食品-冲调类方便食品",
-    "方便食品-调味面制品"
+    "方便食品-调味面制品",
+    "方便食品-冲调类方便食品"
    ],
    "调味品": [
     "调味品-其他香辛料调味品",
@@ -233920,7 +235314,9 @@
     "水产品-淡水鱼",
     "水产品-海水鱼",
     "水产品-海水鱼",
-    "水产品-淡水鱼"
+    "水产品-淡水鱼",
+    "水产品-海水鱼",
+    "水产品-海水鱼"
    ],
    "食用油、油脂及其制品": [
     "食用油、油脂及其制品-食用植物油",
@@ -234414,7 +235810,8 @@
     "肉制品-酱卤肉制品",
     "肉制品-酱卤肉制品",
     "肉制品-酱卤肉制品",
-    "肉制品-腌腊肉制品"
+    "肉制品-腌腊肉制品",
+    "肉制品-熏煮香肠火腿制品"
    ],
    "畜禽肉及副产品": [
     "畜禽肉及副产品-牛肉",
@@ -234536,6 +235933,7 @@
     "特殊膳食食品-运动营养食品"
    ],
    "饼干": [
+    "饼干-饼干",
     "饼干-饼干",
     "饼干-饼干",
     "饼干-饼干",
@@ -234742,6 +236140,7 @@
     "食糖-红糖",
     "食糖-红糖",
     "食糖-红糖",
+    "食糖-红糖",
     "食糖-红糖"
    ],
    "薯类和膨化食品": [
@@ -234771,6 +236170,7 @@
     "薯类和膨化食品-干制薯类",
     "薯类和膨化食品-干制薯类",
     "薯类和膨化食品-干制薯类",
+    "薯类和膨化食品-膨化食品",
     "薯类和膨化食品-膨化食品",
     "薯类和膨化食品-膨化食品",
     "薯类和膨化食品-膨化食品",
@@ -235246,6 +236646,7 @@
     "水果类",
     "水果类",
     "水果类",
+    "水果类",
     "水果类"
    ],
    "中老年加钙黑芝麻糊": [
@@ -235264,6 +236665,7 @@
     "调味品"
    ],
    "香蕉": [
+    "水果类",
     "水果类",
     "水果类",
     "水果类",
@@ -235880,6 +237282,7 @@
     "蔬菜",
     "蔬菜",
     "蔬菜",
+    "蔬菜",
     "蔬菜"
    ],
    "有机干红葡萄酒": [
@@ -235919,6 +237322,7 @@
     "蔬菜制品"
    ],
    "小白菜": [
+    "蔬菜",
     "蔬菜",
     "蔬菜"
    ],
@@ -238786,6 +240190,7 @@
     "餐饮食品"
    ],
    "杨梅": [
+    "水果类",
     "水果类",
     "水果类",
     "水果类",
@@ -245082,6 +246487,7 @@
    ],
    "橄榄": [
     "水果类",
+    "水果类",
     "水果类"
    ],
    "生粉（玉米淀粉）": [
@@ -246292,6 +247698,7 @@
     "蔬菜制品"
    ],
    "红高粱酒": [
+    "酒类",
     "酒类"
    ],
    "香酥小麻花（咸味）": [
@@ -246994,6 +248401,79 @@
    ],
    "腊鸡腿": [
     "肉制品"
+   ],
+   "橙子": [
+    "水果类",
+    "水果类"
+   ],
+   "笨尖椒（辣椒）": [
+    "蔬菜"
+   ],
+   "黄瓜籽粉（冲调谷物制品）（方便食品）": [
+    "方便食品"
+   ],
+   "纯粮烧酒": [
+    "酒类"
+   ],
+   "茶缸酒（白酒）": [
+    "酒类"
+   ],
+   "冻梨味汽水": [
+    "饮料"
+   ],
+   "定安黑猪腊肠（特级）": [
+    "肉制品"
+   ],
+   "A级—桂花香荔枝（粒果）": [
+    "水果类"
+   ],
+   "海南米露酒": [
+    "酒类"
+   ],
+   "老婆饼": [
+    "糕点"
+   ],
+   "蜜酥老式月饼（五仁味）": [
+    "糕点"
+   ],
+   "桃山皮月饼牛奶巧克力味": [
+    "糕点"
+   ],
+   "琼式酥皮莲蓉蛋黄月饼": [
+    "糕点"
+   ],
+   "豆蓉月饼": [
+    "糕点"
+   ],
+   "红莲蓉蛋黄（月饼）": [
+    "糕点"
+   ],
+   "【散装】酸菜约250g/份": [
+    "蔬菜制品"
+   ],
+   "油柑": [
+    "水果类"
+   ],
+   "卡佩罗肉桂饼干": [
+    "饼干"
+   ],
+   "花卷（自制）": [
+    "餐饮食品"
+   ],
+   "黄肚鱼（海水鱼）": [
+    "水产品"
+   ],
+   "虾干": [
+    "水产制品"
+   ],
+   "海南红糖": [
+    "食糖"
+   ],
+   "冰鲜金鲳鱼（海水鱼）": [
+    "水产品"
+   ],
+   "巨浪大切香辣味薯片（膨化食品）": [
+    "薯类和膨化食品"
    ]
   }
  }
