@@ -68,6 +68,14 @@ button.primary:hover { background: var(--c-primary); border-color: var(--c-prima
 .cat-card .cat-no { color: var(--c-text-3); font-size: 11px; margin-right: 4px; }
 .cat-card.selected .cat-no { color: var(--c-primary-2); }
 
+/* v4.2.0 来源筛选（国抽 / 各省） */
+.src-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.src-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 14px; font-size: 12px; background: #fafbfc; border: 1px solid var(--c-border); color: var(--c-text-2); cursor: pointer; user-select: none; transition: all 0.15s; }
+.src-chip:hover { background: var(--c-primary-soft); border-color: var(--c-primary-2); color: var(--c-primary); }
+.src-chip.active { background: var(--c-primary-2); border-color: var(--c-primary-2); color: #fff; font-weight: 600; }
+.src-chip .n { font-size: 11px; opacity: 0.75; }
+.src-chip.active .n { opacity: 0.9; }
+
 .empty-tip { color: var(--c-text-3); font-size: 12px; padding: 8px 0; }
 
 .card { background: var(--c-surface); border-radius: var(--r-md); padding: 18px 22px; margin-bottom: 12px; border: 1px solid var(--c-border); box-shadow: var(--shadow-soft); }
@@ -249,7 +257,7 @@ footer.brand-foot { text-align: center; margin-top: 28px; padding-top: 18px; bor
     <div class="brand-title"><span class="zh">食品抽检风险查询</span></div>
     <div class="subtitle" id="subtitle">加载中…</div>
   </div>
-  <div class="ver">v4.1.0 · 2026</div>
+  <div class="ver">v4.2.0 · 2026</div>
 </header>
 
 <!-- 模块入口(扩展工具) -->
@@ -278,6 +286,15 @@ footer.brand-foot { text-align: center; margin-top: 28px; padding-top: 18px; bor
     <button onclick="clearSearch()">清空</button>
   </div>
   <div class="empty-tip" style="margin-top:8px;">💡 <strong>模糊匹配：</strong>输入"山药"命中"铁棍山药"；输入"饼干"命中所有饼干类。<strong>厂家查询：</strong>输入"XX 食品厂"只看该厂所有不合格记录；食品名 + 厂家同时填写 → 交集筛选。</div>
+</section>
+
+<!-- 来源筛选（国抽 / 各省抽检公告） -->
+<section class="section">
+  <div class="section-title">
+    🗺️ 来源筛选 <span class="hint" style="margin-left:auto;">国抽 = 市场监管总局通报（全国）；省名 = 该省抽检公告 · 点一下只看该来源</span>
+    <button onclick="clearSource()" style="margin-left:8px;font-size:12px;">全部来源</button>
+  </div>
+  <div class="src-chips" id="srcChips"></div>
 </section>
 
 <!-- 类别（可选筛选，不强制） -->
@@ -315,7 +332,14 @@ const state = {
   xizeItems: {},        // {"31": [检验项目...]}                                  细则法定检验项目集
   q: '',                // 当前查询词
   selectedCategory: '', // 用户主动点选的类别（可选）
+  selectedSource: '',   // v4.2.0 用户点选的来源（国抽 / 省名，空=全部）
 };
+
+// v4.2.0 当前来源下的记录集
+function baseRecords() {
+  if (!state.selectedSource) return state.records;
+  return state.records.filter(r => (r.source || '') === state.selectedSource);
+}
 
 // ============ 数据加载 ============
 const DATA_BASES = [
@@ -404,6 +428,7 @@ async function loadData() {
       subtitle.after(tsEl);
     }
     renderCategoryGrid();
+    renderSourceChips();
     renderDashboard();
   } catch (e) {
     console.error('[v4.0] 数据加载失败', e);
@@ -441,6 +466,37 @@ function clearCategory() {
   search();
 }
 
+// ============ 来源筛选（v4.2.0） ============
+function renderSourceChips() {
+  const box = document.getElementById('srcChips');
+  if (!box) return;
+  const cnt = {};
+  state.records.forEach(r => { const s = r.source || '未知'; cnt[s] = (cnt[s] || 0) + 1; });
+  const provOrder = ['国抽', '山东', '浙江', '安徽', '重庆', '辽宁', '北京', '湖北', '江西', '甘肃', '西藏'];
+  const keys = Object.keys(cnt).sort((a, b) => {
+    const ia = provOrder.indexOf(a), ib = provOrder.indexOf(b);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return cnt[b] - cnt[a];
+  });
+  box.innerHTML = `<span class="src-chip ${state.selectedSource ? '' : 'active'}" data-src="">全部 <span class="n">${state.records.length}</span></span>` +
+    keys.map(s => `<span class="src-chip ${state.selectedSource === s ? 'active' : ''}" data-src="${s}">${s}${s === '国抽' ? '（总局）' : ''} <span class="n">${cnt[s]}</span></span>`).join('');
+  box.querySelectorAll('.src-chip').forEach(el => {
+    el.addEventListener('click', () => selectSource(el.dataset.src || ''));
+  });
+}
+
+function selectSource(src) {
+  state.selectedSource = (state.selectedSource === src) ? '' : src;
+  renderSourceChips();
+  search();
+}
+
+function clearSource() {
+  state.selectedSource = '';
+  renderSourceChips();
+  search();
+}
+
 // ============ 核心查询 ============
 function search() {
   const q = state.q.trim();
@@ -450,8 +506,8 @@ function search() {
     renderDashboard();
     return;
   }
-  // 1. 食品名模糊查（raw + canonical 都查）
-  let hits = state.records.filter(r => {
+  // 1. 食品名模糊查（raw + canonical 都查）—— 只在当前来源范围内
+  let hits = baseRecords().filter(r => {
     if (!q) return true; // 仅厂家/类别查时不过滤食品名
     const raw = r.food_name_raw || '';
     const can = r.food_name_canonical || '';
@@ -496,14 +552,15 @@ function clearSearch() {
 let dashboardView = 'grid'; // 'grid' | 'chart'
 function renderDashboard() {
   const result = document.getElementById('result');
+  const base = baseRecords();
   // 按大类统计
   const byCat = {};
-  for (const r of state.records) {
+  for (const r of base) {
     const c = r.big_category || '未分类';
     byCat[c] = (byCat[c] || 0) + 1;
   }
   const sorted = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const totalRecords = state.records.length;
+  const totalRecords = base.length;
   const chartBtn = `<button class="view-toggle ${dashboardView === 'chart' ? 'active' : ''}" id="toggleChartView">📊 柱状图</button>`;
   const gridBtn  = `<button class="view-toggle ${dashboardView === 'grid'  ? 'active' : ''}" id="toggleGridView">🗂️ 卡片</button>`;
   const headerHint = dashboardView === 'chart'
@@ -516,7 +573,7 @@ function renderDashboard() {
     </div>
     <div class="card">
       <div class="card-title">
-        📂 各大类历史不合格分布（${totalRecords} 条 / ${sorted.length} 大类）
+        📂 各大类历史不合格分布${state.selectedSource ? `（来源：${state.selectedSource}）` : ''}（${totalRecords} 条 / ${sorted.length} 大类）
         <span class="badge" style="background:var(--c-primary-soft);color:var(--c-primary);">${headerHint}</span>
         ${gridBtn}${chartBtn}
       </div>
@@ -627,6 +684,7 @@ function renderResults(q, hits, ctx) {
         ${foodQ ? `食品名 = <code>${foodQ}</code>` : ''}
         ${prodQ ? ` · 生产单位含 <code>${prodQ}</code>` : ''}
         ${state.selectedCategory ? ` · 类别 = <code>${state.selectedCategory}</code>` : ''}
+        ${state.selectedSource ? ` · 来源 = <code>${state.selectedSource}</code>` : ''}
         → <strong>${hits.length}</strong> 条命中
       </div>
     </div>
