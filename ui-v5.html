@@ -73,24 +73,34 @@ a{color:inherit;text-decoration:none}
 .sec-head .sub{font-size:12.5px;color:var(--ink3);margin-bottom:2px}
 .sec-head .right{margin-left:auto;font-size:12px;color:var(--ink3)}
 
-/* ---------- 高风险产品柱形图 ---------- */
-.chart{display:flex;align-items:flex-end;gap:1px;height:246px;padding:6px 0 0;overflow-x:auto}
-.bar{flex:1;min-width:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bar .val{font-size:10px;font-weight:800;color:var(--ink);margin-bottom:4px;white-space:nowrap}
-.bar .col{width:64%;max-width:20px;border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,#8ea6ff,#5b7bff);box-shadow:0 6px 12px rgba(99,102,241,.18);transition:.2s}
-.bar.t3 .col{background:linear-gradient(180deg,#ffc44d,#f5a623)}
-.bar.t2 .col{background:linear-gradient(180deg,#ffa25c,#f0883e)}
-.bar.t1 .col{background:linear-gradient(180deg,#ff7a7a,#e5484d);box-shadow:0 8px 16px rgba(229,72,77,.25)}
-.bar:hover .col{filter:brightness(1.06);transform:translateY(-2px)}
-.bar .lab{margin-top:6px;font-size:10px;color:var(--ink2);text-align:center;line-height:1.2;height:25px;overflow:hidden;width:100%;letter-spacing:-.3px}
-.bar .pct{display:none}
-.chart-note{margin-top:8px;font-size:11.5px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+/* ---------- 高风险产品柱形图（TOP10 细类，宽间距） ---------- */
+.chart-outer{position:relative;padding:2px 4px 0}
+.glines{position:absolute;left:10px;right:10px;bottom:65px;height:170px;pointer-events:none}
+.glines i{position:absolute;left:0;right:0;border-top:1px dashed #e6ecfa}
+.glines i:nth-child(1){top:0}
+.glines i:nth-child(2){top:33.3%}
+.glines i:nth-child(3){top:66.6%}
+.glines i:nth-child(4){top:100%;border-top:1px solid #dfe7f8}
+.chart{position:relative;display:flex;align-items:flex-end;gap:18px;height:263px;padding:0 6px;overflow-x:auto}
+.bar{flex:1;min-width:66px;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar .val{height:22px;line-height:22px;margin-bottom:6px;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.bar .col{width:54%;max-width:50px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#8ea6ff,#5b7bff);box-shadow:0 10px 18px rgba(99,102,241,.20);transition:transform .2s,filter .2s}
+.bar.t1 .col{background:linear-gradient(180deg,#ff8a8a,#e5484d);box-shadow:0 10px 20px rgba(229,72,77,.28)}
+.bar.t2 .col{background:linear-gradient(180deg,#ffb26b,#f0883e);box-shadow:0 10px 20px rgba(240,136,62,.24)}
+.bar.t3 .col{background:linear-gradient(180deg,#ffd166,#f5a623);box-shadow:0 10px 20px rgba(245,166,35,.24)}
+.bar:hover .col{filter:brightness(1.05);transform:translateY(-3px)}
+.bar .lab{margin-top:10px;height:32px;font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;overflow:hidden;width:100%}
+.bar .tag{margin-top:5px;height:19px;line-height:17px;font-size:10.5px;color:var(--ink2);background:#f2f5ff;border:1px solid var(--line);padding:0 8px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.bar.t1 .tag{background:#fff1f1;border-color:#ffd6d6;color:#c62828}
+.bar.t2 .tag{background:#fff5ec;border-color:#ffe0c7;color:#c25a12}
+.bar.t3 .tag{background:#fff9e8;border-color:#ffe9b0;color:#a06a00}
+.chart-note{margin-top:10px;font-size:11.5px;color:var(--ink3);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .chart-note b{color:var(--ink2)}
 .lg{display:inline-flex;align-items:center;gap:4px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:3px}
-.lg.r i{background:linear-gradient(180deg,#ff7a7a,#e5484d)}
-.lg.o i{background:linear-gradient(180deg,#ffa25c,#f0883e)}
-.lg.y i{background:linear-gradient(180deg,#ffc44d,#f5a623)}
+.lg.r i{background:linear-gradient(180deg,#ff8a8a,#e5484d)}
+.lg.o i{background:linear-gradient(180deg,#ffb26b,#f0883e)}
+.lg.y i{background:linear-gradient(180deg,#ffd166,#f5a623)}
 .lg.b i{background:linear-gradient(180deg,#8ea6ff,#5b7bff)}
 
 /* ---------- 省市入口图卡 ---------- */
@@ -177,10 +187,12 @@ body{overflow-x:hidden}
   .kpi img{width:52px;height:52px}
   .sec-head h2{font-size:17px}
   .sec-head .sub{font-size:11.5px}
-  .chart{gap:2px;height:220px}
-  .bar{min-width:30px}
-  .bar .lab{font-size:10px}
-  .bar .val{font-size:10px}
+  .chart{gap:10px;height:240px;padding:0 2px}
+  .bar{min-width:54px}
+  .bar .lab{font-size:11.5px}
+  .bar .val{font-size:14px}
+  .bar .tag{font-size:10px;padding:0 6px}
+  .glines{bottom:65px;height:150px}
   .card{padding:14px 10px 12px}
   .pbanner .inner{padding:16px}
   .d-grid{gap:10px}
@@ -231,13 +243,16 @@ body{overflow-x:hidden}
 
     <section class="sec">
       <div class="sec-head">
-        <h2>📊 2026 高风险产品分布</h2>
-        <div class="sub">按国抽 39 大类分类顺序排列（一 粮食加工品 → 三十九 生干坚果与籽类食品）· 柱高 = 不合格批次数</div>
+        <h2>📊 2026 高风险产品 TOP 10</h2>
+        <div class="sub">全国口径 · 按不合格批次数排序（食品细类）· 柱下标签为所属国抽大类</div>
         <div class="right" id="chartHint"></div>
       </div>
       <div class="card">
-        <div class="chart" id="chart"></div>
-        <div class="chart-note"><span>柱高 = <b>不合格批次数</b></span><span>占比 = 占全国 2026 年不合格记录比例</span><span>排序 = <b>国抽 39 大类分类顺序</b>（非按数量）</span><span class="lg r"><i></i>≥300 批</span><span class="lg o"><i></i>≥150 批</span><span class="lg y"><i></i>≥80 批</span><span class="lg b"><i></i>其他</span></div>
+        <div class="chart-outer">
+          <div class="glines"><i></i><i></i><i></i><i></i></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="chart-note"><span>柱高 = <b>不合格批次数</b></span><span>占比 = 占全国 2026 年不合格记录比例</span><span>颜色 = <b>前 3 名</b>（红 / 橙 / 黄）· 其余蓝紫</span><span>标签 = 食品细类 + 所属国抽大类</span></div>
       </div>
     </section>
 
@@ -331,28 +346,25 @@ function renderKpis() {
   document.getElementById('snapPill').textContent = `数据快照 ${String(state.meta.last_updated || '').slice(0, 10)}`;
 }
 
-// ---------- 首页：高风险产品柱形图（按国抽 39 大类分类顺序） ----------
-const CAT_ORDER = ['粮食加工品','食用油、油脂及其制品','调味品','肉制品','乳制品','饮料','方便食品','饼干','罐头','冷冻饮品','速冻食品','薯类和膨化食品','糖果制品','茶叶及相关制品','酒类','蔬菜制品','水果制品','炒货食品及坚果制品','蛋制品','可可及焙烤咖啡产品','食糖','水产制品','淀粉及淀粉制品','糕点','豆制品','蜂产品','保健食品','特殊膳食食品','特殊医学用途配方食品','婴幼儿配方食品','餐饮食品','食品添加剂','畜禽肉及副产品','蔬菜','水产品','水果类','鲜蛋','豆类','生干坚果与籽类食品','未分类'];
-const SHORT_BIG = { '食用油、油脂及其制品':'食用油','薯类和膨化食品':'薯类膨化','茶叶及相关制品':'茶叶制品','炒货食品及坚果制品':'炒货坚果','可可及焙烤咖啡产品':'可可咖啡','淀粉及淀粉制品':'淀粉制品','特殊医学用途配方食品':'特医食品','婴幼儿配方食品':'婴配食品','特殊膳食食品':'特殊膳食','生干坚果与籽类食品':'生干坚果','畜禽肉及副产品':'畜禽肉','粮食加工品':'粮食加工' };
+// ---------- 首页：高风险产品 TOP 10 柱形图（食品细类，宽间距） ----------
 function renderChart() {
   const recs = state.records;
   const total = recs.length;
-  const cnt = {};
-  recs.forEach(r => { const k = r.big_category || '未分类'; cnt[k] = (cnt[k] || 0) + 1; });
-  const items = CAT_ORDER.filter(c => cnt[c]).map(c => [c, cnt[c]]);
-  const mx = Math.max(...items.map(x => x[1]));
-  document.getElementById('chart').innerHTML = items.map(([k, v]) => {
-    const lab = SHORT_BIG[k] || k;
-    const tier = v >= 300 ? 't1' : (v >= 150 ? 't2' : (v >= 80 ? 't3' : ''));
-    const idx = CAT_ORDER.indexOf(k) + 1;
-    return `<div class="bar ${tier}" title="${esc(k)}（第 ${idx} 大类）：${v} 批次，占 ${(v / total * 100).toFixed(1)}%">
+  const top = countBy(recs, r => [r.sub_category]).slice(0, 10);
+  const mx = top[0][1];
+  const sum10 = top.reduce((a, x) => a + x[1], 0);
+  document.getElementById('chart').innerHTML = top.map(([k, v], i) => {
+    const lab = shortSub(k);
+    const big = String(k).split('-')[0];
+    const tier = i === 0 ? 't1' : (i === 1 ? 't2' : (i === 2 ? 't3' : ''));
+    return `<div class="bar ${tier}" title="第 ${i + 1} 名 ${esc(k)}（${esc(big)}）：${v} 批次，占 ${(v / total * 100).toFixed(1)}%">
       <div class="val">${v}</div>
-      <div class="col" style="height:${Math.max(5, Math.round(v / mx * 168))}px"></div>
+      <div class="col" style="height:${Math.max(8, Math.round(v / mx * 170))}px"></div>
       <div class="lab">${esc(lab)}</div>
-      <div class="pct">${(v / total * 100).toFixed(1)}%</div>
+      <div class="tag">${esc(big)}</div>
     </div>`;
   }).join('');
-  document.getElementById('chartHint').textContent = `全国 ${total.toLocaleString()} 条不合格记录 · 涉及 ${items.length} 个大类 · 横轴按国抽 39 大类分类顺序`;
+  document.getElementById('chartHint').textContent = `全国 ${total.toLocaleString()} 条 · TOP 10 合计 ${sum10} 批次，占 ${(sum10 / total * 100).toFixed(1)}%`;
 }
 
 // ---------- 首页：省市入口图卡 ----------
