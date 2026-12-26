@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>食安智查 · 2026 全国抽检不合格数据查询（UI v5 设计稿）</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234f7cff'/><stop offset='1' stop-color='%237b5cff'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='44' font-family='Arial' font-size='30' font-weight='700' fill='white' text-anchor='middle'>查</text></svg>">
+<style>
+:root{
+  --ink:#0f1c3f; --ink2:#44506e; --ink3:#8b94ad;
+  --blue:#3f6bff; --violet:#7b5cff; --cyan:#22b8ff;
+  --bg:#f4f7ff; --card:#ffffff; --line:#e6ecfa;
+  --red:#e5484d; --orange:#f0883e; --green:#1f9d6b;
+  --r:18px; --sh:0 10px 30px rgba(63,107,255,.08), 0 2px 6px rgba(15,28,63,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* ---------- 顶部导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,236,250,.9)}
+.nav-in{display:flex;align-items:center;gap:26px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.3px}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 6px 16px rgba(99,102,241,.35)}
+.logo small{font-size:11px;font-weight:500;color:var(--ink3);display:block;line-height:1.1;letter-spacing:.5px}
+.nav-links{display:flex;gap:6px;margin-left:8px}
+.nav-links a{padding:8px 14px;border-radius:10px;font-size:14px;color:var(--ink2);font-weight:500;transition:.15s}
+.nav-links a:hover{background:#eef3ff;color:var(--blue)}
+.nav-links a.on{color:var(--blue);background:#eaf1ff}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill-btn{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.pill-btn.primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border:none;box-shadow:0 8px 20px rgba(99,102,241,.28)}
+@media(max-width:860px){.nav-links{display:none}.nav-in{gap:10px}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero::before{width:520px;height:520px;background:radial-gradient(circle,#b7d0ff,transparent 65%);top:-200px;right:-80px}
+.hero::after{width:420px;height:420px;background:radial-gradient(circle,#e2d4ff,transparent 65%);top:40px;left:-140px}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2);box-shadow:var(--sh);margin-bottom:18px}
+.badge b{color:var(--blue)}
+.hero h1{font-size:44px;line-height:1.22;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{background:linear-gradient(120deg,var(--blue),var(--violet) 60%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:14px;font-size:15px;color:var(--ink2);max-width:560px}
+@media(max-width:640px){.hero h1{font-size:30px}}
+
+.searchbar{margin-top:26px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #dbe5ff;border-radius:18px;padding:8px 8px 8px 18px;box-shadow:0 14px 40px rgba(63,107,255,.12)}
+.searchbar input{flex:1;border:none;outline:none;font-size:16px;padding:10px 0;background:transparent;color:var(--ink)}
+.searchbar input::placeholder{color:#a6afc7}
+.searchbar button{border:none;cursor:pointer;padding:12px 26px;border-radius:12px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 18px rgba(99,102,241,.3)}
+.hot{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink3)}
+.hot span.chip{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2);cursor:pointer;transition:.15s}
+.hot span.chip:hover{border-color:var(--blue);color:var(--blue);background:#f4f8ff}
+
+/* hero 右侧插画卡 */
+.hero-art{position:relative;height:300px}
+.orb{position:absolute;border-radius:24px;background:#fff;box-shadow:var(--sh);border:1px solid var(--line);padding:14px 16px;font-size:12px}
+.orb.big{right:20px;top:10px;width:260px;transform:rotate(2deg)}
+.orb.big .t{font-weight:700;font-size:13px;margin-bottom:8px}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.bar-row i{display:block;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet));opacity:.85}
+.bar-row em{font-style:normal;color:var(--ink2);width:84px;flex:none;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row b{font-size:11px;color:var(--ink3);font-weight:600}
+.orb.small{left:0;bottom:6px;width:190px;transform:rotate(-3deg)}
+.orb.small .n{font-size:26px;font-weight:800;background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){.hero-art{display:none}}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 26px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.12),transparent 70%)}
+.kpi .n{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.kpi .l{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:11.5px;color:var(--ink3);margin-top:6px}
+
+/* ---------- 区块 ---------- */
+.sec{margin:34px 0}
+.sec-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-size:21px;font-weight:800;letter-spacing:-.2px}
+.sec-head .sub{font-size:12.5px;color:var(--ink3);margin-bottom:2px}
+.sec-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* 省市卡片 */
+.prov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:980px){.prov-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.prov-grid{grid-template-columns:repeat(2,1fr)}}
+.prov{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px 12px;cursor:pointer;transition:.18s;position:relative}
+.prov:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(63,107,255,.14);border-color:#c9d8ff}
+.prov.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,107,255,.14),0 12px 26px rgba(63,107,255,.14)}
+.prov .top{display:flex;align-items:baseline;gap:6px}
+.prov .name{font-size:16px;font-weight:800}
+.prov .cnt{margin-left:auto;font-size:12px;color:var(--blue);font-weight:700;background:#eef3ff;padding:1px 8px;border-radius:999px}
+.prov .meta{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.prov .mini{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.prov .mini div{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2)}
+.prov .mini i{display:block;height:5px;border-radius:4px;background:linear-gradient(90deg,#8fb0ff,#b7a2ff);min-width:6px}
+.prov .mini em{font-style:normal;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prov .mini b{color:var(--ink3);font-weight:600}
+.prov.nat{background:linear-gradient(135deg,#f2f6ff,#f7f2ff);border-color:#d7e2ff}
+
+/* 省份详情 */
+.detail{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;margin-top:14px}
+.d-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.d-head h3{font-size:20px;font-weight:800}
+.d-head .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:#eef3ff;color:var(--blue);font-weight:600}
+.d-head .close{margin-left:auto;font-size:12px;color:var(--ink3);cursor:pointer;border:1px solid var(--line);padding:4px 10px;border-radius:8px;background:#fff}
+.d-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+@media(max-width:900px){.d-grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcff}
+.panel h4{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.panel h4 small{font-weight:400;color:var(--ink3);font-size:11.5px}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:22px 1fr 54px 44px;align-items:center;gap:8px;font-size:12.5px}
+.rk .no{width:20px;height:20px;border-radius:6px;background:#eef2fb;color:var(--ink2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rk:nth-child(1) .no{background:linear-gradient(135deg,#ff7a7a,#ff4d4f);color:#fff}
+.rk:nth-child(2) .no{background:linear-gradient(135deg,#ffb36b,#f0883e);color:#fff}
+.rk:nth-child(3) .no{background:linear-gradient(135deg,#ffd76b,#f5b400);color:#fff}
+.rk .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rk .track{grid-column:2 / span 2;height:8px;border-radius:6px;background:#eef2fb;overflow:hidden;margin-top:-10px}
+.rk .fill{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet))}
+.rk .v{text-align:right;font-weight:700;color:var(--ink)}
+.rk .p{text-align:right;color:var(--ink3);font-size:11.5px}
+
+.issues{display:flex;flex-wrap:wrap;gap:6px}
+.issues span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.issues span.ocr{border-color:#ffd9a8;background:#fff8ef;color:#b25b00}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f9}
+th{background:#f7f9ff;color:var(--ink2);font-weight:600;white-space:nowrap;position:sticky;top:0}
+td.item{color:var(--red);font-weight:600}
+tr:hover td{background:#fbfcff}
+.src-ocr{font-size:11px;color:#b25b00;background:#fff3e0;padding:1px 6px;border-radius:6px;white-space:nowrap}
+
+.foot{margin:40px 0 30px;text-align:center;color:var(--ink3);font-size:12px;line-height:2}
+.empty{color:var(--ink3);font-size:13px;padding:16px 0}
+.loading{padding:60px 0;text-align:center;color:var(--ink3)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="logo"><div class="mark">查</div><div>食安智查<small>JIANYU · 2026 抽检数据平台</small></div></div>
+    <div class="nav-links">
+      <a class="on" href="#top">首页</a>
+      <a href="#provinces">按省市查询</a>
+      <a href="./index.html">类别/食品名查询</a>
+      <a href="./supplier.html">供应商核对</a>
+      <a href="./toolbox.html">工具箱</a>
+    </div>
+    <div class="nav-right">
+      <span class="pill-btn" id="snapPill">数据快照 —</span>
+      <a class="pill-btn primary" href="./supplier.html">供应商预警 →</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <div class="badge">🛰️ <b>2026 全国</b> 抽检不合格数据 · 仅 2026 年度公告 · 持续补充中</div>
+      <h1>全国食品抽检不合格<br><span>一查到底 · 按省看风险</span></h1>
+      <p class="lead">覆盖国抽 + 20 个省级来源，按省市查看不合格类型排序，或直接搜索食品名 / 生产企业。</p>
+      <div class="searchbar">
+        <input id="q" placeholder="搜索食品名或生产企业，如：牛肉、辣椒、食醋、某某食品有限公司" autocomplete="off">
+        <button id="qBtn">搜索</button>
+      </div>
+      <div class="hot">热门：
+        <span class="chip" data-q="牛肉">牛肉</span>
+        <span class="chip" data-q="辣椒">辣椒</span>
+        <span class="chip" data-q="食醋">食醋</span>
+        <span class="chip" data-q="复用餐饮具">复用餐饮具</span>
+        <span class="chip" data-q="糕点">糕点</span>
+        <span class="chip" data-q="饮用水">饮用水</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orb big">
+        <div class="t">🔥 全国不合格项目 TOP 6</div>
+        <div id="artBars"></div>
+      </div>
+      <div class="orb small">
+        <div class="l" style="color:var(--ink3);font-size:11px">2026 年不合格记录</div>
+        <div class="n" id="artN">—</div>
+        <div class="l" style="color:var(--ink3);font-size:11px" id="artS">—</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="sec" id="provinces">
+    <div class="sec-head">
+      <h2>🗺️ 按省市查询</h2>
+      <div class="sub">点选省市 → 查看该省不合格类型排序、不合格项目 TOP 与期次明细</div>
+      <div class="right"><span class="sub" id="provHint"></span></div>
+    </div>
+    <div class="prov-grid" id="provGrid"></div>
+    <div class="detail" id="detail" style="display:none"></div>
+  </section>
+
+  <section class="sec" id="searchSec" style="display:none">
+    <div class="sec-head"><h2 id="searchTitle">搜索结果</h2><div class="right"><span class="sub" id="searchHint"></span></div></div>
+    <div class="detail" id="searchBox"></div>
+  </section>
+
+  <footer class="foot">
+    数据来源：国家市场监管总局 + 20 个省级市场监管局 2026 年抽检公告（平台 master.json）<br>
+    分类口径：2026 实施细则 39 大类 + 品种名 · 湖北第 1–6、8 期为扫描件 OCR 识别（已标记，建议抽查核对）<br>
+    UI v5 设计稿 · 供评审
+  </footer>
+</main>
+
+<script>
+const state = { records: [], meta: null, prov: '', q: '' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadData() {
+  for (const b of ['./data/master.json', 'https://5678hub.github.io/jianyu/data/master.json']) {
+    try {
+      const r = await fetch(b, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const m = await r.json();
+      state.records = m.records || []; state.meta = m._meta || {};
+      return true;
+    } catch (e) {}
+  }
+  document.body.insertAdjacentHTML('afterbegin', '<div style="padding:20px;color:#c62828">主库加载失败，请通过 http(s) 访问本页</div>');
+  return false;
+}
+
+function normItem(s) {
+  return String(s || '').replace(/\s+/g, '').replace(/\(/g, '（').replace(/\)/g, '）')
+    .replace(/µg/g, 'μg').replace(/≤/g, '≤');
+}
+function itemsOf(r) { return (r.failed_items || []).map(x => normItem(x.item)).filter(Boolean); }
+
+function countBy(recs, fn) {
+  const m = new Map();
+  recs.forEach(r => fn(r).forEach(k => m.set(k, (m.get(k) || 0) + 1)));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+function renderTop() {
+  const recs = state.records;
+  const provs = new Set(recs.map(r => r.source));
+  const cats = new Set(recs.map(r => r.big_category));
+  const issues = new Set(recs.map(r => r.bulletin_no));
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="n">${recs.length.toLocaleString()}</div><div class="l">2026 年不合格记录（批次）</div><div class="s">仅 2026 年度公告</div></div>
+    <div class="kpi"><div class="n">${provs.size}</div><div class="l">数据来源（国抽 + 省级）</div><div class="s">${[...provs].slice(0,6).join(' / ')} 等</div></div>
+    <div class="kpi"><div class="n">${cats.size}</div><div class="l">涉及食品大类</div><div class="s">细则 2026 口径</div></div>
+    <div class="kpi"><div class="n">${issues.size}</div><div class="l">抽检公告期次</div><div class="s">更新 ${esc(String(state.meta.last_updated || '').slice(0,10))}</div></div>`;
+  document.getElementById('artN').textContent = recs.length.toLocaleString();
+  document.getElementById('artS').textContent = `${provs.size} 个来源 · ${issues.size} 期`;
+  document.getElementById('snapPill').textContent = `数据快照 ${String(state.meta.last_updated || '').slice(0,10)}`;
+  // hero 条形
+  const top = countBy(recs, itemsOf).slice(0, 6);
+  const mx = top[0] ? top[0][1] : 1;
+  document.getElementById('artBars').innerHTML = top.map(([k, v]) => `
+    <div class="bar-row"><em title="${esc(k)}">${esc(k.slice(0, 10))}</em><i style="width:${Math.max(8, Math.round(v / mx * 100))}px"></i><b>${v}</b></div>`).join('');
+}
+
+function renderProvGrid() {
+  const by = new Map();
+  state.records.forEach(r => { if (!by.has(r.source)) by.set(r.source, []); by.get(r.source).push(r); });
+  const arr = [...by.entries()].sort((a, b) => b[1].length - a[1].length);
+  const nat = arr.find(x => x[0] === '国抽');
+  const others = arr.filter(x => x[0] !== '国抽');
+  const card = (name, rs, isNat) => {
+    const top = countBy(rs, itemsOf).slice(0, 3);
+    const mx = top[0] ? top[0][1] : 1;
+    const mini = top.map(([k, v]) => `<div><em title="${esc(k)}">${esc(k.slice(0, 9))}</em><i style="width:${Math.max(6, Math.round(v / mx * 26))}px"></i><b>${v}</b></div>`).join('');
+    return `<div class="prov ${isNat ? 'nat' : ''} ${state.prov === name ? 'on' : ''}" data-p="${esc(name)}">
+      <div class="top"><div class="name">${esc(name)}${isNat ? '（总局）' : ''}</div><div class="cnt">${rs.length}</div></div>
+      <div class="meta">${new Set(rs.map(r => r.bulletin_no)).size} 期 · 涉及 ${new Set(rs.map(r => r.big_category)).size} 大类${rs.some(r => r.ocr) ? ' · 含OCR' : ''}</div>
+      <div class="mini">${mini}</div></div>`;
+  };
+  document.getElementById('provGrid').innerHTML = (nat ? card('国抽', nat[1], true) : '') + others.map(([k, v]) => card(k, v, false)).join('');
+  document.getElementById('provHint').textContent = `共 ${arr.length} 个来源 · 按条数排序`;
+  document.querySelectorAll('.prov').forEach(el => el.addEventListener('click', () => selectProv(el.dataset.p)));
+}
+
+function selectProv(name) {
+  state.prov = name;
+  renderProvGrid();
+  const rs = state.records.filter(r => r.source === name);
+  const detail = document.getElementById('detail');
+  if (!rs.length) { detail.style.display = 'none'; return; }
+  detail.style.display = 'block';
+  const catTop = countBy(rs, r => [r.big_category || '未分类']).slice(0, 8);
+  const itemTop = countBy(rs, itemsOf).slice(0, 12);
+  const mxC = catTop[0][1], mxI = itemTop[0][1];
+  const totalRec = rs.length;
+  const periods = [...new Set(rs.map(r => r.bulletin_no))].sort((a, b) => {
+    const ma = /第\s*(\d+)\s*[期号]/.exec(a), mb = /第\s*(\d+)\s*[期号]/.exec(b);
+    return (ma ? +ma[1] : 999) - (mb ? +mb[1] : 999);
+  });
+  const rows = rs.slice().sort((a, b) => String(b.bulletin_date || '').localeCompare(String(a.bulletin_date || ''))).slice(0, 40);
+  const ocrN = rs.filter(r => r.ocr).length;
+  detail.innerHTML = `
+    <div class="d-head">
+      <h3>${esc(name)}${name === '国抽' ? '（市场监管总局）' : ''}</h3>
+      <span class="tag">${rs.length} 条不合格</span><span class="tag">${periods.length} 期</span><span class="tag">${catTop.length ? new Set(rs.map(r => r.big_category)).size : 0} 大类</span>
+      ${ocrN ? `<span class="tag" style="background:#fff3e0;color:#b25b00">OCR ${ocrN} 条</span>` : ''}
+      <span class="close" onclick="state.prov='';document.getElementById('detail').style.display='none';renderProvGrid();">收起 ✕</span>
+    </div>
+    <div class="d-grid">
+      <div class="panel">
+        <h4>📊 不合格类型排序 <small>按大类 · 批次数 / 占比</small></h4>
+        <div class="rank">${catTop.map(([k, v], i) => `
+          <div class="rk"><div class="no">${i + 1}</div><div class="lab">${esc(k)}</div><div class="v">${v}</div><div class="p">${(v / totalRec * 100).toFixed(1)}%</div>
+          <div class="track"><i class="fill" style="width:${Math.round(v / mxC * 100)}%"></i></div></div>`).join('')}</div>
+      </div>
+      <div class="panel">
+        <h4>🧪 不合格项目 TOP ${itemTop.length} <small>出现批次数</small></h4>
+        <div class="rank">${itemTop.map(([k, v], i) => `
+          <div class="rk"><div class="no">${i + 1}</div><div class="lab">${esc(k)}</div><div class="v">${v}</div><div class="p">${(v / totalRec * 100).toFixed(1)}%</div>
+          <div class="track"><i class="fill" style="width:${Math.round(v / mxI * 100)}%"></i></div></div>`).join('')}</div>
+      </div>
+    </div>
+    <div style="margin-top:14px"><div class="panel"><h4>📅 期次 <small>点击可筛选下方明细</small></h4><div class="issues">${periods.map(p => `<span data-b="${esc(p)}" style="cursor:pointer">${esc(p.replace(name + '-', ''))}</span>`).join('')}</div></div></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>公告</th><th>日期</th><th>食品名称</th><th>不合格项目（检验值 / 标准值）</th><th>食品大类</th><th>生产企业</th><th>被抽样单位</th></tr></thead>
+      <tbody>${rows.map(r => `<tr>
+        <td>${esc(String(r.bulletin_no || '').replace(name + '-', ''))}</td><td>${esc(r.bulletin_date || '')}</td>
+        <td>${esc(r.food_name_raw || '—')}</td>
+        <td class="item">${(r.failed_items || []).map(it => `${esc(it.item)}${it.result ? ' <span style="color:#44506e;font-weight:400">(' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + ')</span>' : ''}`).join('<br>')}</td>
+        <td>${esc(r.big_category || '')}</td><td>${esc(r.prod_name || '—')}</td><td>${esc(r.sampler_name || '—')}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="empty">显示最新 ${rows.length} / ${rs.length} 条 · 完整明细见「05_按省市/${esc(name)}」文件夹或到 <a href="./index.html" style="color:var(--blue)">类别查询</a> 按食品名检索</div>`;
+  detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function doSearch(q) {
+  q = (q || '').trim();
+  state.q = q;
+  const sec = document.getElementById('searchSec');
+  if (!q) { sec.style.display = 'none'; return; }
+  const rs = state.records.filter(r => (r.food_name_raw || '').includes(q) || (r.food_name_canonical || '').includes(q) || (r.prod_name || '').includes(q) || (r.sub_category || '').includes(q));
+  sec.style.display = 'block';
+  document.getElementById('searchTitle').textContent = `🔎 「${q}」搜索结果`;
+  document.getElementById('searchHint').textContent = `${rs.length} 条命中`;
+  const itemTop = countBy(rs, itemsOf).slice(0, 8);
+  const provTop = countBy(rs, r => [r.source]).slice(0, 10);
+  document.getElementById('searchBox').innerHTML = rs.length ? `
+    <div class="d-grid">
+      <div class="panel"><h4>不合格项目 TOP</h4><div class="issues">${itemTop.map(([k, v]) => `<span>${esc(k)} <b>${v}</b></span>`).join('')}</div></div>
+      <div class="panel"><h4>涉及来源</h4><div class="issues">${provTop.map(([k, v]) => `<span>${esc(k)} <b>${v}</b></span>`).join('')}</div></div>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>来源</th><th>公告</th><th>日期</th><th>食品名称</th><th>不合格项目（检验值 / 标准值）</th><th>生产企业</th></tr></thead>
+    <tbody>${rs.slice(0, 60).map(r => `<tr><td>${esc(r.source)}</td><td>${esc(r.bulletin_no)}</td><td>${esc(r.bulletin_date || '')}</td><td>${esc(r.food_name_raw)}</td>
+      <td class="item">${(r.failed_items || []).map(it => `${esc(it.item)}${it.result ? ' <span style="color:#44506e;font-weight:400">(' + esc(it.result) + ')</span>' : ''}`).join('<br>')}</td><td>${esc(r.prod_name || '—')}</td></tr>`).join('')}</tbody></table></div>
+    <div class="empty">显示前 ${Math.min(60, rs.length)} 条 / 共 ${rs.length} 条</div>` : '<div class="empty">没有找到相关不合格记录</div>';
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+(async function () {
+  const ok = await loadData();
+  if (!ok) return;
+  renderTop();
+  renderProvGrid();
+  document.getElementById('qBtn').addEventListener('click', () => doSearch(document.getElementById('q').value));
+  document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
+  document.querySelectorAll('.hot .chip').forEach(el => el.addEventListener('click', () => { document.getElementById('q').value = el.dataset.q; doSearch(el.dataset.q); }));
+  // 默认展示第一个省（贵州）让首屏有内容
+  const first = [...new Set(state.records.map(r => r.source))].sort((a, b) => state.records.filter(r => r.source === b).length - state.records.filter(r => r.source === a).length)[0];
+  if (first) selectProv(first);
+})();
+</script>
+</body>
+</html>
