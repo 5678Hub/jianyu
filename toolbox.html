@@ -232,7 +232,18 @@ main.content {
       <a class="card" data-cats="inspect" href="./index.html">
         <div class="card-icon calc">🔍</div>
         <div class="card-title">食品抽检风险查询（jianyu 主平台）</div>
-        <div class="card-desc">基于山东/辽宁/重庆抽检公告 + GB 2763/2762/2716/29921 + 2026 实施细则 39 大类，1191 条历史不合格记录，按食品名 + 类别双维度查询。</div>
+        <div class="card-desc">国抽 + 21 个省级来源 4928 条不合格记录（2026 全国数据补充中），按食品名 + 生产单位 + 来源（国抽/各省）+ 类别多维查询。</div>
+        <div class="card-foot">
+          <span class="tag t-inspect">抽检与追溯</span>
+          <span class="open-btn">打开 →</span>
+        </div>
+      </a>
+
+      <!-- 卡 3b: 供应商抽检核对 -->
+      <a class="card" data-cats="inspect" href="./supplier.html">
+        <div class="card-icon calc">🧾</div>
+        <div class="card-title">供应商抽检核对与预警 <span class="new-tag">NEW</span></div>
+        <div class="card-desc">导入供应商名单（4 列模板）→ 自动比对平台不合格记录 → 按 L1 直接关联物料 / L2 同类品种 / L3 同供应商其他品类分级提示；并按原料聚合不合格项目 TOP-N，生成检测报告重点核对清单。名单只存本机浏览器。</div>
         <div class="card-foot">
           <span class="tag t-inspect">抽检与追溯</span>
           <span class="open-btn">打开 →</span>
