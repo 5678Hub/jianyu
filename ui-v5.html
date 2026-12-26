@@ -301,7 +301,7 @@ const PROV_IMG = { '国抽':'guochou','北京':'beijing','天津':'tianjin','内
 const state = { records: [], meta: null, prov: '', period: '' };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const normItem = s => String(s || '').replace(/\s+/g, '').replace(/\(/g, '（').replace(/\)/g, '）').replace(/µg/g, 'μg');
-const itemsOf = r => (r.failed_items || []).map(x => normItem(x.item)).filter(Boolean);
+const itemsOf = r => (r.failed_items || []).map(x => x.item_norm || normItem(x.item)).filter(Boolean);
 
 async function loadData() {
   for (const b of ['./data/master.json', 'https://5678hub.github.io/jianyu/data/master.json']) {

@@ -427,9 +427,10 @@ function renderFocus() {
   const map = new Map();
   for (const r of recs) {
     for (const it of (r.failed_items || [])) {
-      if (!it.item) continue;
-      if (!map.has(it.item)) map.set(it.item, { item: it.item, recs: 0, provs: new Set(), examples: [], limits: new Set(), foods: new Set() });
-      const o = map.get(it.item);
+      const key = it.item_norm || String(it.item || '').replace(/\s+/g, '').replace(/\(/g, '（').replace(/\)/g, '）');
+      if (!key) continue;
+      if (!map.has(key)) map.set(key, { item: it.item, recs: 0, provs: new Set(), examples: [], limits: new Set(), foods: new Set() });
+      const o = map.get(key);
       o.recs++;
       if (r.province) o.provs.add(r.province);
       if (it.limit) o.limits.add(it.limit);
