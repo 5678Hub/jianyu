@@ -223,7 +223,7 @@ body{overflow-x:hidden}
   <header class="hero wrap">
     <div class="badge">🛰️ <b>2026 全国</b> 抽检不合格数据 · 仅 2026 年度公告</div>
     <h1>全国食品抽检不合格<br><span>按省市一图进入 · 风险一目了然</span></h1>
-    <p>覆盖国抽 + 28 个省级来源（29 个来源已接入），点选下方省市插画卡片进入，查看该省不合格类型排序与明细。</p>
+    <p>覆盖国抽 + 30 个省级来源（31 个来源已接入），点选下方省市插画卡片进入，查看该省不合格类型排序与明细。</p>
     <div class="searchbar">
       <input id="q" placeholder="搜索食品名或生产企业，如：牛肉、辣椒、食醋、某某食品有限公司" autocomplete="off">
       <button id="qBtn">搜索</button>
@@ -266,8 +266,8 @@ body{overflow-x:hidden}
     </section>
 
     <footer class="foot">
-      数据来源：国家市场监管总局 + 28 个省级市场监管局 2026 年抽检公告<br>
-      分类口径：2026 实施细则 39 大类 + 品种名 · 北京（PDF 提表）、湖北第 1–10 期（扫描件 OCR / PDF）已接入<br>
+      数据来源：国家市场监管总局 + 30 个省级市场监管局 2026 年抽检公告<br>
+      分类口径：2026 实施细则 39 大类 + 品种名 · 含北京/吉林/海南 PDF、湖北/江苏/河南/山西扫描件 OCR<br>
       插画由 AI 生成，仅作省市入口装饰
     </footer>
   </main>
@@ -340,7 +340,7 @@ function renderKpis() {
   const issues = new Set(recs.map(r => r.bulletin_no));
   document.getElementById('kpis').innerHTML = `
     <div class="kpi"><div class="txt"><div class="n">${recs.length.toLocaleString()}</div><div class="l">2026 年不合格记录</div><div class="s">批次 · 仅 2026 年度公告</div></div><img src="./img/kpi/records.jpg" alt=""></div>
-    <div class="kpi"><div class="txt"><div class="n">${provs.size}</div><div class="l">数据来源</div><div class="s">国抽 + 28 个省级</div></div><img src="./img/kpi/sources.jpg" alt=""></div>
+    <div class="kpi"><div class="txt"><div class="n">${provs.size}</div><div class="l">数据来源</div><div class="s">国抽 + 30 个省级</div></div><img src="./img/kpi/sources.jpg" alt=""></div>
     <div class="kpi"><div class="txt"><div class="n">${cats.size}</div><div class="l">涉及食品大类</div><div class="s">细则 2026 口径</div></div><img src="./img/kpi/cats.jpg" alt=""></div>
     <div class="kpi"><div class="txt"><div class="n">${issues.size}</div><div class="l">抽检公告期次</div><div class="s">更新 ${esc(String(state.meta.last_updated || '').slice(0, 10))}</div></div><img src="./img/kpi/issues.jpg" alt=""></div>`;
   document.getElementById('snapPill').textContent = `数据快照 ${String(state.meta.last_updated || '').slice(0, 10)}`;
