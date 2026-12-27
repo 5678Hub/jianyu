@@ -1,12 +1,12 @@
 {
  "_meta": {
   "schema_version": "1.2",
-  "last_updated": "2026-12-27 11:09:05+08:00",
+  "last_updated": "2026-12-27 12:53:51+08:00",
   "encoding": "UTF-8",
   "bom": false,
   "source": "国抽(总局) + 20 个省级来源 2026 年抽检公告（仅 2026 年度）",
   "origin": "jianyu 食品安全抽检风险查询",
-  "record_count": 9806,
+  "record_count": 9807,
   "by_canonical_count": 5082,
   "by_category_count": 38,
   "by_item_count": 5082,
@@ -50,14 +50,14 @@
   "data_version": "2026.12.26.1109",
   "updated": "2026-12-26",
   "levels": {
-   "省抽": 9133,
+   "省抽": 9134,
    "国抽": 673
   },
   "sources": {
    "山东": 723,
    "辽宁": 206,
    "重庆": 370,
-   "浙江": 414,
+   "浙江": 415,
    "安徽": 404,
    "国抽": 673,
    "江西": 76,
@@ -87,7 +87,7 @@
    "山西": 196
   },
   "years": {
-   "2026": 9806
+   "2026": 9807
   },
   "pending": {
    "note": "无：北京、湖北第1–10期已全部接回",
@@ -40018,31 +40018,23 @@
    "prod_date": "2026-05-07",
    "spec": "",
    "brand": "",
-   "fail_raw": "甲胺磷║0.16mg/kg║≤0.05mg/kg,啶虫脒║0.37mg/kg║≤0.2mg/kg,噻虫胺║0.41mg/kg║≤0.05mg/kg",
+   "fail_raw": "噻虫胺║0.41mg/kg║≤0.05mg/kg；啶虫脒║0.37mg/kg║≤0.2mg/kg",
    "failed_items": [
     {
-     "item": "甲胺磷",
-     "result": "0.16mg/kg",
-     "limit": "≤0.05mg/kg",
-     "limit_normalized": "≤0.05mg/kg",
-     "result_normalized": "0.16mg/kg",
-     "item_norm": "甲胺磷"
-    },
-    {
-     "item": "啶虫脒",
-     "result": "0.37mg/kg",
-     "limit": "≤0.2mg/kg",
-     "limit_normalized": "≤0.2mg/kg",
-     "result_normalized": "0.37mg/kg",
-     "item_norm": "啶虫脒"
-    },
-    {
      "item": "噻虫胺",
+     "item_norm": "噻虫胺",
      "result": "0.41mg/kg",
      "limit": "≤0.05mg/kg",
      "limit_normalized": "≤0.05mg/kg",
-     "result_normalized": "0.41mg/kg",
-     "item_norm": "噻虫胺"
+     "result_normalized": "0.41mg/kg"
+    },
+    {
+     "item": "啶虫脒",
+     "item_norm": "啶虫脒",
+     "result": "0.37mg/kg",
+     "limit": "≤0.2mg/kg",
+     "limit_normalized": "≤0.2mg/kg",
+     "result_normalized": "0.37mg/kg"
     }
    ],
    "bulletin_no": "浙江-2026-第23期",
@@ -81034,17 +81026,8 @@
    "prod_name": "林芝市锦腾实业有限公司",
    "prod_addr": "西藏自治区林芝市巴宜区八一镇经济开发区工尊东路与诺培路交叉口南140米",
    "prod_date": "2026-08-27",
-   "fail_raw": "大肠菌群",
-   "failed_items": [
-    {
-     "item": "大肠菌群",
-     "result": "",
-     "limit": "",
-     "limit_normalized": "",
-     "result_normalized": "",
-     "item_norm": "大肠菌群"
-    }
-   ],
+   "fail_raw": "",
+   "failed_items": [],
    "bulletin_no": "西藏-2026-09-24",
    "bulletin_date": "2026-09-24",
    "bulletin_url": "http://amr.xizang.gov.cn/attached/file/2026/09/24/20260924124454_506.xls",
@@ -256866,15 +256849,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "",
-   "fail_raw": "镉(以Cdi+)║0.108mg/kgll<0.05mg/kg║",
+   "fail_raw": "镉(以Cd计)║0.108mg/kg║<0.05mg/kg",
    "failed_items": [
     {
      "item": "镉(以Cd计)",
      "item_norm": "镉（以Cd计）",
-     "result": "0.108mg/kgll<0.05mg/kg",
-     "limit": "",
-     "limit_normalized": "",
-     "result_normalized": "0.108mg/kgll<0.05mg/kg"
+     "result": "0.108mg/kg",
+     "limit": "<0.05mg/kg",
+     "limit_normalized": "<0.05mg/kg",
+     "result_normalized": "0.108mg/kg"
     }
    ],
    "bulletin_no": "江苏-2026-13号",
@@ -258118,15 +258101,15 @@
    "prod_addr": "",
    "prod_date": "",
    "brand": "7",
-   "fail_raw": "镉(以Ca+)║0.106mgkglls0.05mg/kg║",
+   "fail_raw": "镉(以Cd计)║0.106mg/kg║≤0.05mg/kg",
    "failed_items": [
     {
      "item": "镉(以Cd计)",
      "item_norm": "镉（以Cd计）",
-     "result": "0.106mgkglls0.05mg/kg",
-     "limit": "",
-     "limit_normalized": "",
-     "result_normalized": "0.106mgkglls0.05mg/kg"
+     "result": "0.106mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.106mg/kg"
     }
    ],
    "bulletin_no": "江苏-2026-12号",
@@ -259181,15 +259164,15 @@
    "prod_name": "",
    "prod_addr": "",
    "prod_date": "",
-   "fail_raw": "镉(以Cdi+)║0.191mgkgll≤0.05mg/kg║",
+   "fail_raw": "镉(以Cd计)║0.191mg/kg║≤0.05mg/kg",
    "failed_items": [
     {
      "item": "镉(以Cd计)",
      "item_norm": "镉（以Cd计）",
-     "result": "0.191mgkgll≤0.05mg/kg",
-     "limit": "",
-     "limit_normalized": "",
-     "result_normalized": "0.191mgkgll≤0.05mg/kg"
+     "result": "0.191mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.191mg/kg"
     }
    ],
    "bulletin_no": "江苏-2026-11号",
@@ -261002,15 +260985,15 @@
    "prod_addr": "",
    "prod_date": "",
    "brand": "V",
-   "fail_raw": "镉(以Cd+)║0.161mgkg║<0.05mg/kg",
+   "fail_raw": "镉(以Cd计)║0.161mg/kg║<0.05mg/kg",
    "failed_items": [
     {
      "item": "镉(以Cd计)",
      "item_norm": "镉（以Cd计）",
-     "result": "0.161mgkg",
+     "result": "0.161mg/kg",
      "limit": "<0.05mg/kg",
      "limit_normalized": "<0.05mg/kg",
-     "result_normalized": "0.161mgkg"
+     "result_normalized": "0.161mg/kg"
     }
    ],
    "bulletin_no": "江苏-2026-8号",
@@ -319357,6 +319340,72 @@
    "year": 2026,
    "id": "r9806",
    "ocr": true
+  },
+  {
+   "source": "浙江",
+   "level": "省抽",
+   "province": "浙江",
+   "food_name_raw": "荷兰豆",
+   "food_name_canonical": "荷兰豆",
+   "big_category": "蔬菜",
+   "sub_category": "蔬菜-食荚豌豆",
+   "category": "食用农产品-蔬菜",
+   "sampler_name": "嘉兴蔬菜批发交易市场新利华蔬菜批发部",
+   "sampler_addr": "嘉兴市中环南路与320国道交叉口西侧蔬菜市场13幢一区132、134号",
+   "prod_name": "",
+   "prod_addr": "",
+   "prod_date": "2026-05-03",
+   "fail_raw": "多菌灵║0.10mg/kg║≤0.02mg/kg；甲胺磷║0.16mg/kg║≤0.05mg/kg；吡唑醚菌酯║0.13mg/kg║≤0.02mg/kg；烯酰吗啉║0.34mg/kg║≤0.15mg/kg；乙酰甲胺磷║0.91mg/kg║≤0.02mg/kg",
+   "failed_items": [
+    {
+     "item": "多菌灵",
+     "item_norm": "多菌灵",
+     "result": "0.10mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.10mg/kg"
+    },
+    {
+     "item": "甲胺磷",
+     "item_norm": "甲胺磷",
+     "result": "0.16mg/kg",
+     "limit": "≤0.05mg/kg",
+     "limit_normalized": "≤0.05mg/kg",
+     "result_normalized": "0.16mg/kg"
+    },
+    {
+     "item": "吡唑醚菌酯",
+     "item_norm": "吡唑醚菌酯",
+     "result": "0.13mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.13mg/kg"
+    },
+    {
+     "item": "烯酰吗啉",
+     "item_norm": "烯酰吗啉",
+     "result": "0.34mg/kg",
+     "limit": "≤0.15mg/kg",
+     "limit_normalized": "≤0.15mg/kg",
+     "result_normalized": "0.34mg/kg"
+    },
+    {
+     "item": "乙酰甲胺磷",
+     "item_norm": "乙酰甲胺磷",
+     "result": "0.91mg/kg",
+     "limit": "≤0.02mg/kg",
+     "limit_normalized": "≤0.02mg/kg",
+     "result_normalized": "0.91mg/kg"
+    }
+   ],
+   "bulletin_no": "浙江-2026-第23期",
+   "bulletin_date": "2026-07-01",
+   "bulletin_url": "http://zjamr.zj.gov.cn/col/col1228969899/index.html",
+   "year": 2026,
+   "id": "r9807",
+   "spec": "",
+   "brand": "",
+   "note": ""
   }
  ],
  "by_canonical": {
@@ -322654,6 +322703,7 @@
    "蔬菜-姜"
   ],
   "荷兰豆": [
+   "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
    "蔬菜-食荚豌豆",
@@ -341145,7 +341195,8 @@
    "蔬菜-山药",
    "蔬菜-葱",
    "蔬菜-山药",
-   "蔬菜-马铃薯"
+   "蔬菜-马铃薯",
+   "蔬菜-食荚豌豆"
   ],
   "餐饮食品": [
    "餐饮食品-复用餐饮具（餐馆自行消毒）",
@@ -352510,6 +352561,7 @@
    "蔬菜"
   ],
   "荷兰豆": [
+   "蔬菜",
    "蔬菜",
    "蔬菜",
    "蔬菜",
