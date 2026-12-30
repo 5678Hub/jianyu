@@ -295,6 +295,36 @@ details.adv>summary::-webkit-details-marker{display:none}
 .preview table{font-size:12px}
 .preview th,.preview td{padding:5px 10px}
 .drop-on{outline:2px dashed var(--brand);outline-offset:3px;background:var(--brand-soft)}
+
+/* ===== 首页式入口（参照总览） ===== */
+.hero-search{margin:0 auto 26px;max-width:620px;display:flex;gap:8px;background:#fff;border:1.5px solid var(--brand-line);border-radius:14px;padding:6px 6px 6px 18px;box-shadow:0 10px 26px rgba(23,92,211,.10)}
+.hero-search input{border:none;flex:1;font-size:14.5px;padding:9px 0;outline:none;box-shadow:none!important;min-width:0}
+.hero-search input:focus{border:none;box-shadow:none!important}
+.hero-search .btn{padding:9px 22px;border-radius:10px}
+.sec-head{display:flex;align-items:flex-end;gap:10px;margin:24px 0 12px;flex-wrap:wrap}
+.sec-head h2{font-size:16px;font-weight:700;letter-spacing:-.1px}
+.sec-head .sub{font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.sec-head .right{margin-left:auto}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.catcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px 12px;cursor:pointer;box-shadow:var(--sh-1);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:5px}
+.catcard:hover{transform:translateY(-2px);border-color:var(--brand-line);box-shadow:var(--sh-2)}
+.catcard .cn{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.3}
+.catcard .cn i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1D2939,#344054);color:#fff;font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.catcard .cc{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.catcard .cc small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px}
+.catcard .ct{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry-card{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r);border:1px solid var(--red-line);background:var(--red-soft);flex-wrap:wrap;cursor:pointer;transition:.15s}
+.entry-card:hover{box-shadow:var(--sh-2)}
+.entry-card.ok{border-color:var(--green-line);background:var(--green-soft)}
+.entry-card .ico{width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none}
+.entry-card.ok .ico{background:var(--green)}
+.entry-card .txt{flex:1;min-width:180px}
+.entry-card .txt b{font-size:14px}
+.entry-card .txt p{font-size:12.5px;color:var(--ink-2)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -332,8 +362,8 @@ details.adv>summary::-webkit-details-marker{display:none}
         <p>国抽 + 30 个省级市场监管局公告 · 仅 2026 年度 · 逐条回官方原件核验</p>
       </div>
       <div class="right">
-        <button class="btn" onclick="go('risk')">品类风险评估 →</button>
-        <button class="btn" onclick="go('query')">明细查询 →</button>
+        <button class="btn" onclick="go('risk', true)">品类风险评估 →</button>
+        <button class="btn" onclick="go('query', true)">明细查询 →</button>
       </div>
     </div>
 
@@ -377,91 +407,94 @@ details.adv>summary::-webkit-details-marker{display:none}
 <!-- ================= 风险评估 ================= -->
 <section class="view" id="v-risk">
   <div class="wrap">
-    <div class="page-head">
-      <div>
-        <h1>品类风险评估 · 引进产品前的检验重点</h1>
-        <p>选品类或原料 → 生成「检验重点清单」（必检 / 建议检 / 关注）→ 用于进货查验、委托送检、核对供应商检测报告</p>
-      </div>
-      <div class="right">
-        <button class="btn" onclick="copyRisk()">复制清单</button>
-        <button class="btn primary" onclick="exportRisk()">⬇ 导出清单 CSV</button>
-      </div>
-    </div>
-
-    <div class="card sec">
-      <div class="card-pad">
-        <div class="filters c4">
-          <div class="field"><label>食品大类</label><select id="rBig"></select></div>
-          <div class="field"><label>食品细类</label><select id="rSub"></select></div>
-          <div class="field"><label>关键词（食品名 / 企业 / 品牌）</label><input type="text" id="rKw" placeholder="如：牛肉、辣椒、食醋、饮用水"></div>
-          <div class="field"><label>&nbsp;</label><div style="display:flex;gap:8px"><button class="btn primary" onclick="renderRisk()" style="height:36px;flex:1">生成评估</button><button class="btn" onclick="resetRisk()" style="height:36px">重置</button></div></div>
-        </div>
-        <div style="margin-top:14px">
-          <div class="muted" style="margin-bottom:7px">常用原料 / 品类（点选即评估，数字为 2026 年全国不合格批次数）：</div>
-          <div class="chips" id="rMatChips"></div>
+    <div id="riskHome">
+      <div class="page-head">
+        <div>
+          <h1>品类风险评估</h1>
+          <p>点一个食品大类或原料 → 看该品类 2026 年全国抽检最常不合格的项目 → 生成「检验重点清单」</p>
         </div>
       </div>
+      <div class="hero-search">
+        <input id="rKw" placeholder="搜索食品名 / 原料，如：牛肉、辣椒、食醋、饮用水" autocomplete="off">
+        <button class="btn primary" onclick="riskSearch()">评估</button>
+      </div>
+      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">点卡片看该品类的检验重点</span></div>
+      <div class="cat-grid" id="riskCats"></div>
+      <div class="sec-head"><h2>常用原料</h2><span class="sub">点选即评估，数字为 2026 年全国不合格批次数</span></div>
+      <div class="chips" id="rMatChips"></div>
     </div>
-
-    <div id="riskOut"></div>
+    <div id="riskDetail" hidden>
+      <div class="back" onclick="riskBack()">← 返回品类列表</div>
+      <div id="riskOut"></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= 全国查询 ================= -->
 <section class="view" id="v-query">
   <div class="wrap">
-    <div class="page-head">
-      <div>
-        <h1>全国不合格明细查询</h1>
-        <p>2026 年国抽 + 30 个省级来源全部不合格记录 · 多维筛选、分页浏览，点任意一行看详情与公告原件链接</p>
-      </div>
-      <div class="right">
-        <button class="btn" onclick="resetQuery()">重置筛选</button>
-        <button class="btn primary" onclick="exportQuery()">⬇ 导出当前结果</button>
-      </div>
-    </div>
-
-    <div class="card sec">
-      <div class="card-pad">
-        <div class="qrow1">
-          <div class="field"><label>关键词</label><input type="text" id="qKw" placeholder="食品名 / 企业 / 品牌 / 不合格项目"></div>
-          <div class="field"><label>来源</label><select id="qSource"></select></div>
-          <div class="field"><label>食品大类</label><select id="qBig"></select></div>
-          <div class="field"><label>不合格项目</label><select id="qItem"></select></div>
-          <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="applyQuery()" style="height:36px;padding:0 22px">查询</button></div>
+    <div id="queryHome">
+      <div class="page-head">
+        <div>
+          <h1>全国不合格明细查询</h1>
+          <p>2026 年国抽 + 30 个省级来源 · 按来源或食品大类点进去看明细</p>
         </div>
-        <details class="adv" id="qAdvBox" style="margin-top:10px">
-          <summary class="more-toggle" id="qMoreBtn">更多筛选 ▾</summary>
-          <div class="adv-grid" id="qAdv" style="margin-top:10px">
-          <div class="field"><label>食品细类</label><select id="qSub"></select></div>
-          <div class="field"><label>标称生产企业</label><input type="text" id="qEnt" placeholder="企业名片段"></div>
-          <div class="field"><label>公告日期起</label><input type="date" id="qFrom"></div>
-          <div class="field"><label>公告日期止</label><input type="date" id="qTo"></div>
-          <div class="field"><label>层级</label><select id="qLevel"><option value="">全部</option><option value="国抽">国抽</option><option value="省抽">省抽</option></select></div>
-          <div class="field"><label>数据来源类型</label><select id="qOcr"><option value="">全部</option><option value="ocr">仅 OCR 识别</option><option value="elec">仅电子原件直读</option></select></div>
-          </div>
-        </details>
+        <div class="right"><button class="btn" onclick="openQueryWith({})">查看全部记录 →</button></div>
       </div>
+      <div class="hero-search">
+        <input id="qKwHome" placeholder="搜索食品名 / 企业 / 品牌 / 不合格项目" autocomplete="off">
+        <button class="btn primary" onclick="querySearch()">搜索</button>
+      </div>
+      <div class="sec-head"><h2>按来源进入</h2><span class="sub">国抽 + 30 个省级来源，按记录数排序</span></div>
+      <div class="prov-grid" id="queryProvGrid"></div>
+      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">38 个大类</span></div>
+      <div class="chips" id="queryBigChips"></div>
     </div>
 
-    <div class="card">
-      <div class="toolbar">
-        <span class="cnt">共 <b id="qTotal">0</b> 条</span>
-        <div class="fchips" id="qChips"></div>
-        <span class="sp"></span>
-        <span class="muted">排序</span>
-        <select class="sel-sm" id="qSort" onchange="applyQuery()">
-          <option value="date_desc">日期 新→旧</option>
-          <option value="date_asc">日期 旧→新</option>
-          <option value="sev_desc">严重度 高→低</option>
-        </select>
-        <span class="muted">每页</span>
-        <select class="sel-sm" id="qSize" onchange="applyQuery()">
-          <option value="50">50</option><option value="100">100</option><option value="200">200</option>
-        </select>
+    <div id="queryDetail" hidden>
+      <div class="back" onclick="queryBack()">← 返回查询首页</div>
+      <div class="card sec">
+        <div class="card-pad">
+          <div class="qrow1">
+            <div class="field"><label>关键词</label><input type="text" id="qKw" placeholder="食品名 / 企业 / 品牌 / 不合格项目"></div>
+            <div class="field"><label>来源</label><select id="qSource"></select></div>
+            <div class="field"><label>食品大类</label><select id="qBig"></select></div>
+            <div class="field"><label>不合格项目</label><select id="qItem"></select></div>
+            <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="applyQuery()" style="height:36px;padding:0 22px">查询</button></div>
+          </div>
+          <details class="adv" id="qAdvBox" style="margin-top:10px">
+            <summary class="more-toggle" id="qMoreBtn">更多筛选 ▾</summary>
+            <div class="adv-grid" id="qAdv" style="margin-top:10px">
+              <div class="field"><label>食品细类</label><select id="qSub"></select></div>
+              <div class="field"><label>标称生产企业</label><input type="text" id="qEnt" placeholder="企业名片段"></div>
+              <div class="field"><label>公告日期起</label><input type="date" id="qFrom"></div>
+              <div class="field"><label>公告日期止</label><input type="date" id="qTo"></div>
+              <div class="field"><label>层级</label><select id="qLevel"><option value="">全部</option><option value="国抽">国抽</option><option value="省抽">省抽</option></select></div>
+              <div class="field"><label>数据来源类型</label><select id="qOcr"><option value="">全部</option><option value="ocr">仅 OCR 识别</option><option value="elec">仅电子原件直读</option></select></div>
+            </div>
+          </details>
+        </div>
       </div>
-      <div class="tbl-wrap" id="qTable"></div>
-      <div class="pager" id="qPager"></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <span class="cnt">共 <b id="qTotal">0</b> 条</span>
+          <div class="fchips" id="qChips"></div>
+          <span class="sp"></span>
+          <span class="muted">排序</span>
+          <select class="sel-sm" id="qSort" onchange="applyQuery()">
+            <option value="date_desc">日期 新→旧</option>
+            <option value="date_asc">日期 旧→新</option>
+            <option value="sev_desc">严重度 高→低</option>
+          </select>
+          <span class="muted">每页</span>
+          <select class="sel-sm" id="qSize" onchange="applyQuery()">
+            <option value="50">50</option><option value="100">100</option><option value="200">200</option>
+          </select>
+        </div>
+        <div class="tbl-wrap" id="qTable"></div>
+        <div class="pager" id="qPager"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -469,47 +502,53 @@ details.adv>summary::-webkit-details-marker{display:none}
 <!-- ================= 供应商预警 ================= -->
 <section class="view" id="v-sup">
   <div class="wrap">
-    <div class="page-head">
-      <div>
-        <h1>供应商核对与风险预警</h1>
-        <p>粘贴或导入供应商名单 → 与 2026 年全国抽检公告中的「标称生产企业 / 被抽样单位」比对 → 命中即预警，并给出处置与送检建议</p>
+    <div id="supHome">
+      <div class="page-head">
+        <div>
+          <h1>供应商核对与风险预警</h1>
+          <p>把供应商名单粘贴进来，和 2026 年全国抽检公告比对，命中就预警</p>
+        </div>
+        <div class="right">
+          <button class="btn" onclick="downloadTemplate()">⬇ 下载名单模板</button>
+          <button class="btn" onclick="exportSupBackup()">⬇ 备份名单</button>
+          <label class="btn" style="margin:0">📂 导入名单<input type="file" id="supFile" accept=".csv,.txt,.json" style="display:none"></label>
+        </div>
       </div>
-      <div class="right">
-        <button class="btn" onclick="downloadTemplate()">⬇ 下载名单模板</button>
-        <button class="btn" onclick="exportSupBackup()">⬇ 备份名单</button>
-        <label class="btn" style="margin:0">📂 导入名单<input type="file" id="supFile" accept=".csv,.txt,.json" style="display:none"></label>
+
+      <div class="card sec">
+        <div class="card-head">
+          <h2>供应商名单</h2>
+          <span class="sub">只存在本机浏览器（localStorage），不上传服务器</span>
+          <div class="right"><span class="muted" id="supCount"></span></div>
+        </div>
+        <div class="card-pad">
+          <textarea id="supText" rows="8" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,统一社会信用代码,供应物料,供应商类型,备注&#10;例：某某食品有限公司,91130XXXXXXXXXXXXXX,牛肉、辣椒,生产商,主力供应商&#10;某某调味品厂,,食醋、酱油,生产商,"></textarea>
+          <div class="preview" id="supPreview"></div>
+          <div class="opt-row">
+            <label class="opt"><input type="checkbox" id="optSampler" checked><div><b>同时比对「被抽样单位」</b><span>经销商 / 门店 / 网店 / 农户 —— 食用农产品公告常只写这一项</span></div></label>
+            <label class="opt"><input type="checkbox" id="optFuzzy" checked><div><b>启用包含匹配（疑似命中）</b><span>企业名互相包含且短边 ≥6 字时提示，结果标注「包含匹配」，需人工确认</span></div></label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+            <button class="btn primary" onclick="runCheck()" style="padding:9px 22px">🔎 开始核对</button>
+            <button class="btn danger" onclick="clearSup()">清空名单</button>
+            <span class="muted" style="margin-left:auto">支持把 CSV 文件直接拖进输入框</span>
+          </div>
+          <details class="faq" style="margin-top:12px">
+            <summary>匹配规则与预警分级说明</summary>
+            <p><b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
+            <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
+            <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危。</p>
+          </details>
+        </div>
       </div>
+
+      <div id="supHomeEntry"></div>
     </div>
 
-    <div class="card sec">
-      <div class="card-head">
-        <h2>① 供应商名单</h2>
-        <span class="sub">名单只存在本机浏览器（localStorage），不上传任何服务器</span>
-        <div class="right"><span class="muted" id="supCount"></span></div>
-      </div>
-      <div class="card-pad">
-        <textarea id="supText" rows="8" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,统一社会信用代码,供应物料,供应商类型,备注&#10;例：某某食品有限公司,91130XXXXXXXXXXXXXX,牛肉、辣椒,生产商,主力供应商&#10;某某调味品厂,,食醋、酱油,生产商,"></textarea>
-        <div class="preview" id="supPreview"></div>
-        <div class="opt-row">
-          <label class="opt"><input type="checkbox" id="optSampler" checked><div><b>同时比对「被抽样单位」</b><span>经销商 / 门店 / 网店 / 农户 —— 食用农产品公告常只写这一项，不勾会漏</span></div></label>
-          <label class="opt"><input type="checkbox" id="optFuzzy" checked><div><b>启用包含匹配（疑似命中）</b><span>企业名互相包含且短边 ≥6 字时提示，结果里标注「包含匹配」，需人工确认</span></div></label>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
-          <button class="btn primary" onclick="runCheck()" style="padding:9px 22px">🔎 开始核对</button>
-          <button class="btn" onclick="exportSupResult()">⬇ 导出核对结果</button>
-          <button class="btn danger" onclick="clearSup()">清空名单</button>
-          <span class="muted" style="margin-left:auto">支持直接把 CSV 文件拖到上面的输入框</span>
-        </div>
-        <details class="faq" style="margin-top:12px">
-          <summary>匹配规则与预警分级说明</summary>
-          <p><b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
-          <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
-          <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危。</p>
-        </details>
-      </div>
+    <div id="supDetail" hidden>
+      <div class="back" onclick="supBack()">← 返回名单录入</div>
+      <div id="supResult"></div>
     </div>
-
-    <div id="supResult"></div>
   </div>
 </section>
 
@@ -579,7 +618,7 @@ const S = {
   prov: '', provPeriod: '', provPage: 1,
   q: { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, rows: null },
   risk: { rows: null, label: '', agg: null },
-  sup: { results: null, filter: 'all', kw: '' },
+  sup: { results: null, filter: 'all', kw: '', detail: false },
   idx: {}
 };
 
@@ -622,13 +661,14 @@ async function loadData() {
 }
 
 /* ---------- 视图切换 ---------- */
-function go(v) {
+function go(v, home) {
   S.view = v;
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v-' + v));
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo({ top: 0, behavior: 'instant' });
-  if (v === 'risk' && !S.risk.rows) renderRisk();
-  if (v === 'query' && !S.q.rows) applyQuery();
+  if (v === 'risk' && (home || !S.risk.rows)) showRiskHome();
+  if (v === 'query' && (home || !S.q.rows)) showQueryHome();
+  if (v === 'sup' && (home || !S.sup.detail)) showSupHome();
 }
 function openProv(name) { S.prov = name; S.provPeriod = ''; S.provPage = 1; renderProv(); go('prov'); }
 
@@ -687,9 +727,7 @@ function renderChart() {
   }).join('');
   document.querySelectorAll('#chart .bar').forEach(el => el.addEventListener('click', () => {
     const k = el.dataset.k;
-    resetQuery(true);
-    if (dim === 'sub') { S.q.sub = k; } else if (dim === 'big') { S.q.big = k; } else if (dim === 'item') { S.q.item = k; } else { S.q.ent = k; }
-    syncQueryInputs(); go('query'); applyQuery();
+    openQueryWith(dim === 'sub' ? { sub: k } : dim === 'big' ? { big: k } : dim === 'item' ? { item: k } : { ent: k });
   }));
   const dimName = { sub: '食品细类', big: '食品大类', item: '不合格项目', ent: '标称生产企业' }[dim];
   document.getElementById('chartSub').textContent = `${dimName} · ${metric === 'risk' ? '风险加权分' : '不合格批次数'}`;
@@ -729,14 +767,14 @@ function renderHomeAlert() {
   if (!rs) { box.innerHTML = ''; return; }
   const hit = rs.filter(r => r.hits.length);
   if (!hit.length) {
-    box.innerHTML = `<div class="alert ok"><div class="ico">✓</div><div class="txt"><b>${rs.length} 家供应商均未命中 2026 年抽检不合格记录</b><p>名单已保存在本机浏览器；数据更新后重新核对即可</p></div><button class="btn" onclick="go('sup')">查看名单</button></div>`;
+    box.innerHTML = `<div class="alert ok"><div class="ico">✓</div><div class="txt"><b>${rs.length} 家供应商均未命中 2026 年抽检不合格记录</b><p>名单已保存在本机浏览器；数据更新后重新核对即可</p></div><button class="btn" onclick="go('sup',true);showSupDetail()">查看结果</button></div>`;
     return;
   }
   const high = hit.filter(r => r.level === 'high').length, mid = hit.filter(r => r.level === 'mid').length;
   const nrec = hit.reduce((a, r) => a + r.hits.length, 0);
   box.innerHTML = `<div class="alert"><div class="ico">!</div><div class="txt"><b>供应商预警：${hit.length} 家供应商命中 ${nrec} 条 2026 年抽检不合格记录</b>
     <p>高危 ${high} 家 · 中危 ${mid} 家 · 其余低危。请尽快评估是否送检或暂停供应。</p></div>
-    <button class="btn primary" onclick="go('sup')">查看预警明细 →</button></div>`;
+    <button class="btn primary" onclick="go('sup',true);showSupDetail()">查看预警明细 →</button></div>`;
 }
 
 /* =====================================================================
@@ -758,7 +796,7 @@ function renderProv() {
     <div><h2>${esc(name)}${name === '国抽' ? '（市场监管总局）' : ''}</h2>
       <div class="tags"><span>${nf(rs.length)} 条不合格</span><span>${periods.length} 期</span><span>${new Set(rs.map(r => r.big_category)).size} 大类</span><span>有生产企业 ${nf(prodN)} 条</span>${ocrN ? `<span class="w">含 OCR 识别 ${nf(ocrN)} 条</span>` : ''}</div></div>
     <div class="sp"></div>
-    <button class="btn" onclick="resetQuery(true);S.q.source='${esc(name)}';syncQueryInputs();go('query');applyQuery()">在明细查询中打开 →</button>
+    <button class="btn" onclick="openQueryWith({source:'${esc(name)}'})">在明细查询中打开 →</button>
   </div>`;
   document.getElementById('provPeriods').innerHTML = `<div style="font-weight:700;font-size:13.5px;margin-bottom:8px">期次筛选 <span class="muted">点击筛选，再点一次取消</span></div>
     <div class="chips" id="periodChips">${periods.map(p => `<span class="chip ${S.provPeriod === p ? 'on' : ''}" data-b="${esc(p)}">${esc(p.replace(name + '-', ''))}</span>`).join('')}</div>`;
@@ -852,6 +890,40 @@ function closeModal() { document.getElementById('modalBg').classList.remove('on'
 function fillSelect(id, items, allLabel) {
   document.getElementById(id).innerHTML = `<option value="">${allLabel}</option>` + items.map(([k, v]) => `<option value="${esc(k)}">${esc(k)}${v ? '（' + v + '）' : ''}</option>`).join('');
 }
+function renderQueryHome() {
+  const by = new Map();
+  S.recs.forEach(r => { if (!by.has(r.source)) by.set(r.source, []); by.get(r.source).push(r); });
+  const arr = [...by.entries()].sort((a, b) => b[1].length - a[1].length);
+  const nat = arr.find(x => x[0] === '国抽'), others = arr.filter(x => x[0] !== '国抽');
+  const card = ([name, rs]) => {
+    const f = PROV_IMG[name];
+    const img = f ? `<div class="pimg" style="background-image:url('./img/prov/${f}.jpg')"><span class="cnt">${nf(rs.length)} 条</span></div>`
+      : `<div class="pimg mono"><span>${esc(name.slice(0, 1))}</span></div>`;
+    return `<div class="pcard" data-src="${esc(name)}">${img}
+      <div class="pbody"><div class="pname">${esc(name)}${name === '国抽' ? '<em>总局</em>' : ''}</div>
+      <div class="pmeta">${nf(rs.length)} 条 · ${new Set(rs.map(r => r.bulletin_no)).size} 期</div></div></div>`;
+  };
+  document.getElementById('queryProvGrid').innerHTML = (nat ? card(nat) : '') + others.map(card).join('');
+  document.querySelectorAll('#queryProvGrid .pcard').forEach(el => el.addEventListener('click', () => openQueryWith({ source: el.dataset.src })));
+  document.getElementById('queryBigChips').innerHTML = countBy(S.recs, r => [r.big_category]).map(([k, v]) => `<span class="chip" data-big="${esc(k)}">${esc(k)}<span style="opacity:.6;margin-left:4px;font-size:11px">${v}</span></span>`).join('');
+  document.querySelectorAll('#queryBigChips .chip').forEach(el => el.addEventListener('click', () => openQueryWith({ big: el.dataset.big })));
+}
+function showQueryHome() { document.getElementById('queryHome').hidden = false; document.getElementById('queryDetail').hidden = true; }
+function showQueryDetail() { document.getElementById('queryHome').hidden = true; document.getElementById('queryDetail').hidden = false; }
+function queryBack() { showQueryHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+function querySearch() {
+  const kw = (document.getElementById('qKwHome').value || '').trim();
+  openQueryWith(kw ? { kw } : {});
+}
+function openQueryWith(patch) {
+  resetQuery(true);
+  Object.assign(S.q, patch || {});
+  syncQueryInputs();
+  go('query');
+  applyQuery();
+  showQueryDetail();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
 function initQueryFilters() {
   const R = S.recs;
   fillSelect('qSource', countBy(R, r => [r.source]), '全部来源');
@@ -866,6 +938,8 @@ function initQueryFilters() {
   ['qKw', 'qEnt'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') applyQuery(); }));
   ['qSource', 'qItem', 'qSub', 'qLevel', 'qOcr', 'qFrom', 'qTo'].forEach(id => document.getElementById(id).addEventListener('change', applyQuery));
   document.getElementById('qAdvBox').addEventListener('toggle', syncAdvLabel);
+  document.getElementById('qKwHome').addEventListener('keydown', e => { if (e.key === 'Enter') querySearch(); });
+  renderQueryHome();
 }
 function syncQueryInputs() {
   const q = S.q;
@@ -937,7 +1011,7 @@ function renderQChips() {
     if (k === 'ocr') v = v === 'ocr' ? '仅 OCR 识别' : '仅电子原件直读';
     arr.push(`<span class="fchip"><b>${Q_LABEL[k]}</b>${esc(v)}<button title="移除该条件" onclick="qRemove('${k}')">×</button></span>`);
   });
-  document.getElementById('qChips').innerHTML = arr.length ? arr.join('') + '<button class="fchip clr" onclick="resetQuery()">清空全部</button>' : '<span class="muted">未设置筛选条件 · 显示全部 2026 年记录</span>';
+  document.getElementById('qChips').innerHTML = arr.length ? arr.join('') + '<button class="fchip clr" onclick="resetQuery(false)">清空全部</button>' : '<span class="muted">未设置筛选条件 · 显示全部 2026 年记录</span>';
 }
 function qRemove(k) { S.q[k] = ''; syncQueryInputs(); applyQuery(); }
 function renderQuery() {
@@ -980,52 +1054,60 @@ function quickMatCounts() {
   return (RISK_MAT_N = m);
 }
 function initRisk() {
+  renderRiskHome();
+  document.getElementById('rKw').addEventListener('keydown', e => { if (e.key === 'Enter') riskSearch(); });
+}
+function renderRiskHome() {
   const R = S.recs;
-  fillSelect('rBig', countBy(R, r => [r.big_category]), '全部大类');
-  fillSelect('rSub', countBy(R, r => [r.sub_category]), '全部细类');
-  document.getElementById('rBig').addEventListener('change', () => {
-    const b = document.getElementById('rBig').value;
-    fillSelect('rSub', countBy(b ? R.filter(r => r.big_category === b) : R, r => [r.sub_category]), '全部细类');
-    renderRisk();
+  const cats = countBy(R, r => [r.big_category]);
+  const catTop = new Map();
+  R.forEach(r => {
+    const c = r.big_category; if (!c) return;
+    let m = catTop.get(c); if (!m) { m = new Map(); catTop.set(c, m); }
+    (r.failed_items || []).forEach(it => {
+      const k = it.item_norm || normItem(it.item); if (!k) return;
+      m.set(k, (m.get(k) || 0) + 1);
+    });
   });
-  document.getElementById('rSub').addEventListener('change', renderRisk);
-  document.getElementById('rKw').addEventListener('keydown', e => { if (e.key === 'Enter') renderRisk(); });
+  document.getElementById('riskCats').innerHTML = cats.map(([c, n]) => {
+    const m = catTop.get(c);
+    let top = '—';
+    if (m) { const e = [...m.entries()].sort((a, b) => b[1] - a[1])[0]; top = e[0] + ' ' + nf(e[1]) + ' 批'; }
+    return `<div class="catcard" data-big="${esc(c)}"><div class="cn"><i>${esc(c.slice(0, 1))}</i>${esc(c)}</div><div class="cc">${nf(n)}<small>条</small></div><div class="ct">最多：${esc(top)}</div></div>`;
+  }).join('');
+  document.querySelectorAll('#riskCats .catcard').forEach(el => el.addEventListener('click', () => riskOpen({ big: el.dataset.big })));
   const cnt = quickMatCounts();
   document.getElementById('rMatChips').innerHTML = QUICK_MATS.map(m => `<span class="chip" data-m="${m}">${m}<span style="opacity:.6;margin-left:4px;font-size:11px">${cnt[m]}</span></span>`).join('');
-  document.querySelectorAll('#rMatChips .chip').forEach(el => el.addEventListener('click', () => {
-    const on = el.classList.contains('on');
-    document.querySelectorAll('#rMatChips .chip').forEach(x => x.classList.remove('on'));
-    document.getElementById('rBig').value = ''; fillSelect('rSub', countBy(R, r => [r.sub_category]), '全部细类');
-    document.getElementById('rSub').value = '';
-    if (on) { document.getElementById('rKw').value = ''; }
-    else { el.classList.add('on'); document.getElementById('rKw').value = el.dataset.m; }
-    renderRisk();
-  }));
+  document.querySelectorAll('#rMatChips .chip').forEach(el => el.addEventListener('click', () => riskOpen({ kw: el.dataset.m })));
 }
-function resetRisk() {
-  document.getElementById('rBig').value = '';
-  fillSelect('rSub', countBy(S.recs, r => [r.sub_category]), '全部细类');
-  document.getElementById('rSub').value = '';
-  document.getElementById('rKw').value = '';
-  document.querySelectorAll('#rMatChips .chip').forEach(x => x.classList.remove('on'));
+function showRiskHome() { document.getElementById('riskHome').hidden = false; document.getElementById('riskDetail').hidden = true; }
+function showRiskDetail() { document.getElementById('riskHome').hidden = true; document.getElementById('riskDetail').hidden = false; }
+function riskBack() { showRiskHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+function riskSearch() {
+  const kw = (document.getElementById('rKw').value || '').trim();
+  if (!kw) { toast('请输入食品名或原料关键词'); return; }
+  riskOpen({ kw });
+}
+function riskOpen(q) {
+  S.risk.q = Object.assign({ big: '', sub: '', kw: '' }, q || {});
   renderRisk();
+  showRiskDetail();
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function riskRecords() {
-  const big = document.getElementById('rBig').value;
-  const sub = document.getElementById('rSub').value;
-  const kwRaw = (document.getElementById('rKw').value || '').trim();
-  const kw = kwRaw.toLowerCase();
+  const q = S.risk.q || {};
+  const kw = (q.kw || '').toLowerCase();
   const R = S.recs;
   const rows = [];
   for (let i = 0; i < R.length; i++) {
     const r = R[i];
-    if (big && r.big_category !== big) continue;
-    if (sub && r.sub_category !== sub) continue;
+    if (q.big && r.big_category !== q.big) continue;
+    if (q.sub && r.sub_category !== q.sub) continue;
     if (kw && !S.blob[i].includes(kw)) continue;
     rows.push(r);
   }
   let label = '全部 2026 年不合格记录';
-  if (sub) label = '细类：' + sub; else if (big) label = '大类：' + big; else if (kwRaw) label = '关键词：' + kwRaw;
+  if (q.sub) label = '细类：' + q.sub; else if (q.big) label = '大类：' + q.big; else if (q.kw) label = '关键词：' + q.kw;
   return { rows, label };
 }
 function riskAgg(rows) {
@@ -1069,14 +1151,14 @@ function copyRisk() {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
   else fallback();
 }
-function gotoItem(item) { resetQuery(true); S.q.item = item; syncQueryInputs(); go('query'); applyQuery(); }
+function gotoItem(item) { openQueryWith({ item }); }
 function renderRisk() {
   const { rows, label } = riskRecords();
   S.risk.rows = rows; S.risk.label = label;
   const out = document.getElementById('riskOut');
   if (!rows.length) {
     S.risk.agg = null;
-    out.innerHTML = `<div class="card"><div class="empty"><div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px">没有找到「${esc(label)}」的不合格记录</div>换个关键词，或点上方常用原料试试</div></div>`;
+    out.innerHTML = `<div class="card"><div class="empty"><div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px">没有找到「${esc(label)}」的不合格记录</div>换个关键词，或返回上一页点选品类</div></div>`;
     return;
   }
   const a = riskAgg(rows);
@@ -1084,8 +1166,7 @@ function renderRisk() {
   const { total, arr, must, advise, watch } = a;
   const mx = arr[0].n;
   const ents = countBy(rows.filter(r => r.prod_name), r => [r.prod_name]).slice(0, 10);
-  const provOf = r => r.province || (r.source === '国抽' ? '' : r.source);
-  const provArr = countBy(rows, r => [provOf(r)]).slice(0, 10);
+  const provArr = countBy(rows, r => [r.province || (r.source === '国抽' ? '' : r.source)]).slice(0, 10);
   const highItems = arr.filter(o => o.w >= 4);
   const lv = o => a.isMust(o) ? '<span class="badge red">必检</span>' : (o.n >= 3 ? '<span class="badge orange">建议检</span>' : '<span class="badge gray">关注</span>');
   const rkHtml = (list, mxV) => list.map(([k, v], i) => `<div class="rk"><div class="no">${i + 1}</div><div class="lab" title="${esc(k)}">${esc(k)}</div><div class="v">${nf(v)}</div><div class="p">${(v / total * 100).toFixed(1)}%</div><div class="track"><i class="fill" style="width:${Math.round(v / mxV * 100)}%"></i></div></div>`).join('');
@@ -1262,7 +1343,25 @@ function runCheck(silent) {
   renderSupResult();
   renderHomeAlert();
   updateSupDot();
-  if (!silent) { go('sup'); document.getElementById('supResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  renderSupHomeEntry();
+  if (!silent) { go('sup'); showSupDetail(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+}
+function showSupHome() { S.sup.detail = false; document.getElementById('supHome').hidden = false; document.getElementById('supDetail').hidden = true; }
+function showSupDetail() { S.sup.detail = true; document.getElementById('supHome').hidden = true; document.getElementById('supDetail').hidden = false; }
+function supBack() { showSupHome(); window.scrollTo({ top: 0, behavior: 'instant' }); }
+function renderSupHomeEntry() {
+  const box = document.getElementById('supHomeEntry');
+  const rs = S.sup.results;
+  if (!rs) { box.innerHTML = ''; return; }
+  const hit = rs.filter(r => r.hits.length);
+  const cnt = { high: 0, mid: 0, low: 0, ok: 0 };
+  rs.forEach(r => cnt[r.level]++);
+  const nrec = hit.reduce((a, r) => a + r.hits.length, 0);
+  if (!hit.length) {
+    box.innerHTML = `<div class="entry-card ok" onclick="showSupDetail()"><div class="ico">✓</div><div class="txt"><b>${rs.length} 家供应商均未命中 2026 年抽检不合格记录</b><p>点此查看每家供应商的常规送检建议</p></div><span class="btn">查看结果 →</span></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="entry-card" onclick="showSupDetail()"><div class="ico">!</div><div class="txt"><b>${hit.length} 家供应商命中 ${nrec} 条 2026 年抽检不合格记录</b><p>高危 ${cnt.high} 家 · 中危 ${cnt.mid} 家 · 低危 ${cnt.low} 家 · 未命中 ${cnt.ok} 家</p></div><span class="btn primary">查看预警明细 →</span></div>`;
 }
 function updateSupDot() {
   const rs = S.sup.results; const dot = document.getElementById('supDot');
@@ -1411,7 +1510,7 @@ function exportSupBackup() {
 function clearSup() {
   if (!confirm('确定清空本机保存的供应商名单？')) return;
   document.getElementById('supText').value = ''; localStorage.removeItem(LS_SUP);
-  S.sup.results = null; S.sup.filter = 'all'; S.sup.kw = ''; renderSupResult(); renderHomeAlert(); updateSupDot(); updateSupCount();
+  S.sup.results = null; S.sup.filter = 'all'; S.sup.kw = ''; renderSupResult(); renderSupHomeEntry(); renderHomeAlert(); updateSupDot(); updateSupCount(); showSupHome();
 }
 function updateSupCount() {
   const list = parseList(document.getElementById('supText').value);
@@ -1482,8 +1581,8 @@ function renderAbout() {
   document.getElementById('boot').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   renderKpis(); renderChart(); renderProvGrid(); initQueryFilters(); initRisk(); renderAbout();
-  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
-  document.getElementById('supBtn').addEventListener('click', () => go('sup'));
+  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.v, true)));
+  document.getElementById('supBtn').addEventListener('click', () => go('sup', true));
   document.querySelectorAll('#dimSeg button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#dimSeg button').forEach(x => x.classList.toggle('on', x === b));
     S.chart.dim = b.dataset.d; renderChart();
