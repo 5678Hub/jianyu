@@ -619,7 +619,7 @@ function renderChart() {
     : `<span>柱高 = <b>不合格批次数</b></span><span>TOP10 合计 ${nf(sum)} 批次，占全国 ${(sum / total * 100).toFixed(1)}%</span><span>前 3 名红 / 橙 / 黄</span><span>点击柱子可直接下钻到明细</span>`;
 }
 
-const PROV_IMG = { '国抽': 'guochou', '北京': 'beijing', '天津': 'tianjin', '内蒙古': 'neimenggu', '上海': 'shanghai', '山东': 'shandong', '浙江': 'zhejiang', '安徽': 'anhui', '重庆': 'chongqing', '辽宁': 'liaoning', '江西': 'jiangxi', '湖北': 'hubei', '广西': 'guangxi', '贵州': 'guizhou', '云南': 'yunnan', '西藏': 'xizang', '陕西': 'shaanxi', '甘肃': 'gansu', '青海': 'qinghai', '宁夏': 'ningxia', '兵团': 'bingtuan' };
+const PROV_IMG = { '国抽': 'guochou', '北京': 'beijing', '天津': 'tianjin', '山西': 'shanxi', '内蒙古': 'neimenggu', '辽宁': 'liaoning', '吉林': 'jilin', '黑龙江': 'heilongjiang', '上海': 'shanghai', '江苏': 'jiangsu', '浙江': 'zhejiang', '安徽': 'anhui', '江西': 'jiangxi', '山东': 'shandong', '河南': 'henan', '湖北': 'hubei', '湖南': 'hunan', '广东': 'guangdong', '广西': 'guangxi', '海南': 'hainan', '重庆': 'chongqing', '四川': 'sichuan', '贵州': 'guizhou', '云南': 'yunnan', '西藏': 'xizang', '陕西': 'shaanxi', '甘肃': 'gansu', '青海': 'qinghai', '宁夏': 'ningxia', '新疆': 'xinjiang', '兵团': 'bingtuan' };
 function renderProvGrid() {
   const by = new Map();
   S.recs.forEach(r => { if (!by.has(r.source)) by.set(r.source, []); by.get(r.source).push(r); });
