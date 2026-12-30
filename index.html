@@ -569,7 +569,8 @@ details.adv>summary::-webkit-details-marker{display:none}
             <p><b>字段：</b>只有「供应商名称」参与匹配；「供应物料」用于判断关联度（直接影响预警分级与送检建议）；统一社会信用代码、类型、备注不参与计算，可留空（老模板五列仍兼容，自动识别）。<br>
             <b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
             <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
-            <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危。</p>
+            <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危；<b>仅「包含匹配」的命中最高只到中危，并标「疑似·待确认」</b>。<br>
+            <b>局限：</b>公告没有统一社会信用代码，只能靠名称比对 —— 同名不同厂、企业改名、代工/委托生产关系都可能造成漏报或误报，命中后请点「查看原件」核对公告原文。</p>
           </details>
         </div>
       </div>
@@ -1477,8 +1478,9 @@ function runCheck(silent) {
     hits.forEach(h => { h.score.vol = vol; h.score.total += vol; });
     hits.sort((a, b) => b.score.total - a.score.total || String(b.rec.bulletin_date || '').localeCompare(String(a.rec.bulletin_date || '')));
     const best = hits.length ? hits[0].score.total : 0;
-    const level = !hits.length ? 'ok' : best >= 6 ? 'high' : best >= 4 ? 'mid' : 'low';
     const fuzzyOnly = hits.length > 0 && hits.every(h => h.how === '包含匹配');
+    let level = !hits.length ? 'ok' : best >= 6 ? 'high' : best >= 4 ? 'mid' : 'low';
+    if (fuzzyOnly && level === 'high') level = 'mid';   // 仅名称包含关系，最高只到「中危·待确认」
     return { sup: s, hits, excluded, level, best, fuzzyOnly, prof };
   });
   const order = { high: 0, mid: 1, low: 2, ok: 3 };
@@ -1555,6 +1557,8 @@ function renderSupResult() {
         <div class="mini"><div class="n" style="color:var(--green)">${cnt.ok}</div><div class="l">未命中</div></div>
         <div class="mini"><div class="n">${nf(nrec)}</div><div class="l">命中记录数</div></div>
       </div>
+      <div class="note" style="margin-top:10px"><b>怎么读这个结果：</b>预警等级反映的是「<b>名称比对线索的强度</b>」，不是对企业的违规认定 —— 触发点只有一条：企业名称与公告中的「标称生产企业 / 被抽样单位」对上。<br>
+      分值 = 物料关联度 + 项目严重度 + 时效 + 命中条数；<b>「完全一致」是强线索，「包含匹配」是疑似（已限最高中危，需人工确认）</b>。每条命中都给了「查看原件 →」，请点开公告原文核对后再决定送检或停供。</div>
       ${nex ? `<div class="note" style="margin-top:10px">另有 <b>${nex}</b> 条命中因「供应商名与命中记录分属不同省份」被自动剔除（地区不符），未计入预警。</div>` : ''}
     </div>
     <div class="toolbar">
@@ -1566,17 +1570,19 @@ function renderSupResult() {
   </div>`;
   rs.forEach(r => {
     const s = r.sup;
-    const badge = { high: '<span class="badge red">高危</span>', mid: '<span class="badge orange">中危</span>', low: '<span class="badge gray">低危</span>', ok: '<span class="badge green">未命中</span>' }[r.level];
+    const badge = ({ high: '<span class="badge red">高危</span>', mid: '<span class="badge orange">中危</span>', low: '<span class="badge gray">低危</span>', ok: '<span class="badge green">未命中</span>' }[r.level]) + (r.fuzzyOnly ? ' <span class="badge orange">疑似·待确认</span>' : '');
     const rows = r.hits.map(h => {
       const rec = h.rec;
       const items = (rec.failed_items || []).map(it => `${sevBars(weightOf(it))} ${esc(it.item)}${it.result ? '（' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + '）' : ''}`).join('<br>') || '—';
+      const addr = (h.field === 'prod' ? rec.prod_addr : rec.sampler_addr) || '';
+      const fuzzy = h.how === '包含匹配';
       return `<tr>
         <td><span class="badge ${h.level === 'L1' ? 'red' : (h.level === 'L2' ? 'orange' : 'gray')}">${h.level}</span><br><span class="muted">${ASSOC[h.level].t}</span></td>
         <td>${esc(rec.food_name_raw || '—')}<br><span class="muted">${esc(rec.big_category || '')}</span></td>
         <td class="item">${items}</td>
-        <td>${esc(String(rec.bulletin_no || '').replace(rec.source + '-', ''))}<br><span class="muted">${esc(rec.bulletin_date || '')}</span></td>
+        <td>${esc(String(rec.bulletin_no || '').replace(rec.source + '-', ''))}<br><span class="muted">${esc(rec.bulletin_date || '')}</span><br><a href="javascript:void(0)" onclick="openDetail('${esc(rec.id)}')" style="color:var(--brand);font-size:11.5px">查看原件 →</a></td>
         <td>${esc(rec.source || '')}${rec.level === '国抽' ? ' <span class="badge nat">国抽</span>' : ''}${rec.ocr ? ' <span class="badge ocr">OCR</span>' : ''}</td>
-        <td><b>${esc(h.matched)}</b><br><span class="muted">${h.field === 'prod' ? '标称生产企业' : '被抽样单位'} · ${h.how}</span></td>
+        <td><b>${esc(h.matched)}</b><br><span class="muted">${h.field === 'prod' ? '标称生产企业' : '被抽样单位'} · ${fuzzy ? '<span style="color:var(--orange)">包含匹配（疑似，待确认）</span>' : '完全一致（强）'}</span>${addr ? `<br><span class="muted" title="${esc(addr)}">${esc(addr.slice(0, 22))}${addr.length > 22 ? '…' : ''}</span>` : ''}</td>
         <td class="num"><b>${h.score.total}</b><br><span class="muted">关联${h.score.a}+严重${h.score.s}+时效${h.score.fresh}${h.score.vol ? '+条数' + h.score.vol : ''}</span></td>
       </tr>`;
     }).join('');
@@ -1627,13 +1633,13 @@ function toggleSupBody(btn) {
 }
 function exportSupResult() {
   const rs = S.sup.results; if (!rs) { toast('请先核对'); return; }
-  const out = [['供应商名称', '统一社会信用代码', '供应物料', '供应商类型', '备注', '预警级别', '关联度', '食品名称', '不合格项目', '检验值', '限量', '公告期次', '公告日期', '来源', '层级', '匹配到的企业', '匹配字段', '匹配方式', '分值', '是否OCR', '公告链接']];
+  const out = [['供应商名称', '统一社会信用代码', '供应物料', '供应商类型', '备注', '预警级别', '关联度', '食品名称', '不合格项目', '检验值', '限量', '公告期次', '公告日期', '来源', '层级', '匹配到的企业', '匹配字段', '匹配方式', '置信度', '分值', '是否OCR', '公告链接']];
   rs.forEach(r => {
-    if (!r.hits.length) { out.push([r.sup.name, r.sup.code, r.sup.material, r.sup.type, r.sup.note, '未命中', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']); return; }
+    if (!r.hits.length) { out.push([r.sup.name, r.sup.code, r.sup.material, r.sup.type, r.sup.note, '未命中', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']); return; }
     r.hits.forEach(h => {
       const rec = h.rec;
       const its = (rec.failed_items && rec.failed_items.length) ? rec.failed_items : [{}];
-      its.forEach(it => out.push([r.sup.name, r.sup.code, r.sup.material, r.sup.type, r.sup.note, { high: '高危', mid: '中危', low: '低危' }[r.level], h.level, rec.food_name_raw, it.item, it.result, it.limit, rec.bulletin_no, rec.bulletin_date, rec.source, rec.level, h.matched, h.field === 'prod' ? '标称生产企业' : '被抽样单位', h.how, h.score.total, rec.ocr ? 'OCR' : '', rec.bulletin_url]));
+      its.forEach(it => out.push([r.sup.name, r.sup.code, r.sup.material, r.sup.type, r.sup.note, { high: '高危', mid: '中危', low: '低危' }[r.level] + (r.fuzzyOnly ? '（疑似待确认）' : ''), h.level, rec.food_name_raw, it.item, it.result, it.limit, rec.bulletin_no, rec.bulletin_date, rec.source, rec.level, h.matched, h.field === 'prod' ? '标称生产企业' : '被抽样单位', h.how, h.how === '完全一致' ? '强' : '疑似待确认', h.score.total, rec.ocr ? 'OCR' : '', rec.bulletin_url]));
     });
   });
   csv(out, `供应商抽检核对结果_${new Date().toISOString().slice(0, 10)}.csv`);
