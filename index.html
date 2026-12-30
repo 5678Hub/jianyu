@@ -136,6 +136,8 @@ textarea{resize:vertical;line-height:1.7}
 
 /* ---------- 表格 ---------- */
 .tbl-wrap{overflow-x:auto}
+.tbl-wrap table{min-width:1080px}
+.tbl-wrap td:first-child{white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 th{background:var(--surface-2);color:var(--ink-2);font-weight:600;white-space:nowrap;font-size:12px}
@@ -162,6 +164,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.risk-kpis,.risk-kpis.c6{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.risk-kpis,.risk-kpis.c6{grid-template-columns:repeat(2,1fr)}}
 td.it{min-width:132px}
+td.cls{min-width:104px;max-width:170px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
 .mini{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
 .mini .n{font-size:20px;font-weight:700;line-height:1.2}
 .mini .l{font-size:11.5px;color:var(--ink-2)}
@@ -241,6 +245,56 @@ td.it{min-width:132px}
 details.faq{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;background:#fff}
 details.faq summary{cursor:pointer;font-weight:600;font-size:13px}
 details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+
+/* ===== v2 优化：筛选条 / 工具条 / 清单 / 折叠 ===== */
+.qrow1{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}
+@media(max-width:1100px){.qrow1{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:640px){.qrow1{grid-template-columns:1fr 1fr}}
+.adv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1100px){.adv-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.adv-grid{grid-template-columns:repeat(2,1fr)}}
+.adv-grid[hidden]{display:none}
+details.adv>summary{list-style:none;outline:none}
+details.adv>summary::-webkit-details-marker{display:none}
+.more-toggle{border:none;background:transparent;color:var(--brand);font-size:12.5px;cursor:pointer;padding:4px 2px;font-weight:600;display:inline-block}
+.more-toggle .hint{color:var(--ink-3);font-weight:400;margin-left:6px}
+.more-toggle:hover{text-decoration:underline}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+.toolbar .cnt{font-size:13px;color:var(--ink-2)}
+.toolbar .cnt b{font-size:15px;color:var(--ink)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px 3px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-line);white-space:nowrap}
+.fchip b{font-weight:600;opacity:.85}
+.fchip button{border:none;background:transparent;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0 1px;opacity:.7}
+.fchip button:hover{opacity:1}
+.fchip.clr{background:var(--surface-3);border-color:var(--line);color:var(--ink-2);cursor:pointer}
+.sel-sm{padding:5px 8px;font-size:12px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#fff;width:auto}
+.keybox{display:flex;flex-direction:column;gap:9px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.keyrow{display:flex;gap:10px;align-items:flex-start}
+.keyrow .klab{flex:none;width:92px;font-size:12px;font-weight:700;padding-top:3px}
+.keyrow .klist{display:flex;gap:6px;flex-wrap:wrap}
+.kpill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);cursor:pointer;transition:.15s}
+.kpill:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.kpill.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.kpill.red:hover{background:#FEE4E2}
+.kpill.orange{background:var(--orange-soft);border-color:var(--orange-line);color:var(--orange)}
+.kpill.orange:hover{background:#FEF0C7}
+.kpill.more{cursor:default;background:transparent;border-style:dashed}
+.itname{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--red)}
+.rowlink{cursor:pointer}
+.sup-body.collapsed{display:none}
+.opt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:700px){.opt-row{grid-template-columns:1fr}}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 11px;cursor:pointer;background:var(--surface-2)}
+.opt:hover{border-color:var(--brand-line);background:var(--brand-soft)}
+.opt input{margin-top:3px}
+.opt b{font-size:12.5px;display:block;line-height:1.4}
+.opt span{font-size:11.5px;color:var(--ink-3);display:block;line-height:1.5}
+.preview{border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;margin-top:10px;display:none}
+.preview table{font-size:12px}
+.preview th,.preview td{padding:5px 10px}
+.drop-on{outline:2px dashed var(--brand);outline-offset:3px;background:var(--brand-soft)}
 </style>
 </head>
 <body>
@@ -326,10 +380,11 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
     <div class="page-head">
       <div>
         <h1>品类风险评估 · 引进产品前的检验重点</h1>
-        <p>选一个品类或原料 → 看该品类 2026 年全国抽检中最常不合格的项目、限量和典型案例 → 生成进货查验 / 送检重点清单</p>
+        <p>选品类或原料 → 生成「检验重点清单」（必检 / 建议检 / 关注）→ 用于进货查验、委托送检、核对供应商检测报告</p>
       </div>
       <div class="right">
-        <button class="btn" id="riskExport" onclick="exportRisk()">⬇ 导出检验重点清单</button>
+        <button class="btn" onclick="copyRisk()">复制清单</button>
+        <button class="btn primary" onclick="exportRisk()">⬇ 导出清单 CSV</button>
       </div>
     </div>
 
@@ -339,10 +394,10 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
           <div class="field"><label>食品大类</label><select id="rBig"></select></div>
           <div class="field"><label>食品细类</label><select id="rSub"></select></div>
           <div class="field"><label>关键词（食品名 / 企业 / 品牌）</label><input type="text" id="rKw" placeholder="如：牛肉、辣椒、食醋、饮用水"></div>
-          <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="renderRisk()" style="height:36px">生成评估</button></div>
+          <div class="field"><label>&nbsp;</label><div style="display:flex;gap:8px"><button class="btn primary" onclick="renderRisk()" style="height:36px;flex:1">生成评估</button><button class="btn" onclick="resetRisk()" style="height:36px">重置</button></div></div>
         </div>
-        <div style="margin-top:12px">
-          <div class="muted" style="margin-bottom:6px">常用原料 / 品类（点选即评估）：</div>
+        <div style="margin-top:14px">
+          <div class="muted" style="margin-bottom:7px">常用原料 / 品类（点选即评估，数字为 2026 年全国不合格批次数）：</div>
           <div class="chips" id="rMatChips"></div>
         </div>
       </div>
@@ -358,7 +413,7 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
     <div class="page-head">
       <div>
         <h1>全国不合格明细查询</h1>
-        <p>多维筛选 2026 年全部不合格记录，可导出 CSV；每条可点开看公告原件链接与核验标记</p>
+        <p>2026 年国抽 + 30 个省级来源全部不合格记录 · 多维筛选、分页浏览，点任意一行看详情与公告原件链接</p>
       </div>
       <div class="right">
         <button class="btn" onclick="resetQuery()">重置筛选</button>
@@ -368,24 +423,43 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
 
     <div class="card sec">
       <div class="card-pad">
-        <div class="filters">
-          <div class="field"><label>关键词</label><input type="text" id="qKw" placeholder="食品名 / 企业 / 品牌 / 项目"></div>
+        <div class="qrow1">
+          <div class="field"><label>关键词</label><input type="text" id="qKw" placeholder="食品名 / 企业 / 品牌 / 不合格项目"></div>
           <div class="field"><label>来源</label><select id="qSource"></select></div>
           <div class="field"><label>食品大类</label><select id="qBig"></select></div>
-          <div class="field"><label>食品细类</label><select id="qSub"></select></div>
           <div class="field"><label>不合格项目</label><select id="qItem"></select></div>
+          <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="applyQuery()" style="height:36px;padding:0 22px">查询</button></div>
+        </div>
+        <details class="adv" id="qAdvBox" style="margin-top:10px">
+          <summary class="more-toggle" id="qMoreBtn">更多筛选 ▾</summary>
+          <div class="adv-grid" id="qAdv" style="margin-top:10px">
+          <div class="field"><label>食品细类</label><select id="qSub"></select></div>
           <div class="field"><label>标称生产企业</label><input type="text" id="qEnt" placeholder="企业名片段"></div>
           <div class="field"><label>公告日期起</label><input type="date" id="qFrom"></div>
           <div class="field"><label>公告日期止</label><input type="date" id="qTo"></div>
           <div class="field"><label>层级</label><select id="qLevel"><option value="">全部</option><option value="国抽">国抽</option><option value="省抽">省抽</option></select></div>
           <div class="field"><label>数据来源类型</label><select id="qOcr"><option value="">全部</option><option value="ocr">仅 OCR 识别</option><option value="elec">仅电子原件直读</option></select></div>
-          <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="applyQuery()" style="height:36px">查询</button></div>
-          <div class="field"><label>&nbsp;</label><span class="muted" id="qStat" style="line-height:36px"></span></div>
-        </div>
+          </div>
+        </details>
       </div>
     </div>
 
     <div class="card">
+      <div class="toolbar">
+        <span class="cnt">共 <b id="qTotal">0</b> 条</span>
+        <div class="fchips" id="qChips"></div>
+        <span class="sp"></span>
+        <span class="muted">排序</span>
+        <select class="sel-sm" id="qSort" onchange="applyQuery()">
+          <option value="date_desc">日期 新→旧</option>
+          <option value="date_asc">日期 旧→新</option>
+          <option value="sev_desc">严重度 高→低</option>
+        </select>
+        <span class="muted">每页</span>
+        <select class="sel-sm" id="qSize" onchange="applyQuery()">
+          <option value="50">50</option><option value="100">100</option><option value="200">200</option>
+        </select>
+      </div>
       <div class="tbl-wrap" id="qTable"></div>
       <div class="pager" id="qPager"></div>
     </div>
@@ -398,7 +472,7 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
     <div class="page-head">
       <div>
         <h1>供应商核对与风险预警</h1>
-        <p>录入供应商 → 与 2026 年全国抽检公告中的「标称生产企业 / 被抽样单位」比对 → 命中即预警，并给出处置与送检建议</p>
+        <p>粘贴或导入供应商名单 → 与 2026 年全国抽检公告中的「标称生产企业 / 被抽样单位」比对 → 命中即预警，并给出处置与送检建议</p>
       </div>
       <div class="right">
         <button class="btn" onclick="downloadTemplate()">⬇ 下载名单模板</button>
@@ -410,23 +484,28 @@ details.faq p{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.8
     <div class="card sec">
       <div class="card-head">
         <h2>① 供应商名单</h2>
-        <span class="sub">名单只存在你自己的浏览器里（localStorage），不上传任何服务器</span>
+        <span class="sub">名单只存在本机浏览器（localStorage），不上传任何服务器</span>
         <div class="right"><span class="muted" id="supCount"></span></div>
       </div>
       <div class="card-pad">
-        <textarea id="supText" rows="9" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,统一社会信用代码,供应物料,供应商类型,备注&#10;例：某某食品有限公司,91130XXXXXXXXXXXXXX,牛肉、辣椒,生产商,主力供应商&#10;某某调味品厂,,食醋、酱油,生产商,"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
-          <button class="btn primary" onclick="runCheck()">🔎 开始核对</button>
+        <textarea id="supText" rows="8" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,统一社会信用代码,供应物料,供应商类型,备注&#10;例：某某食品有限公司,91130XXXXXXXXXXXXXX,牛肉、辣椒,生产商,主力供应商&#10;某某调味品厂,,食醋、酱油,生产商,"></textarea>
+        <div class="preview" id="supPreview"></div>
+        <div class="opt-row">
+          <label class="opt"><input type="checkbox" id="optSampler" checked><div><b>同时比对「被抽样单位」</b><span>经销商 / 门店 / 网店 / 农户 —— 食用农产品公告常只写这一项，不勾会漏</span></div></label>
+          <label class="opt"><input type="checkbox" id="optFuzzy" checked><div><b>启用包含匹配（疑似命中）</b><span>企业名互相包含且短边 ≥6 字时提示，结果里标注「包含匹配」，需人工确认</span></div></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+          <button class="btn primary" onclick="runCheck()" style="padding:9px 22px">🔎 开始核对</button>
           <button class="btn" onclick="exportSupResult()">⬇ 导出核对结果</button>
           <button class="btn danger" onclick="clearSup()">清空名单</button>
-          <label class="muted" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="optSampler" checked> 同时比对「被抽样单位」（经销商 / 门店 / 网店）</label>
-          <label class="muted" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="optFuzzy" checked> 启用包含匹配（疑似命中，需人工确认）</label>
+          <span class="muted" style="margin-left:auto">支持直接把 CSV 文件拖到上面的输入框</span>
         </div>
-        <div class="note" style="margin-top:10px">
-          <b>匹配规则：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。
-          <b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。
-          若供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断），自动剔除并列入「地区不符」清单，避免误报。
-        </div>
+        <details class="faq" style="margin-top:12px">
+          <summary>匹配规则与预警分级说明</summary>
+          <p><b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
+          <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
+          <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危。</p>
+        </details>
       </div>
     </div>
 
@@ -499,8 +578,8 @@ const S = {
   chart: { dim: 'sub', metric: 'count' },
   prov: '', provPeriod: '', provPage: 1,
   q: { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, rows: null },
-  risk: { rows: null, label: '' },
-  sup: { results: null },
+  risk: { rows: null, label: '', agg: null },
+  sup: { results: null, filter: 'all', kw: '' },
   idx: {}
 };
 
@@ -710,13 +789,13 @@ function rowsTable(rows, showSource) {
   return `<table><thead><tr>
     ${showSource ? '<th>来源</th>' : ''}<th>公告期次</th><th>日期</th><th>食品名称</th><th>分类</th>
     <th>不合格项目（检验值 / 限量）</th><th>标称生产企业</th><th>被抽样单位</th><th></th></tr></thead><tbody>
-    ${rows.map(r => `<tr data-id="${esc(r.id)}">
+    ${rows.map(r => `<tr data-id="${esc(r.id)}" class="rowlink" title="点击查看详情">
       ${showSource ? `<td>${esc(r.source)}${r.level === '国抽' ? ' <span class="badge nat">国抽</span>' : ''}</td>` : ''}
-      <td>${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}${r.ocr ? ' <span class="badge ocr">OCR</span>' : ''}</td>
+      <td style="white-space:nowrap">${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}${r.ocr ? ' <span class="badge ocr">OCR</span>' : ''}</td>
       <td style="white-space:nowrap">${esc(r.bulletin_date || '—')}</td>
       <td>${esc(r.food_name_raw || '—')}</td>
-      <td><span class="muted">${esc(r.big_category || '')}</span><br>${esc(shortSub(r.sub_category || ''))}</td>
-      <td class="item">${(r.failed_items || []).map(it => `${esc(it.item)}${it.result ? ' <span>(' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + ')</span>' : ''}`).join('<br>') || '—'}</td>
+      <td class="cls" title="${esc(r.big_category || '')} / ${esc(r.sub_category || '')}"><span class="muted">${esc(r.big_category || '')}</span><div class="clamp2">${esc(shortSub(r.sub_category || ''))}</div></td>
+      <td class="item">${(r.failed_items || []).map(it => `${sevBars(weightOf(it))} ${esc(it.item)}${it.result ? ' <span>(' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + ')</span>' : ''}`).join('<br>') || '—'}</td>
       <td>${esc(String(r.prod_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
       <td>${esc(String(r.sampler_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
       <td><button class="btn sm" data-detail="${esc(r.id)}">详情</button></td>
@@ -732,6 +811,7 @@ function pagerHtml(page, total, size, fn) {
 }
 function bindRows(scope) {
   scope.querySelectorAll('[data-detail]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openDetail(b.dataset.detail); }));
+  scope.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', e => { if (e.target.closest('button,a')) return; openDetail(tr.dataset.id); }));
 }
 
 /* ---------- 详情弹窗 ---------- */
@@ -781,9 +861,11 @@ function initQueryFilters() {
   document.getElementById('qBig').addEventListener('change', () => {
     const b = document.getElementById('qBig').value;
     fillSelect('qSub', countBy(b ? R.filter(r => r.big_category === b) : R, r => [r.sub_category]), '全部细类');
+    applyQuery();
   });
-  document.getElementById('qKw').addEventListener('keydown', e => { if (e.key === 'Enter') applyQuery(); });
-  document.getElementById('qEnt').addEventListener('keydown', e => { if (e.key === 'Enter') applyQuery(); });
+  ['qKw', 'qEnt'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') applyQuery(); }));
+  ['qSource', 'qItem', 'qSub', 'qLevel', 'qOcr', 'qFrom', 'qTo'].forEach(id => document.getElementById(id).addEventListener('change', applyQuery));
+  document.getElementById('qAdvBox').addEventListener('toggle', syncAdvLabel);
 }
 function syncQueryInputs() {
   const q = S.q;
@@ -794,14 +876,30 @@ function syncQueryInputs() {
   set('qSub', q.sub);
   fillSelect('qItem', countBy(S.recs, itemsOf), '全部项目');
   set('qItem', q.item);
+  set('qSort', q.sort || 'date_desc');
+  set('qSize', String(q.size || 50));
+  const advOn = ['sub', 'ent', 'from', 'to', 'level', 'ocr'].filter(k => q[k]).length;
+  const box = document.getElementById('qAdvBox');
+  if (box && advOn) box.open = true;
+  syncAdvLabel();
+}
+function syncAdvLabel() {
+  const box = document.getElementById('qAdvBox'), btn = document.getElementById('qMoreBtn');
+  if (!box || !btn) return;
+  const q = S.q, advOn = ['sub', 'ent', 'from', 'to', 'level', 'ocr'].filter(k => q[k]).length;
+  btn.innerHTML = (box.open ? '收起筛选 ▴' : '更多筛选 ▾') + (advOn ? `<span class="hint">已启用 ${advOn} 项</span>` : '');
 }
 function resetQuery(silent) {
-  S.q = { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, rows: null };
+  S.q = { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, sort: 'date_desc', rows: null };
   if (!silent) { syncQueryInputs(); applyQuery(); }
 }
 function readQueryInputs() {
   const g = id => (document.getElementById(id).value || '').trim();
-  Object.assign(S.q, { kw: g('qKw'), source: g('qSource'), big: g('qBig'), sub: g('qSub'), item: g('qItem'), ent: g('qEnt'), from: g('qFrom'), to: g('qTo'), level: g('qLevel'), ocr: g('qOcr'), page: 1 });
+  Object.assign(S.q, {
+    kw: g('qKw'), source: g('qSource'), big: g('qBig'), sub: g('qSub'), item: g('qItem'), ent: g('qEnt'),
+    from: g('qFrom'), to: g('qTo'), level: g('qLevel'), ocr: g('qOcr'), page: 1,
+    sort: document.getElementById('qSort').value, size: +document.getElementById('qSize').value || 50
+  });
 }
 function applyQuery() {
   readQueryInputs();
@@ -823,19 +921,35 @@ function applyQuery() {
     if (kw && !S.blob[i].includes(kw)) continue;
     rows.push(r);
   }
-  rows.sort((a, b) => String(b.bulletin_date || '').localeCompare(String(a.bulletin_date || '')));
+  const d = (a, b) => String(b.bulletin_date || '').localeCompare(String(a.bulletin_date || ''));
+  if (q.sort === 'date_asc') rows.sort((a, b) => d(b, a));
+  else if (q.sort === 'sev_desc') rows.sort((a, b) => (maxSev(b) - maxSev(a)) || d(a, b));
+  else rows.sort(d);
   S.q.rows = rows;
   renderQuery();
 }
+const Q_LABEL = { kw: '关键词', source: '来源', big: '大类', sub: '细类', item: '项目', ent: '生产企业', from: '起始日', to: '截止日', level: '层级', ocr: '来源类型' };
+function renderQChips() {
+  const q = S.q, arr = [];
+  Object.keys(Q_LABEL).forEach(k => {
+    if (!q[k]) return;
+    let v = q[k];
+    if (k === 'ocr') v = v === 'ocr' ? '仅 OCR 识别' : '仅电子原件直读';
+    arr.push(`<span class="fchip"><b>${Q_LABEL[k]}</b>${esc(v)}<button title="移除该条件" onclick="qRemove('${k}')">×</button></span>`);
+  });
+  document.getElementById('qChips').innerHTML = arr.length ? arr.join('') + '<button class="fchip clr" onclick="resetQuery()">清空全部</button>' : '<span class="muted">未设置筛选条件 · 显示全部 2026 年记录</span>';
+}
+function qRemove(k) { S.q[k] = ''; syncQueryInputs(); applyQuery(); }
 function renderQuery() {
   const rows = S.q.rows || [];
   const size = S.q.size, start = (S.q.page - 1) * size;
+  document.getElementById('qTotal').textContent = nf(rows.length);
+  renderQChips();
   document.getElementById('qTable').innerHTML = rowsTable(rows.slice(start, start + size), true);
   document.getElementById('qPager').innerHTML = pagerHtml(S.q.page, rows.length, size, 'queryGo');
-  document.getElementById('qStat').textContent = rows.length ? `命中 ${nf(rows.length)} 条` : '';
   bindRows(document.getElementById('qTable'));
 }
-function queryGo(p) { S.q.page = p; renderQuery(); window.scrollTo({ top: 180, behavior: 'smooth' }); }
+function queryGo(p) { S.q.page = p; renderQuery(); window.scrollTo({ top: 160, behavior: 'smooth' }); }
 function exportQuery() {
   const rows = S.q.rows || [];
   if (!rows.length) { toast('当前没有可导出的结果'); return; }
@@ -854,6 +968,17 @@ function exportQuery() {
    风险评估
    ===================================================================== */
 const QUICK_MATS = ['牛肉', '鸡肉', '猪肉', '羊肉', '鸭肉', '辣椒', '花椒', '香辛料', '食用油', '淀粉', '食醋', '酱油', '复合调味料', '鸡蛋', '水产', '蔬菜', '水果', '饮料', '糕点', '酒类', '茶叶', '乳制品'];
+let RISK_MAT_N = null;
+function quickMatCounts() {
+  if (RISK_MAT_N) return RISK_MAT_N;
+  const m = {};
+  QUICK_MATS.forEach(k => {
+    const kk = k.toLowerCase(); let n = 0;
+    for (let i = 0; i < S.recs.length; i++) if (S.blob[i].includes(kk)) n++;
+    m[k] = n;
+  });
+  return (RISK_MAT_N = m);
+}
 function initRisk() {
   const R = S.recs;
   fillSelect('rBig', countBy(R, r => [r.big_category]), '全部大类');
@@ -861,16 +986,29 @@ function initRisk() {
   document.getElementById('rBig').addEventListener('change', () => {
     const b = document.getElementById('rBig').value;
     fillSelect('rSub', countBy(b ? R.filter(r => r.big_category === b) : R, r => [r.sub_category]), '全部细类');
+    renderRisk();
   });
+  document.getElementById('rSub').addEventListener('change', renderRisk);
   document.getElementById('rKw').addEventListener('keydown', e => { if (e.key === 'Enter') renderRisk(); });
-  document.getElementById('rMatChips').innerHTML = QUICK_MATS.map(m => `<span class="chip" data-m="${m}">${m}</span>`).join('');
+  const cnt = quickMatCounts();
+  document.getElementById('rMatChips').innerHTML = QUICK_MATS.map(m => `<span class="chip" data-m="${m}">${m}<span style="opacity:.6;margin-left:4px;font-size:11px">${cnt[m]}</span></span>`).join('');
   document.querySelectorAll('#rMatChips .chip').forEach(el => el.addEventListener('click', () => {
+    const on = el.classList.contains('on');
     document.querySelectorAll('#rMatChips .chip').forEach(x => x.classList.remove('on'));
-    el.classList.add('on');
     document.getElementById('rBig').value = ''; fillSelect('rSub', countBy(R, r => [r.sub_category]), '全部细类');
-    document.getElementById('rSub').value = ''; document.getElementById('rKw').value = el.dataset.m;
+    document.getElementById('rSub').value = '';
+    if (on) { document.getElementById('rKw').value = ''; }
+    else { el.classList.add('on'); document.getElementById('rKw').value = el.dataset.m; }
     renderRisk();
   }));
+}
+function resetRisk() {
+  document.getElementById('rBig').value = '';
+  fillSelect('rSub', countBy(S.recs, r => [r.sub_category]), '全部细类');
+  document.getElementById('rSub').value = '';
+  document.getElementById('rKw').value = '';
+  document.querySelectorAll('#rMatChips .chip').forEach(x => x.classList.remove('on'));
+  renderRisk();
 }
 function riskRecords() {
   const big = document.getElementById('rBig').value;
@@ -890,11 +1028,7 @@ function riskRecords() {
   if (sub) label = '细类：' + sub; else if (big) label = '大类：' + big; else if (kwRaw) label = '关键词：' + kwRaw;
   return { rows, label };
 }
-function renderRisk() {
-  const { rows, label } = riskRecords();
-  S.risk.rows = rows; S.risk.label = label;
-  const out = document.getElementById('riskOut');
-  if (!rows.length) { out.innerHTML = '<div class="card"><div class="empty">该条件下没有不合格记录</div></div>'; return; }
+function riskAgg(rows) {
   const total = rows.length;
   const map = new Map();
   rows.forEach(r => {
@@ -908,38 +1042,84 @@ function renderRisk() {
     });
   });
   const arr = [...map.values()].sort((a, b) => b.n - a.n || b.w - a.w);
-  const mx = arr[0].n;
-  const ents = countBy(rows.filter(r => r.prod_name), r => [r.prod_name]).slice(0, 10);
-  const provArr = countBy(rows, r => [r.province || r.source]).slice(0, 10);
-  const highItems = arr.filter(o => o.w >= 4);
   const isMust = o => (o.n / total >= 0.05 && o.n >= 3) || (o.w >= 4 && o.n >= 3);
   const must = arr.filter(isMust);
   const advise = arr.filter(o => !isMust(o) && o.n >= 3);
   const watch = arr.filter(o => !isMust(o) && o.n < 3);
-  const lv = o => isMust(o) ? '<span class="badge red">必检</span>' : (o.n >= 3 ? '<span class="badge orange">建议检</span>' : '<span class="badge gray">关注</span>');
+  return { total, arr, must, advise, watch, isMust };
+}
+function riskListText() {
+  const a = S.risk.agg; if (!a) return '';
+  const names = list => list.map(o => o.item).join('、') || '—';
+  return `【检验重点清单】${S.risk.label}（2026 年全国抽检，共 ${a.total} 条不合格记录、${a.arr.length} 个不合格项目）\n` +
+    `必检（${a.must.length} 项）：${names(a.must)}\n` +
+    `建议检（${a.advise.length} 项）：${names(a.advise)}\n` +
+    `关注（${a.watch.length} 项）：${names(a.watch)}\n` +
+    `说明：按出现批次 × 项目严重度权重分级；数据来自国家市场监管总局及 30 个省级局 2026 年抽检公告，仅作风险提示。`;
+}
+function copyRisk() {
+  if (!S.risk.agg) { toast('请先生成评估'); return; }
+  const text = riskListText();
+  const done = () => toast('检验重点清单已复制，可直接粘贴到邮件 / 群聊');
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择文本'); }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
+}
+function gotoItem(item) { resetQuery(true); S.q.item = item; syncQueryInputs(); go('query'); applyQuery(); }
+function renderRisk() {
+  const { rows, label } = riskRecords();
+  S.risk.rows = rows; S.risk.label = label;
+  const out = document.getElementById('riskOut');
+  if (!rows.length) {
+    S.risk.agg = null;
+    out.innerHTML = `<div class="card"><div class="empty"><div style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px">没有找到「${esc(label)}」的不合格记录</div>换个关键词，或点上方常用原料试试</div></div>`;
+    return;
+  }
+  const a = riskAgg(rows);
+  S.risk.agg = a;
+  const { total, arr, must, advise, watch } = a;
+  const mx = arr[0].n;
+  const ents = countBy(rows.filter(r => r.prod_name), r => [r.prod_name]).slice(0, 10);
+  const provOf = r => r.province || (r.source === '国抽' ? '' : r.source);
+  const provArr = countBy(rows, r => [provOf(r)]).slice(0, 10);
+  const highItems = arr.filter(o => o.w >= 4);
+  const lv = o => a.isMust(o) ? '<span class="badge red">必检</span>' : (o.n >= 3 ? '<span class="badge orange">建议检</span>' : '<span class="badge gray">关注</span>');
   const rkHtml = (list, mxV) => list.map(([k, v], i) => `<div class="rk"><div class="no">${i + 1}</div><div class="lab" title="${esc(k)}">${esc(k)}</div><div class="v">${nf(v)}</div><div class="p">${(v / total * 100).toFixed(1)}%</div><div class="track"><i class="fill" style="width:${Math.round(v / mxV * 100)}%"></i></div></div>`).join('');
+  const pills = (list, cls, max) => list.slice(0, max).map(o => `<span class="kpill ${cls}" data-item="${esc(o.item)}" title="${esc(o.item)}：${o.n} 批次（${(o.n / total * 100).toFixed(1)}%）· 严重度 ${o.w}/5 · 点击查看明细">${esc(o.item)}<b style="opacity:.7;font-weight:600;margin-left:4px">${o.n}</b></span>`).join('') + (list.length > max ? `<span class="kpill more">… 共 ${list.length} 项</span>` : '');
   out.innerHTML = `
-  <div class="card sec"><div class="card-head"><h2>${esc(label)}</h2><span class="sub">共 ${nf(total)} 条不合格记录 · ${arr.length} 个不合格项目</span></div>
+  <div class="card sec">
+    <div class="card-head"><h2>${esc(label)}</h2><span class="sub">${nf(total)} 条不合格记录 · ${arr.length} 个项目 · 覆盖 ${new Set(rows.map(r => r.province || (r.source === '国抽' ? '' : r.source)).filter(Boolean)).size} 个省份</span>
+      <div class="right"><button class="btn sm" onclick="copyRisk()">复制清单</button><button class="btn sm" onclick="exportRisk()">导出 CSV</button></div></div>
     <div class="card-pad">
       <div class="risk-kpis">
         <div class="mini"><div class="n">${nf(total)}</div><div class="l">不合格批次</div></div>
         <div class="mini"><div class="n">${arr.length}</div><div class="l">不合格项目种类</div></div>
         <div class="mini"><div class="n" style="color:var(--red)">${highItems.length}</div><div class="l">高危项目（权重≥4）</div></div>
-        <div class="mini"><div class="n">${new Set(rows.map(r => r.province || r.source)).size}</div><div class="l">涉及省份</div></div>
+        <div class="mini"><div class="n">${new Set(rows.map(r => r.province || (r.source === '国抽' ? '' : r.source)).filter(Boolean)).size}</div><div class="l">涉及省份</div></div>
         <div class="mini"><div class="n">${new Set(rows.filter(r => r.prod_name).map(r => r.prod_name)).size}</div><div class="l">涉及生产企业</div></div>
       </div>
-      <div class="note"><b>怎么用：</b>引进该品类产品前，把下表「必检 / 建议检」项目作为进货查验和委托送检的核对重点；已有供应商的检测报告，重点看这些项目是否<b>检了</b>、检验值是否<b>达标</b>。限量标准可查 <a href="./gb2760.html" style="color:var(--brand)">GB 2760 添加剂</a> / <a href="./gb2762.html" style="color:var(--brand)">GB 2762 污染物</a>。</div>
+      <div class="keybox">
+        <div class="keyrow"><div class="klab" style="color:var(--red)">必检 ${must.length} 项</div><div class="klist">${must.length ? pills(must, 'red', 14) : '<span class="muted">该范围暂无达到必检阈值的项目</span>'}</div></div>
+        <div class="keyrow"><div class="klab" style="color:var(--orange)">建议检 ${advise.length} 项</div><div class="klist">${advise.length ? pills(advise, 'orange', 14) : '<span class="muted">—</span>'}</div></div>
+        <div class="keyrow"><div class="klab" style="color:var(--ink-3)">关注 ${watch.length} 项</div><div class="klist">${watch.length ? pills(watch, '', 10) : '<span class="muted">—</span>'}</div></div>
+      </div>
+      <div class="note" style="margin-top:12px"><b>怎么用：</b>「必检」＝出现批次占比 ≥5% 且 ≥3 批，或严重度权重 ≥4 且 ≥3 批；「建议检」＝出现 ≥3 批；其余为关注。把必检 / 建议检项目作为进货查验与委托送检的核对重点，拿到供应商检测报告先看这些项目<b>检没检、值达不达标</b>。限量标准可查 <a href="./gb2760.html" style="color:var(--brand)">GB 2760 添加剂</a> / <a href="./gb2762.html" style="color:var(--brand)">GB 2762 污染物</a>。</div>
     </div>
   </div>
-  <div class="card sec"><div class="card-head"><h2>不合格项目排行</h2><span class="sub">按出现批次排序 · 严重度来自平台项目权重</span></div>
-    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>项目</th><th>严重度</th><th>批次</th><th>占该类</th><th></th><th>涉及省</th><th>常见限量</th><th>典型案例（食品：检验值）</th><th>检验建议</th></tr></thead>
+  <div class="card sec">
+    <div class="card-head"><h2>不合格项目排行</h2><span class="sub">按出现批次排序 · 严重度来自平台项目权重（5 高危 / 4 较高 / 3 中等 / 2 一般）</span></div>
+    <div class="tbl-wrap"><table><thead><tr><th style="width:34px">#</th><th>不合格项目</th><th style="min-width:140px">出现批次 / 占比</th><th style="width:64px">涉及省</th><th>常见限量</th><th>典型案例（食品：检验值）</th><th style="width:64px">建议</th></tr></thead>
     <tbody>${arr.slice(0, 30).map((o, i) => `<tr>
-      <td class="num">${i + 1}</td><td class="item it">${esc(o.item)}</td><td>${sevBars(o.w)} <span class="muted">${o.w}</span></td>
-      <td class="num"><b>${nf(o.n)}</b></td><td class="num">${(o.n / total * 100).toFixed(1)}%</td>
-      <td style="min-width:90px"><div class="wbar"><i style="width:${Math.round(o.n / mx * 100)}%"></i></div></td>
+      <td class="num">${i + 1}</td>
+      <td><div class="itname">${sevBars(o.w)} ${esc(o.item)}</div><div class="cell-sub">严重度 ${o.w}/5 · ${SEV_LABEL[o.w] || ''}</div></td>
+      <td><b>${nf(o.n)}</b> <span class="muted">${(o.n / total * 100).toFixed(1)}%</span><div class="wbar" style="margin-top:4px"><i style="width:${Math.round(o.n / mx * 100)}%"></i></div></td>
       <td class="num">${o.provs.size}</td>
-      <td class="muted">${[...o.limits.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([l]) => esc(l)).join('<br>') || '—'}</td>
-      <td class="muted">${o.ex.map(esc).join('<br>')}</td>
+      <td class="muted">${[...o.limits.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map(([l]) => esc(l)).join('<br>') || '—'}</td>
+      <td class="muted" title="${esc(o.ex.join('；'))}">${esc(o.ex.slice(0, 2).join('；'))}${o.ex.length > 2 ? ' …' : ''}</td>
       <td>${lv(o)}</td></tr>`).join('')}</tbody></table></div>
     <div class="pager"><span class="info">显示前 ${Math.min(30, arr.length)} / ${arr.length} 个项目 · 必检 ${must.length} 项、建议检 ${advise.length} 项、关注 ${watch.length} 项</span></div>
   </div>
@@ -949,23 +1129,15 @@ function renderRisk() {
     <div class="card"><div class="card-head"><h2>涉及省份分布</h2><span class="sub">按归属省</span></div>
       <div class="card-pad"><div class="rank">${rkHtml(provArr, provArr[0][1])}</div></div></div>
   </div>`;
+  out.querySelectorAll('.kpill[data-item]').forEach(el => el.addEventListener('click', () => gotoItem(el.dataset.item)));
 }
 function exportRisk() {
-  const rows = S.risk.rows;
-  if (!rows || !rows.length) { toast('请先生成评估'); return; }
-  const total = rows.length;
-  const map = new Map();
-  rows.forEach(r => (r.failed_items || []).forEach(it => {
-    const k = it.item_norm || normItem(it.item); if (!k) return;
-    if (!map.has(k)) map.set(k, { item: it.item, n: 0, w: weightOf(it), limits: new Set(), ex: [] });
-    const o = map.get(k); o.n++; if (it.limit) o.limits.add(it.limit);
-    if (o.ex.length < 3) o.ex.push(`${r.food_name_raw || ''}：${it.result || '—'}`);
-  }));
-  const arr = [...map.values()].sort((a, b) => b.n - a.n);
-  const out = [['评估范围', S.risk.label, '', '', '', '', '', ''], ['不合格批次合计', total, '', '', '', '', '', ''], [], ['排名', '不合格项目', '严重度(1-5)', '出现批次', '占该类比例', '常见限量', '典型案例', '检验建议']];
-  arr.forEach((o, i) => {
-    const must = (o.n / total >= 0.05 && o.n >= 3) || (o.w >= 4 && o.n >= 3);
-    out.push([i + 1, o.item, o.w, o.n, (o.n / total * 100).toFixed(1) + '%', [...o.limits].slice(0, 3).join(' / '), o.ex.join('；'), must ? '必检' : (o.n >= 3 ? '建议检' : '关注')]);
+  const a = S.risk.agg;
+  if (!a || !a.total) { toast('请先生成评估'); return; }
+  const out = [['评估范围', S.risk.label, '', '', '', '', '', ''], ['不合格批次合计', a.total, '', '', '', '', '', ''], [], ['排名', '不合格项目', '严重度(1-5)', '出现批次', '占该类比例', '常见限量', '典型案例', '检验建议']];
+  a.arr.forEach((o, i) => {
+    const must = a.isMust(o);
+    out.push([i + 1, o.item, o.w, o.n, (o.n / a.total * 100).toFixed(1) + '%', [...o.limits].slice(0, 3).join(' / '), o.ex.join('；'), must ? '必检' : (o.n >= 3 ? '建议检' : '关注')]);
   });
   csv(out, `检验重点清单_${S.risk.label.replace(/[：\/\s]/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`);
 }
@@ -1086,7 +1258,7 @@ function runCheck(silent) {
   });
   const order = { high: 0, mid: 1, low: 2, ok: 3 };
   results.sort((a, b) => (order[a.level] - order[b.level]) || (b.hits.length - a.hits.length));
-  S.sup.results = results;
+  S.sup.results = results; S.sup.filter = 'all'; S.sup.kw = '';
   renderSupResult();
   renderHomeAlert();
   updateSupDot();
@@ -1107,6 +1279,18 @@ function supAdvice(r) {
   if (r.level === 'low') return `<div class="advice low"><b>处置建议（低危）：</b>命中记录与在供物料关联度较低，保持关注，下次进货抽检时纳入。${profItems ? `该物料品类高频项目：${esc(profItems)}。` : ''}${warn}</div>`;
   return `<div class="advice ok"><b>未命中：</b>2026 年全国抽检公告中未检索到该企业名称。${r.prof.toks.length ? `建议按该物料品类高频项目做常规送检：${esc(profItems || '—')}。` : '填写「供应物料」后可生成该品类的送检重点。'}</div>`;
 }
+function suggestHtml(r) {
+  const hit = [];
+  r.hits.forEach(h => (h.rec.failed_items || []).forEach(it => { if (!hit.includes(it.item)) hit.push(it.item); }));
+  const prof = countBy(r.prof.recs || [], x => (x.failed_items || []).map(it => it.item)).slice(0, 6).map(([k]) => k).filter(k => !hit.includes(k));
+  if (!hit.length && !prof.length) return '';
+  return `<div class="keyrow" style="margin-bottom:10px">
+    <div class="klab" style="width:78px;padding-top:3px">建议送检</div>
+    <div class="klist">
+      ${hit.slice(0, 8).map(x => `<span class="kpill red" style="cursor:default" title="命中记录涉及的项目">${esc(x)}</span>`).join('')}
+      ${prof.length ? `<span class="muted" style="align-self:center;margin:0 2px">品类高频</span>` + prof.map(x => `<span class="kpill" style="cursor:default" title="该物料品类全国高频不合格项目">${esc(x)}</span>`).join('') : ''}
+    </div></div>`;
+}
 function renderSupResult() {
   const rs = S.sup.results; const box = document.getElementById('supResult');
   if (!rs) { box.innerHTML = ''; return; }
@@ -1115,17 +1299,28 @@ function renderSupResult() {
   rs.forEach(r => cnt[r.level]++);
   const nrec = hit.reduce((a, r) => a + r.hits.length, 0);
   const nex = rs.reduce((a, r) => a + r.excluded.length, 0);
-  let html = `<div class="card sec"><div class="card-head"><h2>② 核对结果</h2><span class="sub">命中只是线索，是否构成风险由质量部门判定</span></div>
-    <div class="card-pad"><div class="risk-kpis c6">
-      <div class="mini"><div class="n">${rs.length}</div><div class="l">核对供应商</div></div>
-      <div class="mini"><div class="n" style="color:var(--red)">${cnt.high}</div><div class="l">高危</div></div>
-      <div class="mini"><div class="n" style="color:var(--orange)">${cnt.mid}</div><div class="l">中危</div></div>
-      <div class="mini"><div class="n">${cnt.low}</div><div class="l">低危</div></div>
-      <div class="mini"><div class="n" style="color:var(--green)">${cnt.ok}</div><div class="l">未命中</div></div>
-      <div class="mini"><div class="n">${nf(nrec)}</div><div class="l">命中记录数</div></div>
+  const f = S.sup.filter || 'all';
+  const chip = (k, label, n) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}" onclick="setSupFilter('${k}')">${label} <b style="font-weight:700">${n}</b></button>`;
+  let html = `<div class="card sec">
+    <div class="card-head"><h2>② 核对结果</h2><span class="sub">命中只是线索，是否构成风险由质量部门判定</span></div>
+    <div class="card-pad">
+      <div class="risk-kpis c6">
+        <div class="mini"><div class="n">${rs.length}</div><div class="l">核对供应商</div></div>
+        <div class="mini"><div class="n" style="color:var(--red)">${cnt.high}</div><div class="l">高危</div></div>
+        <div class="mini"><div class="n" style="color:var(--orange)">${cnt.mid}</div><div class="l">中危</div></div>
+        <div class="mini"><div class="n">${cnt.low}</div><div class="l">低危</div></div>
+        <div class="mini"><div class="n" style="color:var(--green)">${cnt.ok}</div><div class="l">未命中</div></div>
+        <div class="mini"><div class="n">${nf(nrec)}</div><div class="l">命中记录数</div></div>
+      </div>
+      ${nex ? `<div class="note" style="margin-top:10px">另有 <b>${nex}</b> 条命中因「供应商名与命中记录分属不同省份」被自动剔除（地区不符），未计入预警。</div>` : ''}
     </div>
-    <div class="note"><b>预警分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。<b>≥6 高危</b>、<b>4–5 中危</b>、<b>≤3 低危</b>。${nex ? `另有 <b>${nex}</b> 条因「供应商名与命中记录分属不同省份」被自动剔除，未计入预警。` : ''}</div>
-    </div></div>`;
+    <div class="toolbar">
+      <div class="chips" id="supChips">${chip('all', '全部', rs.length)}${chip('high', '高危', cnt.high)}${chip('mid', '中危', cnt.mid)}${chip('low', '低危', cnt.low)}${chip('ok', '未命中', cnt.ok)}</div>
+      <span class="sp"></span>
+      <input type="text" id="supSearch" placeholder="筛选供应商名称 / 物料" style="width:190px;padding:6px 10px;font-size:12.5px" value="${esc(S.sup.kw || '')}" oninput="S.sup.kw=this.value;filterSupCards()">
+      <button class="btn sm" onclick="exportSupResult()">⬇ 导出结果</button>
+    </div>
+  </div>`;
   rs.forEach(r => {
     const s = r.sup;
     const badge = { high: '<span class="badge red">高危</span>', mid: '<span class="badge orange">中危</span>', low: '<span class="badge gray">低危</span>', ok: '<span class="badge green">未命中</span>' }[r.level];
@@ -1143,20 +1338,49 @@ function renderSupResult() {
       </tr>`;
     }).join('');
     const ex = r.excluded.length ? `<div class="muted" style="margin-top:8px">已剔除（地区不符）${r.excluded.length} 条：${r.excluded.slice(0, 3).map(e => esc(e.matched) + '（' + esc(e.rec.province || e.rec.source) + '）').join('、')}${r.excluded.length > 3 ? ' 等' : ''}</div>` : '';
-    html += `<div class="sup-card lv-${r.level}">
+    const collapsed = (r.level === 'low' || r.level === 'ok');
+    html += `<div class="sup-card lv-${r.level}" data-lv="${r.level}" data-kw="${esc((s.name + ' ' + (s.material || '')).toLowerCase())}">
       <div class="sup-head">${badge}<span class="nm">${esc(s.name)}</span>
         ${s.material ? `<span class="muted">物料：${esc(s.material)}</span>` : '<span class="muted">未填物料</span>'}
         ${s.type ? `<span class="badge gray">${esc(s.type)}</span>` : ''}
         <span class="sp"></span>
         <span class="muted">${r.hits.length ? `命中 ${r.hits.length} 条 · 最高分 ${r.best}` : '无命中'}</span>
+        <button class="btn sm" onclick="toggleSupBody(this)">${collapsed ? '展开' : '收起'}</button>
       </div>
-      <div class="sup-body">
+      <div class="sup-body ${collapsed ? 'collapsed' : ''}">
         ${supAdvice(r)}
+        ${suggestHtml(r)}
         ${r.hits.length ? `<div class="tbl-wrap"><table><thead><tr><th>关联度</th><th>食品名称</th><th>不合格项目（检验值 / 限量）</th><th>公告</th><th>来源</th><th>匹配到的企业</th><th>分值</th></tr></thead><tbody>${rows}</tbody></table></div>` : ''}
         ${ex}
       </div></div>`;
   });
   box.innerHTML = html;
+  filterSupCards();
+}
+function setSupFilter(k) {
+  S.sup.filter = k;
+  document.querySelectorAll('#supChips .chip').forEach(c => c.classList.toggle('on', c.dataset.f === k));
+  filterSupCards();
+}
+function filterSupCards() {
+  const f = S.sup.filter || 'all', kw = (S.sup.kw || '').trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#supResult .sup-card').forEach(el => {
+    const ok = (f === 'all' || el.dataset.lv === f) && (!kw || (el.dataset.kw || '').includes(kw));
+    el.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  const cards = document.querySelectorAll('#supResult .sup-card');
+  if (cards.length && shown === 0) {
+    let tip = document.getElementById('supEmptyTip');
+    if (!tip) { tip = document.createElement('div'); tip.id = 'supEmptyTip'; tip.className = 'empty'; cards[0].parentNode.appendChild(tip); }
+    tip.textContent = '当前筛选条件下没有供应商'; tip.style.display = '';
+  } else { const tip = document.getElementById('supEmptyTip'); if (tip) tip.style.display = 'none'; }
+}
+function toggleSupBody(btn) {
+  const b = btn.closest('.sup-card').querySelector('.sup-body');
+  const c = b.classList.toggle('collapsed');
+  btn.textContent = c ? '展开' : '收起';
 }
 function exportSupResult() {
   const rs = S.sup.results; if (!rs) { toast('请先核对'); return; }
@@ -1187,11 +1411,20 @@ function exportSupBackup() {
 function clearSup() {
   if (!confirm('确定清空本机保存的供应商名单？')) return;
   document.getElementById('supText').value = ''; localStorage.removeItem(LS_SUP);
-  S.sup.results = null; renderSupResult(); renderHomeAlert(); updateSupDot(); updateSupCount();
+  S.sup.results = null; S.sup.filter = 'all'; S.sup.kw = ''; renderSupResult(); renderHomeAlert(); updateSupDot(); updateSupCount();
 }
 function updateSupCount() {
-  const n = parseList(document.getElementById('supText').value).length;
-  document.getElementById('supCount').textContent = n ? `当前名单 ${n} 家` : '';
+  const list = parseList(document.getElementById('supText').value);
+  document.getElementById('supCount').textContent = list.length ? `当前名单 ${list.length} 家` : '';
+  const el = document.getElementById('supPreview');
+  if (!list.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  const noMat = list.filter(s => !s.material).length;
+  const noType = list.filter(s => !s.type).length;
+  el.style.display = 'block';
+  el.innerHTML = `<table><thead><tr><th style="width:36px">#</th><th>供应商名称</th><th>统一社会信用代码</th><th>供应物料</th><th style="width:72px">类型</th></tr></thead><tbody>
+    ${list.slice(0, 5).map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.code) || '<span class="muted">—</span>'}</td><td>${esc(s.material) || '<span class="muted">未填</span>'}</td><td>${esc(s.type) || '<span class="muted">—</span>'}</td></tr>`).join('')}
+  </tbody></table>
+  <div class="pager" style="padding:8px 12px;border-top:1px solid var(--line)"><span class="info">已识别 <b>${list.length}</b> 家${list.length > 5 ? '（预览前 5 家）' : ''}${noMat ? ` · <span style="color:var(--orange)">${noMat} 家未填供应物料</span>（按企业名匹配，关联度按「其他品类」计）` : ''}${noType ? ` · ${noType} 家未填类型` : ''}</span></div>`;
 }
 
 /* =====================================================================
@@ -1262,6 +1495,15 @@ function renderAbout() {
   const saved = localStorage.getItem(LS_SUP);
   if (saved) { document.getElementById('supText').value = saved; updateSupCount(); }
   document.getElementById('supText').addEventListener('input', updateSupCount);
+  const ta = document.getElementById('supText');
+  ['dragenter', 'dragover'].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); ta.classList.add('drop-on'); }));
+  ['dragleave', 'drop'].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); ta.classList.remove('drop-on'); }));
+  ta.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { ta.value = String(rd.result || '').replace(/^\ufeff/, ''); updateSupCount(); toast('已读取文件「' + f.name + '」，可点「开始核对」'); };
+    rd.readAsText(f, 'utf-8');
+  });
   document.getElementById('supFile').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
