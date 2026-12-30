@@ -330,6 +330,27 @@ details.adv>summary::-webkit-details-marker{display:none}
 .entry-card .txt b{font-size:14px}
 .entry-card .txt p{font-size:12.5px;color:var(--ink-2)}
 [hidden]{display:none!important}
+
+/* ===== 面包屑 + 移动端卡片表 + 大类指标切换 ===== */
+.crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-bottom:12px;flex-wrap:wrap;line-height:1.5}
+.crumb a{color:var(--ink-2);cursor:pointer;border:1px solid var(--line-2);background:#fff;padding:4px 11px;border-radius:99px;font-weight:500}
+.crumb a:hover{color:var(--brand);border-color:var(--brand-line)}
+.crumb i{font-style:normal;color:var(--line-2)}
+.crumb b{color:var(--ink);font-weight:600}
+@media(max-width:640px){
+  .tbl-wrap table.mtable{min-width:0}
+  .mtable thead{display:none}
+  .mtable,.mtable tbody,.mtable tr,.mtable td{display:block;width:100%}
+  .mtable tr{border:1px solid var(--line);border-radius:12px;margin:0 10px 10px;padding:8px 4px;background:#fff;box-shadow:var(--sh-1)}
+  .mtable tr:first-child{margin-top:10px}
+  .mtable td{border:none;padding:4px 8px;display:flex;gap:10px;align-items:flex-start}
+  .mtable td::before{content:attr(data-label);flex:none;width:70px;color:var(--ink-3);font-size:11.5px;line-height:1.7}
+  .mtable td[data-label=""]::before{display:none}
+  .mtable td.it,.mtable td.cls{min-width:0;max-width:none}
+  .mtable td:last-child{padding-top:6px}
+  .mtable td:last-child .btn{width:100%}
+  .mtable .clamp2{-webkit-line-clamp:3}
+}
 </style>
 </head>
 <body>
@@ -390,6 +411,7 @@ details.adv>summary::-webkit-details-marker{display:none}
             <button data-m="count" class="on">按批次数</button>
             <button data-m="risk">按风险加权</button>
           </div>
+          <button class="btn sm" onclick="openRank()">完整榜单 →</button>
         </div>
       </div>
       <div class="card-pad">
@@ -423,13 +445,15 @@ details.adv>summary::-webkit-details-marker{display:none}
         <input id="rKw" placeholder="搜索食品名 / 原料，如：牛肉、辣椒、食醋、饮用水" autocomplete="off">
         <button class="btn primary" onclick="riskSearch()">评估</button>
       </div>
-      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">点卡片看该品类的检验重点</span></div>
+      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">点卡片看该品类的检验重点</span>
+        <div class="right"><div class="seg catseg"><button data-m="item" class="on">最多项目</button><button data-m="prov">最多省份</button></div></div>
+      </div>
       <div class="cat-grid" id="riskCats"></div>
       <div class="sec-head"><h2>常用原料</h2><span class="sub">点选即评估，数字为 2026 年全国不合格批次数</span></div>
       <div class="chips" id="rMatChips"></div>
     </div>
     <div id="riskDetail" hidden>
-      <div class="back" onclick="riskBack()">← 返回品类列表</div>
+      <div class="crumb"><a onclick="riskBack()">← 品类风险评估</a><i>›</i><b id="riskCrumbTxt">—</b></div>
       <div id="riskOut"></div>
     </div>
   </div>
@@ -452,12 +476,14 @@ details.adv>summary::-webkit-details-marker{display:none}
       </div>
       <div class="sec-head"><h2>按来源进入</h2><span class="sub">国抽 + 30 个省级来源，按记录数排序</span></div>
       <div class="prov-grid" id="queryProvGrid"></div>
-      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">38 个大类，按不合格批次数排序</span></div>
+      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">38 个大类，按不合格批次数排序</span>
+        <div class="right"><div class="seg catseg"><button data-m="item" class="on">最多项目</button><button data-m="prov">最多省份</button></div></div>
+      </div>
       <div class="cat-grid" id="queryBigGrid"></div>
     </div>
 
     <div id="queryDetail" hidden>
-      <div class="back" onclick="queryBack()">← 返回查询首页</div>
+      <div class="crumb"><a onclick="queryBack()">← 全国查询</a><i>›</i><b id="qCrumbTxt">全部记录</b></div>
       <div class="card sec">
         <div class="card-pad">
           <div class="qrow1">
@@ -551,7 +577,7 @@ details.adv>summary::-webkit-details-marker{display:none}
     </div>
 
     <div id="supDetail" hidden>
-      <div class="back" onclick="supBack()">← 返回名单录入</div>
+      <div class="crumb"><a onclick="supBack()">← 供应商预警</a><i>›</i><b>核对结果</b></div>
       <div id="supResult"></div>
     </div>
   </div>
@@ -620,6 +646,7 @@ const S = {
   recs: [], meta: {}, W: {}, blob: [], maxDate: '',
   view: 'home',
   chart: { dim: 'sub', metric: 'count' },
+  catMetric: 'item',
   prov: '', provPeriod: '', provPage: 1,
   q: { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, rows: null },
   risk: { rows: null, label: '', agg: null },
@@ -741,6 +768,22 @@ function renderChart() {
     : `<span>柱高 = <b>不合格批次数</b></span><span>TOP10 合计 ${nf(sum)} 批次，占全国 ${(sum / total * 100).toFixed(1)}%</span><span>前 3 名红 / 橙 / 黄</span><span>点击柱子可直接下钻到明细</span>`;
 }
 
+function openRank() {
+  const { dim, metric } = S.chart;
+  const top = topN(dim, metric, 50);
+  const total = metric === 'risk' ? S.recs.reduce((a, r) => a + recRisk(r), 0) : S.recs.length;
+  const mx = top.length ? top[0][1] : 1;
+  const dimName = { sub: '食品细类', big: '食品大类', item: '不合格项目', ent: '标称生产企业' }[dim];
+  document.getElementById('modalTitle').textContent = `完整榜单 · ${dimName} · ${metric === 'risk' ? '风险加权分' : '不合格批次数'} TOP ${top.length}`;
+  document.getElementById('modalBody').innerHTML = `<div class="muted" style="margin-bottom:10px">全国 2026 年 ${nf(S.recs.length)} 条不合格记录 · 点任意一行可下钻到明细</div>
+    <div class="rank">${top.map(([k, v], i) => `<div class="rk" style="cursor:pointer" onclick="rankGo('${esc(k).replace(/'/g, '')}')"><div class="no">${i + 1}</div><div class="lab" title="${esc(k)}">${esc(k)}</div><div class="v">${nf(v)}</div><div class="p">${metric === 'risk' ? '' : (v / total * 100).toFixed(1) + '%'}</div><div class="track"><i class="fill" style="width:${Math.round(v / mx * 100)}%"></i></div></div>`).join('')}</div>`;
+  document.getElementById('modalBg').classList.add('on');
+}
+function rankGo(k) {
+  closeModal();
+  const dim = S.chart.dim;
+  openQueryWith(dim === 'sub' ? { sub: k } : dim === 'big' ? { big: k } : dim === 'item' ? { item: k } : { ent: k });
+}
 const PROV_IMG = { '国抽': 'guochou', '北京': 'beijing', '天津': 'tianjin', '山西': 'shanxi', '内蒙古': 'neimenggu', '辽宁': 'liaoning', '吉林': 'jilin', '黑龙江': 'heilongjiang', '上海': 'shanghai', '江苏': 'jiangsu', '浙江': 'zhejiang', '安徽': 'anhui', '江西': 'jiangxi', '山东': 'shandong', '河南': 'henan', '湖北': 'hubei', '湖南': 'hunan', '广东': 'guangdong', '广西': 'guangxi', '海南': 'hainan', '重庆': 'chongqing', '四川': 'sichuan', '贵州': 'guizhou', '云南': 'yunnan', '西藏': 'xizang', '陕西': 'shaanxi', '甘肃': 'gansu', '青海': 'qinghai', '宁夏': 'ningxia', '新疆': 'xinjiang', '兵团': 'bingtuan' };
 function renderProvGrid() {
   const by = new Map();
@@ -796,7 +839,7 @@ function renderProv() {
   });
   const ocrN = rs.filter(r => r.ocr).length;
   const prodN = rs.filter(r => r.prod_name).length;
-  document.getElementById('provHead').innerHTML = `<div class="prov-banner">
+  document.getElementById('provHead').innerHTML = `<div class="crumb"><a onclick="go('home')">← 总览</a><i>›</i><b>${esc(name)}</b></div><div class="prov-banner">
     <div class="mono">${esc(name.slice(0, 1))}</div>
     <div><h2>${esc(name)}${name === '国抽' ? '（市场监管总局）' : ''}</h2>
       <div class="tags"><span>${nf(rs.length)} 条不合格</span><span>${periods.length} 期</span><span>${new Set(rs.map(r => r.big_category)).size} 大类</span><span>有生产企业 ${nf(prodN)} 条</span>${ocrN ? `<span class="w">含 OCR 识别 ${nf(ocrN)} 条</span>` : ''}</div></div>
@@ -829,19 +872,19 @@ function provGo(p) { S.provPage = p; renderProv(); window.scrollTo({ top: 200, b
    ===================================================================== */
 function rowsTable(rows, showSource) {
   if (!rows.length) return '<div class="empty">没有符合条件的记录</div>';
-  return `<table><thead><tr>
+  return `<table class="mtable"><thead><tr>
     ${showSource ? '<th>来源</th>' : ''}<th>公告期次</th><th>日期</th><th>食品名称</th><th>分类</th>
     <th>不合格项目（检验值 / 限量）</th><th>标称生产企业</th><th>被抽样单位</th><th></th></tr></thead><tbody>
     ${rows.map(r => `<tr data-id="${esc(r.id)}" class="rowlink" title="点击查看详情">
-      ${showSource ? `<td>${esc(r.source)}${r.level === '国抽' ? ' <span class="badge nat">国抽</span>' : ''}</td>` : ''}
-      <td style="white-space:nowrap">${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}${r.ocr ? ' <span class="badge ocr">OCR</span>' : ''}</td>
-      <td style="white-space:nowrap">${esc(r.bulletin_date || '—')}</td>
-      <td>${esc(r.food_name_raw || '—')}</td>
-      <td class="cls" title="${esc(r.big_category || '')} / ${esc(r.sub_category || '')}"><span class="muted">${esc(r.big_category || '')}</span><div class="clamp2">${esc(shortSub(r.sub_category || ''))}</div></td>
-      <td class="item">${(r.failed_items || []).map(it => `${sevBars(weightOf(it))} ${esc(it.item)}${it.result ? ' <span>(' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + ')</span>' : ''}`).join('<br>') || '—'}</td>
-      <td>${esc(String(r.prod_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
-      <td>${esc(String(r.sampler_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
-      <td><button class="btn sm" data-detail="${esc(r.id)}">详情</button></td>
+      ${showSource ? `<td data-label="来源">${esc(r.source)}${r.level === '国抽' ? ' <span class="badge nat">国抽</span>' : ''}</td>` : ''}
+      <td data-label="公告期次" style="white-space:nowrap">${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}${r.ocr ? ' <span class="badge ocr">OCR</span>' : ''}</td>
+      <td data-label="日期" style="white-space:nowrap">${esc(r.bulletin_date || '—')}</td>
+      <td data-label="食品名称">${esc(r.food_name_raw || '—')}</td>
+      <td data-label="分类" class="cls" title="${esc(r.big_category || '')} / ${esc(r.sub_category || '')}"><div><span class="muted">${esc(r.big_category || '')}</span><div class="clamp2">${esc(shortSub(r.sub_category || ''))}</div></div></td>
+      <td data-label="不合格项目" class="item"><div>${(r.failed_items || []).map(it => `${sevBars(weightOf(it))} ${esc(it.item)}${it.result ? ' <span>(' + esc(it.result) + (it.limit ? ' / ' + esc(it.limit) : '') + ')</span>' : ''}`).join('<br>') || '—'}</div></td>
+      <td data-label="生产企业">${esc(String(r.prod_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
+      <td data-label="被抽样单位">${esc(String(r.sampler_name || '—').replace(/[\n\r]+/g, ' / '))}</td>
+      <td data-label=""><button class="btn sm" data-detail="${esc(r.id)}">详情</button></td>
     </tr>`).join('')}</tbody></table>`;
 }
 function pagerHtml(page, total, size, fn) {
@@ -910,8 +953,7 @@ function renderQueryHome() {
   };
   document.getElementById('queryProvGrid').innerHTML = (nat ? card(nat) : '') + others.map(card).join('');
   document.querySelectorAll('#queryProvGrid .pcard').forEach(el => el.addEventListener('click', () => openQueryWith({ source: el.dataset.src })));
-  document.getElementById('queryBigGrid').innerHTML = catStats().map(catCardHtml).join('');
-  bindCatCards(document.getElementById('queryBigGrid'), big => openQueryWith({ big }));
+  renderCatGrids();
 }
 function showQueryHome() { document.getElementById('queryHome').hidden = false; document.getElementById('queryDetail').hidden = true; }
 function showQueryDetail() { document.getElementById('queryHome').hidden = true; document.getElementById('queryDetail').hidden = false; }
@@ -1024,6 +1066,20 @@ function renderQuery() {
   const size = S.q.size, start = (S.q.page - 1) * size;
   document.getElementById('qTotal').textContent = nf(rows.length);
   renderQChips();
+  const ct = document.getElementById('qCrumbTxt');
+  if (ct) {
+    const q = S.q, parts = [];
+    if (q.source) parts.push(q.source);
+    if (q.big) parts.push(q.big);
+    if (q.sub) parts.push(shortSub(q.sub));
+    if (q.item) parts.push(q.item);
+    if (q.ent) parts.push('企业「' + q.ent + '」');
+    if (q.kw) parts.push('关键词「' + q.kw + '」');
+    if (q.level) parts.push(q.level);
+    if (q.ocr) parts.push(q.ocr === 'ocr' ? '仅 OCR' : '仅电子原件');
+    if (q.from || q.to) parts.push((q.from || '…') + ' ~ ' + (q.to || '…'));
+    ct.textContent = parts.length ? parts.join(' › ') : '全部记录';
+  }
   document.getElementById('qTable').innerHTML = rowsTable(rows.slice(start, start + size), true);
   document.getElementById('qPager').innerHTML = pagerHtml(S.q.page, rows.length, size, 'queryGo');
   bindRows(document.getElementById('qTable'));
@@ -1068,7 +1124,7 @@ let CAT_STATS = null;
 function catStats() {
   if (CAT_STATS) return CAT_STATS;
   const cats = countBy(S.recs, r => [r.big_category]);
-  const topMap = new Map();
+  const topMap = new Map(), provMap = new Map();
   S.recs.forEach(r => {
     const c = r.big_category; if (!c) return;
     let m = topMap.get(c); if (!m) { m = new Map(); topMap.set(c, m); }
@@ -1076,32 +1132,45 @@ function catStats() {
       const k = it.item_norm || normItem(it.item); if (!k) return;
       m.set(k, (m.get(k) || 0) + 1);
     });
+    const pv = r.province || (r.source === '国抽' ? '' : r.source);
+    if (pv) { let pm = provMap.get(c); if (!pm) { pm = new Map(); provMap.set(c, pm); } pm.set(pv, (pm.get(pv) || 0) + 1); }
   });
   const max = cats.length ? cats[0][1] : 1;
   CAT_STATS = cats.map(([c, n], i) => {
     const m = topMap.get(c);
     const e = m ? [...m.entries()].sort((a, b) => b[1] - a[1])[0] : null;
-    return { c, n, top: e ? e[0] : '—', topN: e ? e[1] : 0, i, pct: Math.round(n / max * 100) };
+    const pm = provMap.get(c);
+    const pe = pm ? [...pm.entries()].sort((a, b) => b[1] - a[1])[0] : null;
+    return { c, n, top: e ? e[0] : '—', topN: e ? e[1] : 0, prov: pe ? pe[0] : '—', provN: pe ? pe[1] : 0, i, pct: Math.round(n / max * 100) };
   });
   return CAT_STATS;
 }
 function catCardHtml(o) {
   const g = CAT_GRAD[o.i % CAT_GRAD.length];
   const em = CAT_EMOJI[o.c] || '🍽️';
-  return `<div class="catcard" data-big="${esc(o.c)}" title="${esc(o.c)}：${nf(o.n)} 条不合格 · 最多项目 ${esc(o.top)}（${nf(o.topN)} 批）">
+  const byProv = S.catMetric === 'prov';
+  const meta = byProv ? `<b>${nf(o.n)}</b> 条 · 最多 ${esc(o.prov)}` : `<b>${nf(o.n)}</b> 条 · 最多 ${esc(o.top)}`;
+  const tip = byProv ? `${o.c}：${nf(o.n)} 条不合格 · 最多省份 ${o.prov}（${nf(o.provN)} 条）` : `${o.c}：${nf(o.n)} 条不合格 · 最多项目 ${o.top}（${nf(o.topN)} 批）`;
+  return `<div class="catcard" data-big="${esc(o.c)}" title="${esc(tip)}">
     <div class="cimg" style="background:linear-gradient(135deg,${g[0]},${g[1]})"><span>${em}</span></div>
     <div class="cname">${esc(o.c)}</div>
-    <div class="cmeta"><b>${nf(o.n)}</b> 条 · 最多 ${esc(o.top)}</div>
+    <div class="cmeta">${meta}</div>
     <div class="cbar"><i style="width:${Math.max(6, o.pct)}%"></i></div>
   </div>`;
 }
 function bindCatCards(scope, fn) {
   scope.querySelectorAll('.catcard').forEach(el => el.addEventListener('click', () => fn(el.dataset.big)));
 }
+function renderCatGrids() {
+  const html = catStats().map(catCardHtml).join('');
+  const a = document.getElementById('riskCats');
+  if (a) { a.innerHTML = html; bindCatCards(a, big => riskOpen({ big })); }
+  const b = document.getElementById('queryBigGrid');
+  if (b) { b.innerHTML = html; bindCatCards(b, big => openQueryWith({ big })); }
+}
 function renderRiskHome() {
   const R = S.recs;
-  document.getElementById('riskCats').innerHTML = catStats().map(catCardHtml).join('');
-  bindCatCards(document.getElementById('riskCats'), big => riskOpen({ big }));
+  renderCatGrids();
   const cnt = quickMatCounts();
   document.getElementById('rMatChips').innerHTML = QUICK_MATS.map(m => `<span class="chip" data-m="${m}">${m}<span style="opacity:.6;margin-left:4px;font-size:11px">${cnt[m]}</span></span>`).join('');
   document.querySelectorAll('#rMatChips .chip').forEach(el => el.addEventListener('click', () => riskOpen({ kw: el.dataset.m })));
@@ -1189,6 +1258,7 @@ function renderRisk() {
   }
   const a = riskAgg(rows);
   S.risk.agg = a;
+  const rct = document.getElementById('riskCrumbTxt'); if (rct) rct.textContent = label;
   const { total, arr, must, advise, watch } = a;
   const mx = arr[0].n;
   const ents = countBy(rows.filter(r => r.prod_name), r => [r.prod_name]).slice(0, 10);
@@ -1616,6 +1686,10 @@ function renderAbout() {
   document.querySelectorAll('#metricSeg button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#metricSeg button').forEach(x => x.classList.toggle('on', x === b));
     S.chart.metric = b.dataset.m; renderChart();
+  }));
+  document.querySelectorAll('.catseg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.catseg button').forEach(x => x.classList.toggle('on', x.dataset.m === b.dataset.m));
+    S.catMetric = b.dataset.m; renderCatGrids();
   }));
   const saved = localStorage.getItem(LS_SUP);
   if (saved) { document.getElementById('supText').value = saved; updateSupCount(); }
