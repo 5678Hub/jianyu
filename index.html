@@ -542,7 +542,7 @@ details.adv>summary::-webkit-details-marker{display:none}
         <div class="right">
           <button class="btn" onclick="downloadTemplate()">⬇ 下载名单模板</button>
           <button class="btn" onclick="exportSupBackup()">⬇ 备份名单</button>
-          <label class="btn" style="margin:0">📂 导入名单<input type="file" id="supFile" accept=".csv,.txt,.json" style="display:none"></label>
+          <label class="btn" style="margin:0;position:relative;overflow:hidden">📂 导入名单<input type="file" id="supFile" accept=".csv,.txt,.tsv,.json,text/csv,text/plain" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0"></label>
         </div>
       </div>
 
@@ -566,7 +566,8 @@ details.adv>summary::-webkit-details-marker{display:none}
           </div>
           <details class="faq" style="margin-top:12px">
             <summary>匹配规则与预警分级说明</summary>
-            <p><b>字段：</b>只有「供应商名称」参与匹配；「供应物料」用于判断关联度（直接影响预警分级与送检建议）；统一社会信用代码、类型、备注不参与计算，可留空（老模板五列仍兼容，自动识别）。<br>
+            <p><b>导入：</b>支持 CSV / TXT（UTF-8 与 Excel 默认的 GBK 编码自动识别），不支持 .xlsx —— 请在 Excel 里「另存为 → CSV」或直接复制单元格粘贴。<br>
+            <b>字段：</b>只有「供应商名称」参与匹配；「供应物料」用于判断关联度（直接影响预警分级与送检建议）；统一社会信用代码、类型、备注不参与计算，可留空（老模板五列仍兼容，自动识别）。<br>
             <b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
             <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
             <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危；<b>仅「包含匹配」的命中最高只到中危，并标「疑似·待确认」</b>。<br>
@@ -1393,6 +1394,34 @@ function parseListEx(text) {
   return { list: out, header, dup, junk };
 }
 function parseList(text) { return parseListEx(text).list; }
+/* 读取名单文件：自动识别 UTF-8 / GBK(GB18030) / UTF-16，Excel 另存的 CSV 默认是 GBK */
+function decodeBuffer(buf) {
+  const u8 = new Uint8Array(buf);
+  if (u8.length >= 2) {
+    if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(buf);
+    if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(buf);
+  }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch (e) {
+    try { return new TextDecoder('gb18030').decode(buf); }
+    catch (e2) { return new TextDecoder('utf-8').decode(buf); }
+  }
+}
+function readListFile(f, cb) {
+  const name = (f.name || '').toLowerCase();
+  if (/\.(xlsx|xls|et)$/.test(name)) {
+    toast('不支持直接读 Excel 文件：请在 Excel 里「另存为 → CSV」或直接复制单元格粘贴');
+    return;
+  }
+  const rd = new FileReader();
+  rd.onload = () => {
+    let txt = decodeBuffer(rd.result).replace(/^\ufeff/, '');
+    if (/\.json$/.test(name)) { try { const j = JSON.parse(txt); txt = j.raw || ''; } catch (e) { toast('备份文件解析失败'); return; } }
+    cb(txt, f);
+  };
+  rd.onerror = () => toast('文件读取失败，请重试');
+  rd.readAsArrayBuffer(f);
+}
 const ENT_LABEL = /^(标称生产企业名称|生产企业名称|受委托生产企业名称|委托生产企业名称|委托企业名称|被抽样单位名称|标称生产单位名称)[：:]\s*/;
 function entNames(v) {
   return String(v || '').split(/[\n\r]+/).map(s => s.replace(ENT_LABEL, '').trim()).filter(Boolean);
@@ -1759,21 +1788,21 @@ function renderAbout() {
   ['dragleave', 'drop'].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); ta.classList.remove('drop-on'); }));
   ta.addEventListener('drop', e => {
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => { ta.value = String(rd.result || '').replace(/^\ufeff/, ''); updateSupCount(); toast('已读取文件「' + f.name + '」，可点「开始核对」'); };
-    rd.readAsText(f, 'utf-8');
+    readListFile(f, (txt, file) => {
+      ta.value = txt; localStorage.setItem(LS_SUP, txt); updateSupCount();
+      const n = parseList(txt).length;
+      toast(n ? `已读取「${file.name}」：识别 ${n} 家，可点「开始核对」` : '文件里没识别到供应商，请检查格式（每行一家，首列为供应商名称）');
+    });
   });
   document.getElementById('supFile').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      let txt = String(rd.result || '');
-      if (f.name.endsWith('.json')) { try { const j = JSON.parse(txt); txt = j.raw || ''; } catch (err) { toast('备份文件解析失败'); return; } }
-      document.getElementById('supText').value = txt.replace(/^\ufeff/, '');
-      localStorage.setItem(LS_SUP, document.getElementById('supText').value);
-      updateSupCount(); toast('名单已导入，可点「开始核对」');
-    };
-    rd.readAsText(f, 'utf-8');
+    readListFile(f, (txt, file) => {
+      document.getElementById('supText').value = txt;
+      localStorage.setItem(LS_SUP, txt);
+      updateSupCount();
+      const n = parseList(txt).length;
+      toast(n ? `已导入「${file.name}」：识别 ${n} 家，可点「开始核对」` : '文件里没识别到供应商，请检查格式（每行一家，首列为供应商名称）');
+    });
     e.target.value = '';
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
