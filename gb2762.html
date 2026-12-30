@@ -4,21 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="version" content="v82-fix109-desktop-back-dom-2026-09-04">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <script>
-  // 四层 cache-bust:
-  //  1. URL 没 cbust → 自动 replace 加 query 触发新服务器拉取(URL 唯一,disk cache miss)
-  //  2. fetch 自身新版 HTML,校验 EXPECTED;server 是新版/我是旧版 → 再 replace 一次
-  //    (location.reload(true) 已被所有现代浏览器忽略,这是真正能生效的强刷)
-  //  3. localStorage 记录当前 HTML 期望版本,不一致就 reload(防 SW/disk cache 残留)
-  //  4. SW + fetch cache:reload 拦截兜底(防 JSON disk cache)
-  // v72: 单一 CACHE_BUST,与 sw.js 保持一致,避免多个 hardcoded 版本号不同步
   var CACHE_BUST = 'v82-fix109-desktop-back-dom-2026-09-04';
   // v82-fix108: 桌面离线版(file://)点「返回工具箱」时跳 GitHub Pages 工具箱,
   //   因为本地没有 toolbox.html。其他情况维持 ./toolbox.html。
-  //   注意:此 JS 在 <head> 内执行,DOMContentLoaded 后才设置 href(target=blank 即可避开相对路径解析)
   function v82_fix108_setupBack() {
     try {
       if (location.protocol === 'file:') {
@@ -35,38 +24,6 @@
   } else {
     v82_fix108_setupBack();
   }
-  (function() {
-    var EXPECTED = CACHE_BUST;
-    // 第 1 层:URL cbust 缺失 → 跳一次
-    if (!location.search.includes('cbust=')) {
-      var url = location.href.split('?')[0] + '?cbust=' + Date.now() + '#' + location.hash;
-      location.replace(url);
-      return;
-    }
-    // 第 2 层(新增):fetch server 端 HTML,与客户端比对
-    fetch(location.href.split('?')[0], { cache: 'no-store' })
-      .then(function(r) { return r.text(); })
-      .then(function(html) {
-        var m = html.match(/EXPECTED\s*=\s*'([^']+)'/);
-        var serverBuild = m ? m[1] : null;
-        if (serverBuild && serverBuild !== EXPECTED) {
-          // 服务器 HTML 是新版,客户端是旧版 → 强制跳新 URL(URL 唯一绕过磁盘 cache)
-          location.replace(location.href.split('?')[0] + '?cbust=fresh-' + Date.now());
-        }
-      })
-      .catch(function() { /* fetch 失败(file:// 之类)跳过,继续用现有 HTML */ });
-    // 第 3 层:localStorage 版本比对,首次之后跨版本 reload
-    try {
-      var stored = localStorage.getItem('html_build');
-      if (stored !== EXPECTED) {
-        localStorage.setItem('html_build', EXPECTED);
-        if (stored !== null) {
-          // 不是首次,说明版本号变了 → 跳一次带 cache-bust 的 URL
-          location.replace(location.href.split('?')[0] + '?cbust=' + Date.now());
-        }
-      }
-    } catch(e) {}
-  })();
 </script>
 <title>GB 2762-2025 食品中污染物限量查询 · jianyu</title>
 <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231a365d'/><text x='32' y='40' font-family='Arial,sans-serif' font-size='18' font-weight='600' fill='white' text-anchor='middle'>污染物</text></svg>">

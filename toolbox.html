@@ -3,360 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>工具箱 · jianyu 食品安全</title>
-<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f8a4c'/><text x='32' y='44' font-family='Arial,sans-serif' font-size='26' font-weight='600' fill='white' text-anchor='middle'>食</text></svg>">
-<meta name="theme-color" content="#1f8a4c">
+<title>工具箱 · 食安智查</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23146CF4'/><path d='M32 14l15 27H17z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/><path d='M32 25v8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/><circle cx='32' cy='38' r='2.4' fill='%23fff'/></svg>">
 <style>
-:root {
-  --c-bg: #f3f6f4;
-  --c-surface: #ffffff;
-  --c-border: #e3ebe5;
-  --c-border-strong: #d3ddd5;
-  --c-text-1: #1a2e25;
-  --c-text-2: #5a6e64;
-  --c-text-3: #9aa9a1;
-  --c-primary: #1f8a4c;
-  --c-primary-2: #2aa55d;
-  --c-primary-soft: #e6f4ec;
-  --c-warn: #f57f17;
-  --c-warn-soft: #fff8e1;
-  --c-disabled: #b5bfba;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --shadow-soft: 0 1px 3px rgba(20, 40, 30, 0.05), 0 0 1px rgba(20, 40, 30, 0.06);
-  --shadow-hover: 0 4px 14px rgba(31, 138, 76, 0.12), 0 0 1px rgba(20, 40, 30, 0.08);
+:root{
+  --bg:#FFFFFF; --bg-soft:#F8FBFF; --surface:#FFFFFF; --surface-2:#F6FAFF; --surface-3:#EFF4FC;
+  --line:#E8EFF7; --line-2:#D6E2F0;
+  --ink:#0B2044; --ink-2:#4C6180; --ink-3:#7D90AB;
+  --brand:#146CF4; --brand-soft:#EBF4FF; --brand-line:#C8E0FF;
+  --mint:#009B83; --mint-soft:#E2F9F2;
+  --sh-1:0 2px 10px rgba(15,38,74,.04),0 1px 2px rgba(15,38,74,.03);
+  --sh-2:0 14px 32px rgba(20,108,244,.11),0 2px 8px rgba(15,38,74,.04);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--c-bg); }
-body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; color: var(--c-text-1); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-
-.layout { display: flex; min-height: 100vh; }
-
-/* ====== 左侧栏 ====== */
-aside.sidebar {
-  width: 220px;
-  flex-shrink: 0;
-  background: var(--c-surface);
-  border-right: 1px solid var(--c-border);
-  padding: 22px 16px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:radial-gradient(ellipse 60% 45% at 85% 0%,rgba(197,234,255,.42),transparent 65%),radial-gradient(ellipse 50% 40% at 15% 0%,rgba(236,229,255,.38),transparent 60%),#FFFFFF;
+  color:var(--ink);font-size:14px;line-height:1.58;-webkit-font-smoothing:antialiased;min-height:100vh;
 }
-.brand { display: flex; align-items: center; gap: 10px; padding: 4px 0 18px; border-bottom: 1px solid var(--c-border); margin-bottom: 18px; }
-.brand-logo { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--c-primary-2), var(--c-primary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 18px; box-shadow: var(--shadow-soft); flex-shrink: 0; }
-.brand-title { font-size: 17px; font-weight: 600; color: var(--c-text-1); line-height: 1.2; }
-.brand-subtitle { font-size: 11px; color: var(--c-text-3); margin-top: 2px; }
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 16px}}
 
-.back-link {
-  display: flex; align-items: center; gap: 6px;
-  padding: 8px 12px; margin-bottom: 16px;
-  font-size: 12px; color: var(--c-text-2);
-  background: var(--c-bg); border-radius: var(--r-sm);
-  border: 1px solid var(--c-border);
-  transition: all 0.15s;
+.topbar{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 rgba(21,47,86,.07)}
+.topbar-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo-ring{width:36px;height:36px;border-radius:12px;overflow:hidden;border:1.5px solid #fff;box-shadow:0 4px 12px rgba(20,108,244,.20);background:#EBF4FF;transition:transform .22s}
+.brand:hover .logo-ring{transform:scale(1.07) rotate(-4deg)}
+.brand .logo-ring img{width:100%;height:100%;object-fit:cover;display:block}
+.brand b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.brand b span{color:var(--brand)}
+.brand em{font-style:normal;font-size:13px;color:var(--ink-3);margin-left:2px}
+.back-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 15px;border-radius:11px;border:1px solid var(--line-2);background:#fff;
+  font-size:13px;font-weight:600;color:var(--ink-2);transition:.16s;
 }
-.back-link:hover { background: var(--c-primary-soft); border-color: var(--c-primary-2); color: var(--c-primary); }
+.back-btn:hover{border-color:var(--brand-line);background:var(--brand-soft);color:var(--brand)}
 
-.cat-title { font-size: 11px; color: var(--c-text-3); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 4px 8px; font-weight: 600; }
+.main{padding:34px 0 64px}
+.head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.head-art{width:68px;height:68px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-1);padding:6px;flex:none;animation:bob 3.8s ease-in-out infinite}
+.head-art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.head h1{font-size:28px;font-weight:800;letter-spacing:-.035em}
+.head p{font-size:14px;color:var(--ink-2);margin-top:4px}
 
-.nav { display: flex; flex-direction: column; gap: 2px; }
-.nav-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px;
-  border-radius: var(--r-sm);
-  font-size: 13px;
-  color: var(--c-text-2);
-  cursor: pointer;
-  transition: all 0.15s;
-  border: 1px solid transparent;
-  user-select: none;
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.pill-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pill-tabs button{
+  border:1px solid transparent;background:transparent;padding:7px 15px;border-radius:99px;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;
+  display:inline-flex;align-items:center;gap:5px;
 }
-.nav-item:hover { background: var(--c-bg); color: var(--c-text-1); }
-.nav-item.active { background: var(--c-primary-soft); color: var(--c-primary); border-color: var(--c-primary); font-weight: 500; }
-.nav-item .icon { font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; }
-.nav-item .count { margin-left: auto; background: var(--c-bg); color: var(--c-text-2); font-size: 11px; padding: 1px 7px; border-radius: 10px; font-weight: 500; }
-.nav-item.active .count { background: var(--c-primary); color: white; }
+.pill-tabs button:hover{color:var(--brand);background:var(--surface-2)}
+.pill-tabs button.on{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-line)}
+.pill-tabs button span{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
 
-/* ====== 主区 ====== */
-main.content {
-  flex: 1; padding: 28px 32px 60px;
-  min-width: 0;
+.search{
+  margin-left:auto;min-width:220px;flex:0 1 280px;
+  border:1.5px solid var(--line-2);border-radius:99px;padding:8px 15px;
+  font-size:13px;background:var(--surface-2);color:var(--ink);outline:none;transition:.16s;
 }
+.search:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 4px rgba(20,108,244,.10)}
+@media(max-width:640px){.search{margin-left:0;flex:1 1 100%}}
 
-.page-header { margin-bottom: 22px; }
-.page-header h1 { font-size: 22px; font-weight: 600; color: var(--c-text-1); }
-.page-header .desc { font-size: 13px; color: var(--c-text-2); margin-top: 6px; }
-.page-header .stats { display: inline-flex; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--c-text-3); }
-.page-header .stats strong { color: var(--c-primary); font-weight: 600; }
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-
-.card {
-  background: var(--c-surface);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  padding: 18px 20px;
-  transition: all 0.15s;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  position: relative;
-  overflow: hidden;
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:20px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:12px;
+  transition:transform .22s cubic-bezier(.22,.83,.25,1.25),box-shadow .22s,border-color .2s;
+  animation:enter .36s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.035s * var(--i,0));
 }
-.card:hover:not(.disabled) { box-shadow: var(--shadow-hover); border-color: var(--c-primary-2); transform: translateY(-1px); }
-
-.card-icon {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  background: var(--c-primary-soft);
-  color: var(--c-primary);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
+.card:hover:not(.disabled){transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--glow,var(--brand-line))}
+.card-top{display:flex;align-items:center;gap:13px}
+.c-ico{
+  width:50px;height:50px;border-radius:14px;background:var(--tint,#EBF4FF);
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;
+  transition:transform .25s cubic-bezier(.22,.83,.25,1.25);
 }
-.card-icon.other { background: #fdf2e9; color: #e65100; }
-.card-icon.ai { background: #f3e8f9; color: #8e44ad; }
-.card-icon.calc { background: #e3f2fd; color: #1565c0; }
-
-.card-title { font-size: 15px; font-weight: 600; color: var(--c-text-1); line-height: 1.35; display: flex; align-items: center; gap: 6px; }
-.card-title .new-tag { background: #ff5252; color: white; font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600; letter-spacing: 0.3px; }
-.card-desc { font-size: 12px; color: var(--c-text-2); line-height: 1.55; flex: 1; }
-
-.card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; margin-top: auto; }
-.tag {
-  display: inline-block;
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 12px;
-  background: var(--c-bg);
-  color: var(--c-text-2);
-  font-weight: 500;
-}
-.tag.t-standard { background: var(--c-primary-soft); color: var(--c-primary); }
-.tag.t-inspect { background: #fff3e0; color: #e65100; }
-.tag.t-ai { background: #f3e8f9; color: #8e44ad; }
-.tag.t-calc { background: #e3f2fd; color: #1565c0; }
-.tag.t-sop { background: var(--c-warn-soft); color: var(--c-warn); }
-
-.open-btn {
-  font-size: 12px; font-weight: 500;
-  padding: 5px 14px;
-  border-radius: 14px;
-  background: var(--c-text-1);
-  color: white;
-  display: inline-flex; align-items: center; gap: 4px;
-  transition: all 0.15s;
-}
-.card:hover:not(.disabled) .open-btn { background: var(--c-primary); }
-
-.card.disabled { opacity: 0.55; cursor: not-allowed; }
-.card.disabled .open-btn { background: var(--c-text-3); }
-.card.disabled .tag { background: var(--c-bg); color: var(--c-text-3); }
-
-.empty { text-align: center; color: var(--c-text-3); padding: 40px 0; font-size: 13px; }
-
-@media (max-width: 900px) {
-  .layout { flex-direction: column; }
-  aside.sidebar { width: 100%; height: auto; position: static; padding: 14px 16px; }
-  .nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
-  .nav-item .count { display: none; }
-  main.content { padding: 18px 16px 40px; }
-  .grid { grid-template-columns: 1fr; }
-}
+.card:hover:not(.disabled) .c-ico{transform:scale(1.08) rotate(-5deg)}
+.c-title{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
+.c-desc{font-size:13px;color:var(--ink-2);line-height:1.62;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+.tag{font-size:11.5px;font-weight:650;padding:2px 10px;border-radius:99px;background:var(--surface-3);color:var(--ink-2)}
+.tag.std{background:var(--brand-soft);color:var(--brand)}
+.tag.ins{background:var(--mint-soft);color:var(--mint)}
+.go{font-size:13px;font-weight:650;color:var(--ink-3);transition:transform .18s,color .18s}
+.card:hover:not(.disabled) .go{color:var(--tone,var(--brand));transform:translate(2px,-2px)}
+.card.disabled{opacity:.52;cursor:not-allowed}
 </style>
 </head>
 <body>
 
-<div class="layout">
-  <!-- 左侧栏 -->
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-logo">食</div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./index.html">
+      <div class="logo-ring"><img src="./img/prov/guochou.jpg" alt="食安智查"></div>
+      <b>食安<span>智查</span></b><em>· 工具箱</em>
+    </a>
+    <a class="back-btn" href="./index.html">← 返回工作台</a>
+  </div>
+</header>
+
+<main class="main">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-art"><img src="./img/kpi/cats.jpg" alt=""></div>
       <div>
-        <div class="brand-title">工具箱</div>
-        <div class="brand-subtitle">食品安全工具包</div>
+        <h1>食品安全合规工具箱</h1>
+        <p>国家标准限量、添加剂反查、原料目录、抽检风险与常用计算公式一站式集合</p>
       </div>
     </div>
-    <a class="back-link" href="./">← 返回主页</a>
 
-    <div class="cat-title">分类导航</div>
-    <nav class="nav" id="nav">
-      <div class="nav-item active" data-cat="all"><span class="icon">📦</span>全部工具 <span class="count">6</span></div>
-      <div class="nav-item" data-cat="standard"><span class="icon">📋</span>食品合规与标准 <span class="count">5</span></div>
-      <div class="nav-item" data-cat="inspect"><span class="icon">🔍</span>抽检与追溯 <span class="count">1</span></div>
-      <div class="nav-item" data-cat="soon"><span class="icon">🚧</span>即将上线 <span class="count">1</span></div>
-    </nav>
-  </aside>
-
-  <!-- 主区 -->
-  <main class="content">
-    <div class="page-header">
-      <h1 id="pageTitle">📦 全部工具</h1>
-      <div class="desc" id="pageDesc">jianyu 食品安全工具箱 · 一站式国家标准 / 抽检 / AI 辅助工具集合</div>
-      <div class="stats">
-        <span>共 <strong>7</strong> 个工具</span>
-        <span>·</span>
-        <span>持续更新中</span>
+    <div class="controls">
+      <div class="pill-tabs" id="catSeg">
+        <button class="on" data-cat="all">全部 <span id="cntAll">8</span></button>
+        <button data-cat="standard">合规与标准 <span id="cntStd">6</span></button>
+        <button data-cat="inspect">抽检与预警 <span id="cntIns">2</span></button>
+        <button data-cat="soon">即将上线 <span id="cntSoon">1</span></button>
       </div>
+      <input class="search" id="kw" type="text" placeholder="搜索工具名称或功能…" autocomplete="off">
     </div>
 
     <div class="grid" id="grid">
-
-      <!-- 卡 1: GB 2762-2025 -->
-      <a class="card" data-cats="standard" href="./gb2762.html">
-        <div class="card-icon">🧪</div>
-        <div class="card-title">GB 2762-2025 食品中污染物限量查询 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">12 种污染物（铅/镉/汞/砷/锡/镍/铬/亚硝酸盐/硝酸盐/苯并芘/N-二甲基亚硝胺/多氯联苯/3-MCPD）限量指标查询，支持关键词搜索与 Excel 导出。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:0;--tint:#E7F2FF;--tone:#146CF4;--glow:#83BEFF" data-cats="standard" href="./gb2762.html">
+        <div class="card-top"><div class="c-ico">🧪</div><div class="c-title">GB 2762-2025 污染物限量</div></div>
+        <div class="c-desc">12 种污染物（铅、镉、汞、砷、锡、镍、铬、亚硝酸盐、苯并芘等）限量指标速查与 Excel 导出。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 2: GB 2760-2024 -->
-      <a class="card" data-cats="standard" href="./gb2760.html">
-        <div class="card-icon other">🧂</div>
-        <div class="card-title">GB 2760-2024 食品添加剂使用标准查询 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">231 种食品添加剂 × 1148 条使用规定 × 218 食品类别。支持按添加剂 / 按食品 / 按功能 三向反查，含别名、CNS/INS 编号、最大使用量、备注、表 A.2 例外食品清单。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:1;--tint:#FFF1DF;--tone:#E77217;--glow:#FFC575" data-cats="standard" href="./gb2760.html">
+        <div class="card-top"><div class="c-ico">🧂</div><div class="c-title">GB 2760-2024 食品添加剂</div></div>
+        <div class="c-desc">231 种添加剂 × 1,148 条使用规定 × 218 食品类别，支持添加剂 / 食品 / 功能三向反查。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 3: 抽检风险查询 -->
-      <a class="card" data-cats="inspect" href="./index.html">
-        <div class="card-icon calc">🔍</div>
-        <div class="card-title">食品抽检风险查询（jianyu 主平台）</div>
-        <div class="card-desc">国抽 + 30 个省级来源 9807 条不合格记录（仅 2026 年度），按食品名 + 生产单位 + 来源（国抽/各省）+ 类别多维查询。</div>
-        <div class="card-foot">
-          <span class="tag t-inspect">抽检与追溯</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:2;--tint:#E2F9F2;--tone:#009B83;--glow:#55D8CA" data-cats="inspect" href="./index.html#query">
+        <div class="card-top"><div class="c-ico">🔍</div><div class="c-title">全国抽检不合格查询</div></div>
+        <div class="c-desc">国抽 + 30 个省级局 2026 年度 9,807 条官方记录，即时搜索、胶囊筛选与必检风险洞察。</div>
+        <div class="card-foot"><span class="tag ins">抽检与预警</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 3b: 供应商抽检核对 -->
-      <a class="card" data-cats="inspect" href="./supplier.html">
-        <div class="card-icon calc">🧾</div>
-        <div class="card-title">供应商抽检核对与预警 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">导入供应商名单（4 列模板）→ 自动比对平台不合格记录 → 按 L1 直接关联物料 / L2 同类品种 / L3 同供应商其他品类分级提示；并按原料聚合不合格项目 TOP-N，生成检测报告重点核对清单。名单只存本机浏览器。</div>
-        <div class="card-foot">
-          <span class="tag t-inspect">抽检与追溯</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:3;--tint:#F0EAFF;--tone:#7C3AED;--glow:#C6A2FF" data-cats="inspect" href="./index.html#sup">
+        <div class="card-top"><div class="c-ico">🧾</div><div class="c-title">供应商抽检核查与预警</div></div>
+        <div class="c-desc">粘贴或导入供应商名单，自动比对 2026 全国不合格记录，分级提示并生成送检建议。</div>
+        <div class="card-foot"><span class="tag ins">抽检与预警</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 3.5: 索证索票工具 -->
-      <a class="card" data-cats="standard" href="./suozhengsuopiao.html">
-        <div class="card-icon">📋</div>
-        <div class="card-title">索证索票工具 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">按「产品类别 × 采购途径」速查各类产品需索取的证照 / 票据 / 检验报告，含食品类、食品接触类、塑化剂限值、非转基因 4 大类，共 27 个项目 / 126 条细则，合并单元格按原表还原。支持关键词搜索 + Excel 导出 + 一键复制。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:4;--tint:#E2F9F2;--tone:#009B83;--glow:#55D8CA" data-cats="standard" href="./yaoshitongyuan.html">
+        <div class="card-top"><div class="c-ico">🌿</div><div class="c-title">药食同源及食品原料</div></div>
+        <div class="c-desc">31 张目录表共 2,790 条（含 GB/T 12729.1-2026 香辛料 88 种），641 条官方链接已核验。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 3.6: 合规查询工具 -->
-      <a class="card" data-cats="standard" href="./食品合规查询工具.html">
-        <div class="card-icon">🔍</div>
-        <div class="card-title">食品合规禁用词查询 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">输入禁用词 / 表述即判断是否违规，并调出对应法规条款与原文。覆盖食品标签禁用词 75 条 + 餐饮宣传违禁词 36 条，支持模糊查询。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:5;--tint:#F0EAFF;--tone:#7C3AED;--glow:#C6A2FF" data-cats="standard" href="./suozhengsuopiao.html">
+        <div class="card-top"><div class="c-ico">📋</div><div class="c-title">索证索票速查工具</div></div>
+        <div class="c-desc">按「产品类别 × 采购途径」速查需索取的证照、票据与检验报告，覆盖 126 条细则。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 4: 药食同源原料查询 -->
-      <a class="card" data-cats="standard" href="./yaoshitongyuan.html">
-        <div class="card-icon">🌿</div>
-        <div class="card-title">药食同源及食品原料查询 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">药食同源目录 / 新食品原料 / 地方标准 / 终止审查等 31 张表共 2790 条，香辛料表已更新为 GB/T 12729.1-2026（88 种）。支持分类标签、地区、可用性多维筛选与全文检索，641 条官方链接已逐条打开验证（可达 641 / 失效 0），每条可回溯原表行；全库已回原表逐字核验。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:6;--tint:#FFE8EF;--tone:#DE3462;--glow:#FF96B6" data-cats="standard" href="./食品合规查询工具.html">
+        <div class="card-top"><div class="c-ico">🚫</div><div class="c-title">食品合规禁用词查询</div></div>
+        <div class="c-desc">输入表述即时判断是否违规并调出对应法规条款，覆盖食品标签禁用词与餐饮宣传违禁词。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 5: 计算公式速查与计算 -->
-      <a class="card" data-cats="standard" href="./gongshi.html">
-        <div class="card-icon other">🧮</div>
-        <div class="card-title">食品人常用计算公式速查与计算 <span class="new-tag">NEW</span></div>
-        <div class="card-desc">54 个实用公式分 9 大模块卡片（营养标签 / 保质期 / 消毒剂配置 / 添加剂核算 / 物料衡算 / 热加工 / 检验检测 / 合格率 / 冷链），点模块看公式、点公式打开计算器填数即出结果；内置 GB 28050-2025 表1「0」界限值与修约间隔 42 项、NRV 参考值 32 项（下拉自动带出）与参数符号解释。</div>
-        <div class="card-foot">
-          <span class="tag t-standard">食品合规与标准</span>
-          <span class="open-btn">打开 →</span>
-        </div>
+      <a class="card" style="--i:7;--tint:#E7F2FF;--tone:#146CF4;--glow:#83BEFF" data-cats="standard" href="./gongshi.html">
+        <div class="card-top"><div class="c-ico">🧮</div><div class="c-title">食品人常用计算公式</div></div>
+        <div class="c-desc">54 个实用公式分 9 大模块，点开即算；内置 GB 28050-2025 界限值与 NRV 参考值。</div>
+        <div class="card-foot"><span class="tag std">合规与标准</span><span class="go">打开 ↗</span></div>
       </a>
 
-      <!-- 卡 6: 即将上线 -->
-      <div class="card disabled" data-cats="soon">
-        <div class="card-icon ai">🤖</div>
-        <div class="card-title">GB 2763-2026 农药残留限量查询</div>
-        <div class="card-desc">根据 GB 2763-2026 食品中农药最大残留限量标准整理，支持按食品类别 / 农药名称反查。即将上线。</div>
-        <div class="card-foot">
-          <span class="tag">即将上线</span>
-          <span class="open-btn">敬请期待</span>
-        </div>
+      <div class="card disabled" style="--i:8;--tint:#F0EAFF" data-cats="soon">
+        <div class="card-top"><div class="c-ico">🌾</div><div class="c-title">GB 2763-2026 农药残留限量</div></div>
+        <div class="c-desc">根据 GB 2763-2026 整理，支持按食品类别与农药名称双向反查。即将上线。</div>
+        <div class="card-foot"><span class="tag">即将上线</span><span class="go">敬请期待</span></div>
       </div>
-
     </div>
-  </main>
-</div>
+  </div>
+</main>
 
 <script>
-const CATS = {
-  'all':       { title: '📦 全部工具',          desc: 'jianyu 食品安全工具箱 · 一站式国家标准 / 抽检 / AI 辅助工具集合' },
-  'standard':  { title: '📋 食品合规与标准',     desc: 'GB 国家标准限量与添加剂使用查询 · 用于合规审核与日常检索' },
-  'inspect':   { title: '🔍 抽检与追溯',        desc: '历史抽检不合格记录查询 · 按食品名 / 类别快速定位风险' },
-  'soon':      { title: '🚧 即将上线',          desc: '更多工具陆续开发中 · 欢迎提需求' },
-};
-
-// 计数与总数由卡片自动统计，避免手写数字与实际工具数不一致
-(function(){
-  const cards = Array.from(document.querySelectorAll('.card'));
-  const byCat = {};
-  cards.forEach(c => {
-    const cats = (c.dataset.cats || '').split(' ').filter(Boolean);
-    cats.forEach(k => { byCat[k] = (byCat[k] || 0) + 1; });
-  });
+let curCat = 'all';
+const cards = [...document.querySelectorAll('.card')];
+function syncCounts() {
   const enabled = cards.filter(c => !c.classList.contains('disabled')).length;
-  document.querySelectorAll('.nav-item[data-cat]').forEach(item => {
-    const k = item.dataset.cat;
-    const el = item.querySelector('.count');
-    if (!el) return;
-    // 「全部工具」只计已上线（不含即将上线），与其余分类保持同一口径
-    if (k === 'all') el.textContent = enabled;
-    else el.textContent = byCat[k] || 0;
+  document.getElementById('cntAll').textContent = enabled;
+  document.getElementById('cntStd').textContent = cards.filter(c => c.dataset.cats === 'standard').length;
+  document.getElementById('cntIns').textContent = cards.filter(c => c.dataset.cats === 'inspect').length;
+  document.getElementById('cntSoon').textContent = cards.filter(c => c.dataset.cats === 'soon').length;
+}
+function filter() {
+  const kw = (document.getElementById('kw').value || '').trim().toLowerCase();
+  let idx = 0;
+  cards.forEach(c => {
+    const ok = (curCat === 'all' || c.dataset.cats === curCat) && (!kw || c.textContent.toLowerCase().includes(kw));
+    c.style.display = ok ? '' : 'none';
+    if (ok) { c.style.setProperty('--i', idx++); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
   });
-  const totalEl = document.querySelector('.stats strong');
-  if (totalEl) totalEl.textContent = enabled;
-})();
-
-document.querySelectorAll('.nav-item').forEach(item => {
-  item.addEventListener('click', () => {
-    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-    item.classList.add('active');
-    const cat = item.dataset.cat;
-    const info = CATS[cat] || CATS.all;
-    document.getElementById('pageTitle').textContent = info.title;
-    document.getElementById('pageDesc').textContent = info.desc;
-    // 过滤卡片
-    document.querySelectorAll('.card').forEach(card => {
-      const cats = (card.dataset.cats || '').split(' ');
-      if (cat === 'all' || cats.includes(cat)) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  });
-});
+}
+syncCounts();
+document.querySelectorAll('#catSeg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#catSeg button').forEach(x => x.classList.toggle('on', x === b));
+  curCat = b.dataset.cat; filter();
+}));
+document.getElementById('kw').addEventListener('input', filter);
 </script>
 </body>
 </html>

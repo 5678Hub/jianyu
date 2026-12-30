@@ -27,10 +27,15 @@ data/gb2762/_meta/未匹配*.txt
 data/gb2762/_meta/模糊未匹配*.txt
 data/gb2762/GB_2762-2025.pdf
 
-# 本地备份，不入库
+# 本地备份与调试产物，不入库
 *_backup.html
+*-backup.html
 *.bak*
 _test_*.html
+_screenshot_*.png
+data/gb2762/_*pre_v*
+data/gb2762/_meta/_*pre_v*
+data/gb2762/_meta/_v*_pre_*
 
 # GB2760 工具本地源码工作区（构建产物 gb2760.html 已入库，源码目录不入库）
 gb2760_docs/

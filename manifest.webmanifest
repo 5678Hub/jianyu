@@ -1,14 +1,14 @@
 {
-  "name": "jianyu · 食品抽检风险查询",
-  "short_name": "jianyu",
-  "description": "食品安全抽检不合格风险查询工作台",
+  "name": "食安智查 · 全国抽检不合格与供应商风险平台",
+  "short_name": "食安智查",
+  "description": "2026 全国食品抽检不合格风险查询、品类评估与供应商预警工作台",
   "lang": "zh-CN",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1a365d",
-  "theme_color": "#1a365d",
+  "background_color": "#F4F5F7",
+  "theme_color": "#101828",
   "icons": [
     {
       "src": "icon.svg",
