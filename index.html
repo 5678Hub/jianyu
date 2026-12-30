@@ -309,13 +309,18 @@ details.adv>summary::-webkit-details-marker{display:none}
 @media(max-width:1100px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:860px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
-.catcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px 12px;cursor:pointer;box-shadow:var(--sh-1);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;gap:5px}
-.catcard:hover{transform:translateY(-2px);border-color:var(--brand-line);box-shadow:var(--sh-2)}
-.catcard .cn{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.3}
-.catcard .cn i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1D2939,#344054);color:#fff;font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
-.catcard .cc{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.2}
-.catcard .cc small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:3px}
-.catcard .ct{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 12px;cursor:pointer;box-shadow:var(--sh-1);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column;overflow:hidden}
+.catcard:hover{transform:translateY(-3px);border-color:var(--brand-line);box-shadow:var(--sh-2)}
+.catcard .cimg{height:96px;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .25s}
+.catcard .cimg span{font-size:44px;line-height:1;filter:drop-shadow(0 6px 8px rgba(16,24,40,.12))}
+.catcard .cimg::after{content:"";position:absolute;right:-18px;bottom:-22px;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.45)}
+.catcard:hover .cimg span{transform:scale(1.08)}
+.catcard .cimg span{transition:transform .25s}
+.catcard .cname{font-size:14px;font-weight:700;margin:9px 4px 0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catcard .cmeta{font-size:11.5px;color:var(--ink-2);margin:3px 4px 0;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catcard .cmeta b{color:var(--ink);font-weight:700}
+.catcard .cbar{height:4px;border-radius:2px;background:var(--surface-3);margin:7px 4px 0;overflow:hidden}
+.catcard .cbar i{display:block;height:100%;background:var(--brand);border-radius:2px;opacity:.75}
 .entry-card{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r);border:1px solid var(--red-line);background:var(--red-soft);flex-wrap:wrap;cursor:pointer;transition:.15s}
 .entry-card:hover{box-shadow:var(--sh-2)}
 .entry-card.ok{border-color:var(--green-line);background:var(--green-soft)}
@@ -447,8 +452,8 @@ details.adv>summary::-webkit-details-marker{display:none}
       </div>
       <div class="sec-head"><h2>按来源进入</h2><span class="sub">国抽 + 30 个省级来源，按记录数排序</span></div>
       <div class="prov-grid" id="queryProvGrid"></div>
-      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">38 个大类</span></div>
-      <div class="chips" id="queryBigChips"></div>
+      <div class="sec-head"><h2>按食品大类进入</h2><span class="sub">38 个大类，按不合格批次数排序</span></div>
+      <div class="cat-grid" id="queryBigGrid"></div>
     </div>
 
     <div id="queryDetail" hidden>
@@ -905,8 +910,8 @@ function renderQueryHome() {
   };
   document.getElementById('queryProvGrid').innerHTML = (nat ? card(nat) : '') + others.map(card).join('');
   document.querySelectorAll('#queryProvGrid .pcard').forEach(el => el.addEventListener('click', () => openQueryWith({ source: el.dataset.src })));
-  document.getElementById('queryBigChips').innerHTML = countBy(S.recs, r => [r.big_category]).map(([k, v]) => `<span class="chip" data-big="${esc(k)}">${esc(k)}<span style="opacity:.6;margin-left:4px;font-size:11px">${v}</span></span>`).join('');
-  document.querySelectorAll('#queryBigChips .chip').forEach(el => el.addEventListener('click', () => openQueryWith({ big: el.dataset.big })));
+  document.getElementById('queryBigGrid').innerHTML = catStats().map(catCardHtml).join('');
+  bindCatCards(document.getElementById('queryBigGrid'), big => openQueryWith({ big }));
 }
 function showQueryHome() { document.getElementById('queryHome').hidden = false; document.getElementById('queryDetail').hidden = true; }
 function showQueryDetail() { document.getElementById('queryHome').hidden = true; document.getElementById('queryDetail').hidden = false; }
@@ -1057,25 +1062,46 @@ function initRisk() {
   renderRiskHome();
   document.getElementById('rKw').addEventListener('keydown', e => { if (e.key === 'Enter') riskSearch(); });
 }
-function renderRiskHome() {
-  const R = S.recs;
-  const cats = countBy(R, r => [r.big_category]);
-  const catTop = new Map();
-  R.forEach(r => {
+const CAT_EMOJI = { '餐饮食品': '🍜', '蔬菜': '🥬', '水果类': '🍎', '糕点': '🍰', '饮料': '🥤', '调味品': '🧂', '酒类': '🍶', '肉制品': '🍖', '水产品': '🐟', '蔬菜制品': '🥒', '炒货食品及坚果制品': '🥜', '粮食加工品': '🌾', '水果制品': '🍇', '茶叶及相关制品': '🍵', '方便食品': '🍲', '淀粉及淀粉制品': '🍥', '食用油、油脂及其制品': '🛢️', '豆制品': '🥣', '特殊膳食食品': '🍼', '食糖': '🍬', '水产制品': '🦐', '畜禽肉及副产品': '🍗', '速冻食品': '🥟', '薯类和膨化食品': '🍟', '鲜蛋': '🥚', '蜂产品': '🍯', '糖果制品': '🍭', '乳制品': '🥛', '饼干': '🍪', '保健食品': '💊', '冷冻饮品': '🍦', '罐头': '🥫', '豆类': '🌱', '食品添加剂': '🧪', '生干坚果与籽类食品': '🌰', '蛋制品': '🍳', '可可及焙烤咖啡产品': '☕', '特殊医学用途配方食品': '🏥' };
+const CAT_GRAD = [['#FFF4E5', '#FFE0BE'], ['#E9F7EE', '#CDEEDB'], ['#FFF0F0', '#FFD8D8'], ['#EEF3FF', '#D6E3FF'], ['#FFF9E2', '#FFE8A6'], ['#F3F0FF', '#DDD3FF'], ['#E7F7FB', '#C9ECF7'], ['#FDF1F7', '#F9D3E6'], ['#F0F7E9', '#DAEDC7'], ['#FFF1EC', '#FFD9C9']];
+let CAT_STATS = null;
+function catStats() {
+  if (CAT_STATS) return CAT_STATS;
+  const cats = countBy(S.recs, r => [r.big_category]);
+  const topMap = new Map();
+  S.recs.forEach(r => {
     const c = r.big_category; if (!c) return;
-    let m = catTop.get(c); if (!m) { m = new Map(); catTop.set(c, m); }
+    let m = topMap.get(c); if (!m) { m = new Map(); topMap.set(c, m); }
     (r.failed_items || []).forEach(it => {
       const k = it.item_norm || normItem(it.item); if (!k) return;
       m.set(k, (m.get(k) || 0) + 1);
     });
   });
-  document.getElementById('riskCats').innerHTML = cats.map(([c, n]) => {
-    const m = catTop.get(c);
-    let top = '—';
-    if (m) { const e = [...m.entries()].sort((a, b) => b[1] - a[1])[0]; top = e[0] + ' ' + nf(e[1]) + ' 批'; }
-    return `<div class="catcard" data-big="${esc(c)}"><div class="cn"><i>${esc(c.slice(0, 1))}</i>${esc(c)}</div><div class="cc">${nf(n)}<small>条</small></div><div class="ct">最多：${esc(top)}</div></div>`;
-  }).join('');
-  document.querySelectorAll('#riskCats .catcard').forEach(el => el.addEventListener('click', () => riskOpen({ big: el.dataset.big })));
+  const max = cats.length ? cats[0][1] : 1;
+  CAT_STATS = cats.map(([c, n], i) => {
+    const m = topMap.get(c);
+    const e = m ? [...m.entries()].sort((a, b) => b[1] - a[1])[0] : null;
+    return { c, n, top: e ? e[0] : '—', topN: e ? e[1] : 0, i, pct: Math.round(n / max * 100) };
+  });
+  return CAT_STATS;
+}
+function catCardHtml(o) {
+  const g = CAT_GRAD[o.i % CAT_GRAD.length];
+  const em = CAT_EMOJI[o.c] || '🍽️';
+  return `<div class="catcard" data-big="${esc(o.c)}" title="${esc(o.c)}：${nf(o.n)} 条不合格 · 最多项目 ${esc(o.top)}（${nf(o.topN)} 批）">
+    <div class="cimg" style="background:linear-gradient(135deg,${g[0]},${g[1]})"><span>${em}</span></div>
+    <div class="cname">${esc(o.c)}</div>
+    <div class="cmeta"><b>${nf(o.n)}</b> 条 · 最多 ${esc(o.top)}</div>
+    <div class="cbar"><i style="width:${Math.max(6, o.pct)}%"></i></div>
+  </div>`;
+}
+function bindCatCards(scope, fn) {
+  scope.querySelectorAll('.catcard').forEach(el => el.addEventListener('click', () => fn(el.dataset.big)));
+}
+function renderRiskHome() {
+  const R = S.recs;
+  document.getElementById('riskCats').innerHTML = catStats().map(catCardHtml).join('');
+  bindCatCards(document.getElementById('riskCats'), big => riskOpen({ big }));
   const cnt = quickMatCounts();
   document.getElementById('rMatChips').innerHTML = QUICK_MATS.map(m => `<span class="chip" data-m="${m}">${m}<span style="opacity:.6;margin-left:4px;font-size:11px">${cnt[m]}</span></span>`).join('');
   document.querySelectorAll('#rMatChips .chip').forEach(el => el.addEventListener('click', () => riskOpen({ kw: el.dataset.m })));
