@@ -549,11 +549,11 @@ details.adv>summary::-webkit-details-marker{display:none}
       <div class="card sec">
         <div class="card-head">
           <h2>供应商名单</h2>
-          <span class="sub">只存在本机浏览器（localStorage），不上传服务器</span>
+          <span class="sub">只填名称就能核对；填了「供应物料」预警分级和送检建议更准 · 只存在本机浏览器</span>
           <div class="right"><span class="muted" id="supCount"></span></div>
         </div>
         <div class="card-pad">
-          <textarea id="supText" rows="8" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,统一社会信用代码,供应物料,供应商类型,备注&#10;例：某某食品有限公司,91130XXXXXXXXXXXXXX,牛肉、辣椒,生产商,主力供应商&#10;某某调味品厂,,食醋、酱油,生产商,"></textarea>
+          <textarea id="supText" rows="8" placeholder="每行一家，可直接从 Excel 复制粘贴（Tab 分隔）或用逗号分隔：&#10;供应商名称,供应物料,备注&#10;例：某某食品有限公司,牛肉、辣椒,主力供应商&#10;某某调味品厂,食醋、酱油,"></textarea>
           <div class="preview" id="supPreview"></div>
           <div class="opt-row">
             <label class="opt"><input type="checkbox" id="optSampler" checked><div><b>同时比对「被抽样单位」</b><span>经销商 / 门店 / 网店 / 农户 —— 食用农产品公告常只写这一项</span></div></label>
@@ -566,7 +566,8 @@ details.adv>summary::-webkit-details-marker{display:none}
           </div>
           <details class="faq" style="margin-top:12px">
             <summary>匹配规则与预警分级说明</summary>
-            <p><b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
+            <p><b>字段：</b>只有「供应商名称」参与匹配；「供应物料」用于判断关联度（直接影响预警分级与送检建议）；统一社会信用代码、类型、备注不参与计算，可留空（老模板五列仍兼容，自动识别）。<br>
+            <b>匹配：</b>企业名归一化（去空格、全角转半角、统一括号、「有限责任公司 / 股份有限公司」归一、去标点）后比对。<b>完全一致</b>＝强命中；<b>包含匹配</b>（短的一方 ≥6 字）＝疑似命中，需人工确认。委托生产的多行企业名会拆开分别匹配。<br>
             <b>防误报：</b>供应商名与命中记录分属不同省份（按企业名中的省名与公告归属省判断）时自动剔除，列入「地区不符」清单。<br>
             <b>分级：</b>分值 = 物料关联度（直接关联 3 / 同类品种 2 / 其他品类 1）+ 项目严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天公告 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危。</p>
           </details>
@@ -1334,28 +1335,59 @@ function normName(s) {
   return t;
 }
 const ENT_HINT = /(公司|厂|店|合作社|中心|基地|农场|商行|经营部|门市|超市|批发|商贸|集团|医院|学校|协会|研究院|工作室|部$)/;
+const TYPE_SET = /^(生产商|生产厂家|生产企业|厂家|工厂|经销商|代理商|贸易商|批发商|门店|网店|商超|超市|餐饮|农户|合作社|加工厂|其他)$/;
+function headerMap(p) {
+  const map = {};
+  p.forEach((x, i) => {
+    if (/供应商名称|企业名称|单位名称|客户名称|^名称$/.test(x)) map.name = i;
+    else if (/信用代码/.test(x)) map.code = i;
+    else if (/物料|品类|产品/.test(x)) map.material = i;
+    else if (/类型|角色/.test(x)) map.type = i;
+    else if (/备注|说明/.test(x)) map.note = i;
+  });
+  return map.name != null ? map : null;
+}
 function isHeaderCells(p) {
+  if (headerMap(p)) return true;
   const first = p[0] || '';
-  if (!first) return false;
-  if (ENT_HINT.test(first)) return false;
-  if (/^(供应商名称|企业名称|单位名称|名称|供应商|客户名称|序号|编号)/.test(first)) return true;
-  if (p.some(x => /^(统一社会信用代码|信用代码|供应物料|供应商类型|备注|联系人|电话|地址)$/.test(x))) return true;
-  return false;
+  if (!first || ENT_HINT.test(first)) return false;
+  return p.some(x => /^(序号|编号|统一社会信用代码|供应物料|供应商类型|备注|联系人|电话|地址)$/.test(x));
+}
+function splitCells(line) {
+  // 支持逗号 / Tab / 全角逗号 / 竖线 分隔
+  return line.split(/[,\t，|｜]/).map(s => s.trim());
 }
 function parseListEx(text) {
   const out = [], seen = new Set();
-  let header = 0, dup = 0, junk = 0;
+  let header = 0, dup = 0, junk = 0, hmap = null;
   String(text || '').replace(/^\ufeff/, '').split(/\r?\n/).forEach(raw => {
     const line = raw.trim(); if (!line) return;
-    let p = line.split(/[,\t，]/).map(s => s.trim());
+    let p = splitCells(line);
     if (/^\d{1,4}$/.test(p[0]) && p.length > 1 && p[1]) p = p.slice(1);   // 去掉 Excel 序号列
-    if (isHeaderCells(p)) { header++; return; }
-    const name = (p[0] || '').replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').trim();
+    const hm = headerMap(p);
+    if (hm) { hmap = hm; header++; return; }
+    if (!hmap && isHeaderCells(p)) { header++; return; }
+    let rec;
+    if (hmap) {
+      rec = { name: p[hmap.name] || '', code: p[hmap.code] || '', material: p[hmap.material] || '', type: p[hmap.type] || '', note: p[hmap.note] || '' };
+    } else {
+      const name = p[0] || '';
+      const rest = p.slice(1).filter(Boolean);
+      let code = '', type = '';
+      const others = [];
+      rest.forEach(v => {
+        if (!code && /^[0-9A-Z]{15,20}$/i.test(v)) { code = v; return; }
+        if (!type && TYPE_SET.test(v)) { type = v; return; }
+        others.push(v);
+      });
+      rec = { name, code, material: others.shift() || '', type, note: others.join(' ') || '' };
+    }
+    const name = String(rec.name || '').replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').trim();
     if (!name || name.length < 2 || !/[\u4e00-\u9fa5A-Za-z]/.test(name)) { junk++; return; }
     const key = normName(name);
     if (seen.has(key)) { dup++; return; }
     seen.add(key);
-    out.push({ name, code: p[1] || '', material: p[2] || '', type: p[3] || '', note: p.slice(4).join(',') || '' });
+    out.push({ name, code: rec.code || '', material: rec.material || '', type: rec.type || '', note: rec.note || '' });
   });
   return { list: out, header, dup, junk };
 }
@@ -1607,10 +1639,10 @@ function exportSupResult() {
   csv(out, `供应商抽检核对结果_${new Date().toISOString().slice(0, 10)}.csv`);
 }
 function downloadTemplate() {
-  csv([['供应商名称', '统一社会信用代码', '供应物料', '供应商类型', '备注'],
-    ['示例食品有限公司', '91130XXXXXXXXXXXXXX', '牛肉、辣椒', '生产商', '一行一家；供应物料用顿号分隔'],
-    ['示例调味品厂', '', '食醋、酱油', '生产商', ''],
-    ['示例商贸有限公司', '', '食用油、淀粉', '经销商', '同时会比对被抽样单位']], '供应商名单模板.csv');
+  csv([['供应商名称', '供应物料', '备注'],
+    ['示例食品有限公司', '牛肉、辣椒', '一行一家；物料用顿号分隔，可不填'],
+    ['示例调味品厂', '食醋、酱油', ''],
+    ['示例商贸有限公司', '食用油、淀粉', '填了物料，预警分级和送检建议更准']], '供应商名单模板.csv');
 }
 function exportSupBackup() {
   const text = document.getElementById('supText').value;
@@ -1637,10 +1669,11 @@ function updateSupCount() {
   if (ex.dup) skip.push(`重复 ${ex.dup} 条`);
   if (ex.junk) skip.push(`无效 ${ex.junk} 条`);
   el.style.display = 'block';
-  el.innerHTML = `<table><thead><tr><th style="width:36px">#</th><th>供应商名称</th><th>统一社会信用代码</th><th>供应物料</th><th style="width:72px">类型</th></tr></thead><tbody>
-    ${list.slice(0, 5).map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.code) || '<span class="muted">—</span>'}</td><td>${esc(s.material) || '<span class="muted">未填</span>'}</td><td>${esc(s.type) || '<span class="muted">—</span>'}</td></tr>`).join('')}
+  const hasType = list.some(s => s.type);
+  el.innerHTML = `<table><thead><tr><th style="width:36px">#</th><th>供应商名称</th><th>供应物料</th>${hasType ? '<th style="width:72px">类型</th>' : ''}<th>备注</th></tr></thead><tbody>
+    ${list.slice(0, 5).map((s, i) => `<tr><td class="num">${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.material) || '<span class="muted">未填</span>'}</td>${hasType ? `<td>${esc(s.type) || '<span class="muted">—</span>'}</td>` : ''}<td>${esc(s.note) || '<span class="muted">—</span>'}</td></tr>`).join('')}
   </tbody></table>
-  <div class="pager" style="padding:8px 12px;border-top:1px solid var(--line)"><span class="info">已识别 <b>${list.length}</b> 家${list.length > 5 ? '（预览前 5 家）' : ''}${skip.length ? ` · 已自动忽略：${skip.join('、')}` : ''}${noMat ? ` · <span style="color:var(--orange)">${noMat} 家未填供应物料</span>（按企业名匹配，关联度按「其他品类」计）` : ''}${noType ? ` · ${noType} 家未填类型` : ''}</span></div>`;
+  <div class="pager" style="padding:8px 12px;border-top:1px solid var(--line)"><span class="info">已识别 <b>${list.length}</b> 家${list.length > 5 ? '（预览前 5 家）' : ''}${skip.length ? ` · 已自动忽略：${skip.join('、')}` : ''}${noMat ? ` · <span style="color:var(--orange)">${noMat} 家未填供应物料</span>（只按企业名匹配，关联度按「其他品类」计）` : ''}</span></div>`;
 }
 
 /* =====================================================================
