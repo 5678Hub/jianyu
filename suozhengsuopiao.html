@@ -1172,43 +1172,19 @@ function getCurrentRows() {
   return {headers: [], rows: []};
 }
 
-let _xlsxP = null;
-function ensureXlsx() {
-  if (window.XLSX) return Promise.resolve(window.XLSX);
-  if (_xlsxP) return _xlsxP;
-  _xlsxP = new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "./vendor/xlsx.full.min.js";
-    s.onload = () => (window.XLSX ? resolve(window.XLSX) : reject(new Error("Excel 组件初始化失败")));
-    s.onerror = () => { _xlsxP = null; reject(new Error("Excel 组件加载失败")); };
-    document.head.appendChild(s);
-  });
-  return _xlsxP;
-}
-
-async function exportCSV() {
+function exportCSV() {
   const {headers, rows} = getCurrentRows();
-  try {
-    const XLSX = await ensureXlsx();
-    const aoa = [headers, ...rows.map(r => r.map(v => v == null ? "" : v))];
-    const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws["!cols"] = headers.map((h, ci) => {
-      let mx = 10;
-      for (let i = 0; i < Math.min(aoa.length, 300); i++) {
-        let w = 0;
-        for (const ch of String(aoa[i][ci] ?? "")) w += ch.charCodeAt(0) > 255 ? 2 : 1;
-        if (w + 3 > mx) mx = w + 3;
-      }
-      return { wch: Math.min(mx, 48) };
-    });
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "索证索票清单");
-    const fname = `索证索票_${currentTab}_${new Date().toISOString().slice(0,10)}.xlsx`;
-    XLSX.writeFile(wb, fname);
-    showToast(`已导出 Excel：${fname}`);
-  } catch (e) {
-    showToast("Excel 导出失败：" + (e && e.message ? e.message : "未知错误"));
-  }
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
+  const csv = "\uFEFF" + headers.map(esc).join(",") + "\n" +
+    rows.map(r => r.map(esc).join(",")).join("\n");
+  const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `索证索票_${currentTab}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("已导出 CSV（可用 Excel 打开）");
 }
 
 function copyRows() {
