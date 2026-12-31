@@ -1169,7 +1169,6 @@ details.faq p{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.75}
       <a href="./gb2762.html">GB 2762</a>
       <a href="./gb2760.html">GB 2760</a>
       <a href="javascript:void(0)" onclick="openAboutDrawer()">数据口径</a>
-      <a href="./legacy-index.html">旧版</a>
     </div>
   </div>
 </footer>
@@ -1197,8 +1196,7 @@ window.addEventListener('error', e => {
   box.textContent = '页面脚本异常：' + (e.message || '') + (e.lineno ? ' @' + e.lineno : '');
 });
 
-const DATA_URLS = ['./data/records.pack.json', './data/records.slim.json', 'data/records.pack.json', 'data/records.slim.json', 'https://5678hub.github.io/jianyu/data/records.pack.json'];
-const FALLBACK_URLS = ['./data/master.json', 'data/master.json', 'https://5678hub.github.io/jianyu/data/master.json'];
+const DATA_URLS = ['./data/records.pack.json', 'data/records.pack.json', 'https://5678hub.github.io/jianyu/data/records.pack.json'];
 const LS_SUP = 'jy_suppliers_v2';
 
 const PROV_IMG = { '国抽': 'guochou', '北京': 'beijing', '天津': 'tianjin', '山西': 'shanxi', '内蒙古': 'neimenggu', '辽宁': 'liaoning', '吉林': 'jilin', '黑龙江': 'heilongjiang', '上海': 'shanghai', '江苏': 'jiangsu', '浙江': 'zhejiang', '安徽': 'anhui', '江西': 'jiangxi', '山东': 'shandong', '河南': 'henan', '湖北': 'hubei', '湖南': 'hunan', '广东': 'guangdong', '广西': 'guangxi', '海南': 'hainan', '重庆': 'chongqing', '四川': 'sichuan', '贵州': 'guizhou', '云南': 'yunnan', '西藏': 'xizang', '陕西': 'shaanxi', '甘肃': 'gansu', '青海': 'qinghai', '宁夏': 'ningxia', '新疆': 'xinjiang', '兵团': 'bingtuan' };
@@ -1286,8 +1284,7 @@ function ensureBlob() {
   return S.blob;
 }
 async function loadData() {
-  let m;
-  try { m = await fetchJson(DATA_URLS); } catch (e) { m = await fetchJson(FALLBACK_URLS); }
+  const m = await fetchJson(DATA_URLS);
   S.recs = unpackData(m);
   S.recMap = new Map(S.recs.map(r => [r.id, r]));
   S.meta = m._meta || {};
