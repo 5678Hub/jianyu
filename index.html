@@ -1064,7 +1064,7 @@ details.faq p{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.75}
             </div>
           </div>
           <button class="btn sm" type="button" id="qResetBtn" onclick="resetQuery()" style="display:none">重置全部</button>
-          <button class="btn sm" type="button" onclick="exportQuery()">⬇ 导出 CSV</button>
+          <button class="btn sm" type="button" onclick="exportQuery()">⬇ 导出 Excel</button>
         </div>
 
         <div class="cap-row">
@@ -1129,18 +1129,18 @@ details.faq p{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.75}
         <p>粘贴或拖入供应商名单，自动比对 2026 全国不合格记录 · 名单仅存在本机浏览器</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn sm" type="button" onclick="downloadTemplate()">⬇ 模板</button>
-        <button class="btn sm" type="button" onclick="exportSupBackup()">⬇ 备份</button>
-        <label class="btn sm" style="position:relative;overflow:hidden;cursor:pointer">📂 导入 CSV<input type="file" id="supFile" accept=".csv,.txt,.tsv,.json,text/csv,text/plain" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></label>
+        <button class="btn sm" type="button" onclick="downloadTemplate()">⬇ Excel 模板</button>
+        <button class="btn sm" type="button" onclick="exportSupBackup()">⬇ 备份 Excel</button>
+        <label class="btn sm" style="position:relative;overflow:hidden;cursor:pointer">📂 导入 Excel<input type="file" id="supFile" accept=".xlsx,.xls,.xlsm,.csv,.txt,.tsv,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,text/plain" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></label>
       </div>
     </div>
 
     <div class="card" id="supEditor" style="padding:18px 20px;margin-bottom:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">
         <b style="font-size:14px">供应商名单</b>
-        <span class="muted" id="supCount">支持从 Excel 复制粘贴或拖入 CSV 文件</span>
+        <span class="muted" id="supCount">支持直接拖入 Excel（.xlsx/.xls）或复制单元格粘贴</span>
       </div>
-      <textarea id="supText" class="sup-textarea" rows="7" placeholder="每行一家，支持 Excel 直接复制（Tab 分隔）或逗号分隔：&#10;供应商名称,供应物料,备注&#10;例：某某食品有限公司,牛肉、辣椒,主力供应商&#10;某某调味品厂,食醋、酱油,"></textarea>
+      <textarea id="supText" class="sup-textarea" rows="7" placeholder="每行一家，支持直接拖入 Excel（.xlsx/.xls）或从 Excel 复制粘贴（Tab 分隔）：&#10;供应商名称,供应物料,备注&#10;例：某某食品有限公司,牛肉、辣椒,主力供应商&#10;某某调味品厂,食醋、酱油,"></textarea>
       <div class="preview-box" id="supPreview"></div>
       <div class="opt-grid">
         <label class="opt-box"><input type="checkbox" id="optSampler" checked><div><b>同时比对「被抽样单位」</b><span>覆盖门店、经销商、农贸摊位与食用农产品公告</span></div></label>
@@ -1153,7 +1153,7 @@ details.faq p{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.75}
       </div>
       <details class="faq">
         <summary>匹配与分级规则说明</summary>
-        <p><b>导入：</b>支持 UTF-8 / GBK / UTF-16 编码的 CSV 与 TXT；Excel 文件请直接复制单元格粘贴或另存为 CSV。<br>
+        <p><b>导入：</b>支持直接上传或拖入 Excel（.xlsx / .xls）文件（可先点击右上角「⬇ Excel 模板」下载标准模板），也兼容 CSV / TXT 与 Excel 复制单元格粘贴。<br>
         <b>匹配：</b>企业名归一化后比对；完全一致为强命中，包含匹配（短边 ≥6 字）为疑似命中；供应商与记录分属不同省份时自动剔除。<br>
         <b>分级：</b>分值 = 物料关联度（直接 3 / 同类 2 / 其他 1）+ 严重度（权重 5→3、4→2、3→1）+ 时效（近 90 天 +1）+ 命中条数（≥3 条 +1、≥5 条 +2）。≥6 高危、4–5 中危、≤3 低危；仅包含匹配最高中危。</p>
       </details>
@@ -1234,12 +1234,50 @@ const itemsOf = r => (r.failed_items || []).map(x => x.item_norm || normItem(x.i
 const shortSub = s => { let t = String(s || '').replace(/^[^-]+-/, ''); t = t.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, ''); return t || s; };
 function countBy(recs, fn) { const m = new Map(); recs.forEach(r => fn(r).forEach(k => { if (k) m.set(k, (m.get(k) || 0) + 1); })); return [...m.entries()].sort((a, b) => b[1] - a[1]); }
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200); }
-function csv(rows, name) {
-  const body = rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob(['\ufeff' + body], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+let _xlsxPromise = null;
+function ensureXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (_xlsxPromise) return _xlsxPromise;
+  _xlsxPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = './vendor/xlsx.full.min.js';
+    s.onload = () => (window.XLSX ? resolve(window.XLSX) : reject(new Error('Excel 组件初始化失败')));
+    s.onerror = () => { _xlsxPromise = null; reject(new Error('Excel 组件加载失败')); };
+    document.head.appendChild(s);
+  });
+  return _xlsxPromise;
 }
+function excelColWidth(v) {
+  let w = 0;
+  for (const ch of String(v == null ? '' : v)) w += ch.charCodeAt(0) > 255 ? 2 : 1;
+  return w;
+}
+async function exportExcel(rows, name, sheetName) {
+  try {
+    const XLSX = await ensureXlsx();
+    const cleanRows = (rows || []).map(r => (r || []).map(c => (c == null ? '' : c)));
+    const ws = XLSX.utils.aoa_to_sheet(cleanRows);
+    const maxCols = cleanRows.reduce((m, r) => Math.max(m, r.length), 0);
+    const cols = [];
+    for (let c = 0; c < maxCols; c++) {
+      let mx = 10;
+      for (let i = 0; i < Math.min(cleanRows.length, 300); i++) {
+        const len = excelColWidth(cleanRows[i][c]);
+        if (len + 3 > mx) mx = len + 3;
+      }
+      cols.push({ wch: Math.min(mx, 46) });
+    }
+    ws['!cols'] = cols;
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, String(sheetName || 'Sheet1').slice(0, 31));
+    const fname = String(name || 'export.xlsx').replace(/\.csv$/i, '.xlsx');
+    XLSX.writeFile(wb, fname);
+    toast(`已导出 Excel：${fname}`);
+  } catch (e) {
+    toast('Excel 导出失败：' + (e && e.message ? e.message : '未知错误'));
+  }
+}
+function csv(rows, name, sheetName) { return exportExcel(rows, name, sheetName); }
 function weightOf(it) { const k = it.item_norm || normItem(it.item); const w = S.W[k]; return w == null ? 2 : w; }
 function recRisk(r) { let s = 0; (r.failed_items || []).forEach(it => { s += weightOf(it); }); return s; }
 function maxSev(r) { let m = 0; (r.failed_items || []).forEach(it => { m = Math.max(m, weightOf(it)); }); return m; }
@@ -2189,7 +2227,7 @@ function exportChecklist() {
     const lims = [...o.limits.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3).map(([l]) => l).join(' / ');
     out.push([i + 1, o.item, info.std ? (info.universal ? `${info.std}（通用国标）` : info.std) : '按公告/产品明示标准', info.method || '—', o.w, o.n, (o.n / a.total * 100).toFixed(1) + '%', lims, o.ex.join('；'), a.isMust(o) ? '优先必查' : (o.n >= 3 ? '重点关注' : '一般关注')]);
   });
-  csv(out, `检验重点与标准依据清单_${new Date().toISOString().slice(0, 10)}.csv`);
+  exportExcel(out, `检验重点与标准依据清单_${new Date().toISOString().slice(0, 10)}.xlsx`, '检验重点清单');
 }
 
 function renderQuery() {
@@ -2290,7 +2328,7 @@ function exportQuery() {
   const cap = 5000, use = rows.slice(0, cap);
   const out = [['来源', '层级', '归属省', '公告期次', '公告日期', '食品名称', '规范食品名', '大类', '细类', '不合格项目', '检验值', '限量', '标称生产企业', '生产企业地址', '被抽样单位', '被抽样单位地址', '商标', '规格', '生产日期', '抽样编号', '检验机构', '备注', '是否OCR', '公告链接', '记录ID']];
   use.forEach(r => ((r.failed_items && r.failed_items.length) ? r.failed_items : [{}]).forEach(it => out.push([r.source, r.level, r.province, r.bulletin_no, r.bulletin_date, r.food_name_raw, r.food_name_canonical, r.big_category, r.sub_category, it.item, it.result, it.limit, r.prod_name, r.prod_addr, r.sampler_name, r.sampler_addr, r.brand, r.spec, r.prod_date, r.sampling_no, r.inst, r.note, r.ocr ? 'OCR' : '', r.bulletin_url, r.id])));
-  csv(out, `抽检不合格明细_${new Date().toISOString().slice(0, 10)}.csv`);
+  exportExcel(out, `抽检不合格明细_${new Date().toISOString().slice(0, 10)}.xlsx`, '抽检不合格明细');
   if (rows.length > cap) toast(`已导出前 ${cap} 条（共 ${rows.length} 条）`);
 }
 
@@ -2402,7 +2440,7 @@ function headerMap(p) {
   return m.name != null ? m : null;
 }
 const isHeaderCells = p => !!headerMap(p) || (!!p[0] && !ENT_HINT.test(p[0]) && p.some(x => /^(序号|编号|统一社会信用代码|供应物料|供应商类型|备注|联系人|电话|地址)$/.test(x)));
-const splitCells = l => l.split(/[,\t，|｜]/).map(s => s.trim());
+const splitCells = l => (l.includes('\t') ? l.split('\t') : l.split(/[,，|｜]/)).map(s => s.trim());
 function parseListEx(text) {
   const out = [], seen = new Set(); let header = 0, dup = 0, junk = 0, hmap = null;
   String(text || '').replace(/^\ufeff/, '').split(/\r?\n/).forEach(raw => {
@@ -2432,14 +2470,38 @@ function decodeBuffer(buf) {
 }
 function readListFile(f, cb) {
   const name = (f.name || '').toLowerCase();
-  if (/\.(xlsx|xls|et)$/.test(name)) { toast('请在 Excel 中另存为 CSV 或直接复制单元格粘贴'); return; }
   const rd = new FileReader();
+  rd.onerror = () => toast('文件读取失败');
+  if (/\.(xlsx|xls|xlsm|xlsb|et)$/.test(name)) {
+    rd.onload = async () => {
+      try {
+        const XLSX = await ensureXlsx();
+        const wb = XLSX.read(new Uint8Array(rd.result), { type: 'array' });
+        const sheetName = wb.SheetNames.find(n => {
+          const s = wb.Sheets[n];
+          return s && s['!ref'];
+        }) || wb.SheetNames[0];
+        if (!sheetName) { toast('Excel 文件中未发现有效工作表'); return; }
+        const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+        const lines = aoa
+          .map(r => (r || []).map(c => String(c == null ? '' : c).replace(/[\r\n\t]+/g, ' ').trim()))
+          .filter(r => r.some(Boolean))
+          .map(r => r.join('\t'));
+        if (!lines.length) { toast('Excel 工作表为空'); return; }
+        cb(lines.join('\n'), f);
+      } catch (e) {
+        toast('Excel 解析失败：' + (e && e.message ? e.message : '请确认为标准 .xlsx / .xls 文件'));
+      }
+    };
+    rd.readAsArrayBuffer(f);
+    return;
+  }
   rd.onload = () => {
     let txt = decodeBuffer(rd.result).replace(/^\ufeff/, '');
     if (/\.json$/.test(name)) { try { txt = JSON.parse(txt).raw || ''; } catch (e) { toast('备份文件解析失败'); return; } }
     cb(txt, f);
   };
-  rd.onerror = () => toast('文件读取失败'); rd.readAsArrayBuffer(f);
+  rd.readAsArrayBuffer(f);
 }
 const ENT_LABEL = /^(标称生产企业名称|生产企业名称|受委托生产企业名称|委托生产企业名称|委托企业名称|被抽样单位名称|标称生产单位名称)[：:]\s*/;
 const entNames = v => String(v || '').split(/[\n\r]+/).map(s => s.replace(ENT_LABEL, '').trim()).filter(Boolean);
@@ -2544,7 +2606,7 @@ function renderSupResult() {
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
       <button class="btn sm" type="button" onclick="toggleSupEditor(true)">← 修改名单</button>
       <b style="font-size:15px">核查结果</b><span class="muted">命中 ${nf(nrec)} 条线索 · 点击任意记录看官方原件</span>
-      <button class="btn sm" type="button" style="margin-left:auto" onclick="exportSupResult()">⬇ 导出结果 CSV</button>
+      <button class="btn sm" type="button" style="margin-left:auto" onclick="exportSupResult()">⬇ 导出结果 Excel</button>
     </div>
     <div class="sup-stats">
       <div class="sstat"><div class="n">${rs.length}</div><div class="l">核查家数</div></div>
@@ -2585,14 +2647,21 @@ function exportSupResult() {
     if (!r.hits.length) { out.push([r.sup.name, r.sup.material, r.sup.note, '未命中', '', '', '', '', '', '', '', '', '', '', '', '']); return; }
     r.hits.forEach(h => ((h.rec.failed_items && h.rec.failed_items.length) ? h.rec.failed_items : [{}]).forEach(it => out.push([r.sup.name, r.sup.material, r.sup.note, { high: '高危', mid: '中危', low: '低危' }[r.level] + (r.fuzzyOnly ? '(疑似)' : ''), h.level, h.rec.food_name_raw, it.item, it.result, it.limit, h.rec.bulletin_no, h.rec.bulletin_date, h.rec.source, h.matched, h.how, h.score.total, h.rec.bulletin_url])));
   });
-  csv(out, `供应商核查结果_${new Date().toISOString().slice(0, 10)}.csv`);
+  exportExcel(out, `供应商核查结果_${new Date().toISOString().slice(0, 10)}.xlsx`, '供应商核查结果');
 }
-function downloadTemplate() { csv([['供应商名称', '供应物料', '备注'], ['示例食品有限公司', '牛肉、辣椒', '主力供应商'], ['示例调味品厂', '食醋、酱油', '']], '供应商名单模板.csv'); }
+function downloadTemplate() {
+  exportExcel([
+    ['供应商名称', '供应物料', '备注'],
+    ['示例食品有限公司', '牛肉、辣椒', '主力供应商'],
+    ['示例调味品厂', '食醋、酱油', '']
+  ], '供应商名单模板.xlsx', '供应商名单');
+}
 function exportSupBackup() {
   const text = document.getElementById('supText').value; if (!text.trim()) { toast('名单为空'); return; }
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ type: 'jy-suppliers', version: 2, saved: new Date().toISOString(), raw: text }, null, 2)], { type: 'application/json' }));
-  const a = document.createElement('a'); a.href = url; a.download = `供应商名单备份_${new Date().toISOString().slice(0, 10)}.json`; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const list = parseListEx(text).list;
+  if (!list.length) { toast('未识别到有效供应商名单'); return; }
+  const rows = [['供应商名称', '供应物料', '备注']].concat(list.map(s => [s.name || '', s.material || '', s.note || '']));
+  exportExcel(rows, `供应商名单备份_${new Date().toISOString().slice(0, 10)}.xlsx`, '供应商名单备份');
 }
 function clearSup() {
   if (!confirm('确定清空本机保存的供应商名单？')) return;
@@ -2602,7 +2671,7 @@ function clearSup() {
 }
 function updateSupCount() {
   const ex = parseListEx(document.getElementById('supText').value), list = ex.list;
-  document.getElementById('supCount').textContent = list.length ? `已识别 ${list.length} 家` : '支持从 Excel 复制粘贴或拖入 CSV 文件';
+  document.getElementById('supCount').textContent = list.length ? `已识别 ${list.length} 家` : '支持直接拖入 Excel（.xlsx/.xls）或复制单元格粘贴';
   const el = document.getElementById('supPreview'); if (!list.length) { el.style.display = 'none'; return; }
   el.style.display = 'block';
   el.innerHTML = `<table><thead><tr><th style="width:36px">#</th><th>供应商名称</th><th>供应物料</th><th>备注</th></tr></thead><tbody>${list.slice(0, 4).map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.name)}</td><td>${esc(s.material) || '<span class="muted">—</span>'}</td><td>${esc(s.note) || '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`;
