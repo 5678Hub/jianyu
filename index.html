@@ -745,6 +745,10 @@ body.motion-paused *, body.motion-paused *::before, body.motion-paused *::after,
   font-size:12px;font-weight:600;cursor:pointer;transition:.15s;align-self:flex-start;
 }
 .safe-toggle:hover{background:var(--brand-soft);border-style:solid}
+.funnel-note{padding:0 20px 10px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.funnel-note b{color:var(--ink-2);font-weight:600}
+.std-footnotes{margin-top:8px;padding:9px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+.std-fn-sup{color:var(--brand);font-size:10px;font-weight:700;margin-left:2px;vertical-align:super}
 .insight-deep{padding:16px 20px 20px;border-top:1px solid var(--line);background:var(--surface-2);animation:fadeUp .22s ease}
 .insight-cols{display:grid;grid-template-columns:1.35fr .9fr;gap:16px}
 @media(max-width:860px){.insight-cols{grid-template-columns:1fr}}
@@ -1294,6 +1298,42 @@ async function loadData() {
 }
 
 /* ---------- 2026 食品安全监督抽检实施细则标准库 ---------- */
+const UNIV_STD_RE = /^(?:GB\s*(?:2760|2761|2762|2763(?:\.1)?|29921|31607|31650(?:\.1)?)|农业农村部公告|农业部|卫生部公告|食品整治办|整顿办函|市场监管总局|国家食品药品监督管理总局|国家卫生)/;
+const STD_SUB_MAP = {
+  '饮料|包装饮用水': ['表6-1', '表6-2', '表6-3'],
+  '炒货食品及坚果制品|其他炒货食品及坚果制品': ['表18-1'],
+  '炒货食品及坚果制品|花生制品': ['表18-1'],
+  '豆制品|非发酵性豆制品': ['表25-2', '表25-3'],
+  '餐饮食品|其他餐饮食品': ['表31-16'],
+  '方便食品|其他方便食品': ['表7-8'],
+  '特殊膳食食品|营养补充品': ['表28-3', '表28-4'],
+  '水果类|柑橘': ['表36-7'],
+  '肉制品|熟肉制品': ['表4-3', '表4-4', '表4-5', '表4-6', '表4-7', '表4-8'],
+  '蛋制品|干蛋制品': ['表19-2'],
+  '罐头|水果罐头': ['表9-3'],
+  '食用油、油脂及其制品|芝麻油': ['表2-1'],
+  '豆类|其他豆类': ['表38-1'],
+  '乳制品|发酵乳': ['表5-4']
+};
+function normSubFull(s) {
+  return String(s || '').replace(/^[^-]+-/, '').replace(/\(/g, '（').replace(/\)/g, '）').replace(/\s+/g, '');
+}
+function normSubCore(s) {
+  return normSubFull(s).replace(/（[^）]*）/g, '');
+}
+function extractUnivStds(stdText) {
+  const s = String(stdText || '').trim();
+  if (!s) return [];
+  const hits = [];
+  const re = /(GB\s*(?:2760|2761|2762|2763(?:\.1)?|29921|31607|31650(?:\.1)?)|农业农村部公告[^\s；;]*|农业部[^\s；;]*公告[^\s；;]*|卫生部公告[^\s；;]*|食品整治办[^\s；;]*|整顿办函[^\s；;]*)/g;
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    const v = m[1].replace(/\s+/g, ' ').trim();
+    if (v && !hits.includes(v)) hits.push(v);
+  }
+  if (!hits.length && UNIV_STD_RE.test(s)) hits.push(s);
+  return hits;
+}
 function ensureStandards() {
   if (S.std.loaded) return Promise.resolve();
   if (S.std.loading) return S.std.loading;
@@ -1302,54 +1342,100 @@ function ensureStandards() {
     .then(d => {
       if (!d || !d.categories) return;
       S.std.cats = d.categories;
-      const im = new Map();
-      const put = (key, std, method) => {
-        if (!key) return;
-        let o = im.get(key);
-        if (!o) { o = { stds: new Set(), methods: new Set() }; im.set(key, o); }
-        if (std) o.stds.add(std);
+      S.std.meta = d._meta || {};
+      // 仅收集通用基础国标/国家禁限用公告用于跨表兜底，严禁跨品类错贴产品国标
+      const uim = new Map();
+      const putUniv = (key, stds, method) => {
+        if (!key || !stds.length) return;
+        let o = uim.get(key);
+        if (!o) { o = { stds: new Set(), methods: new Set() }; uim.set(key, o); }
+        stds.forEach(st => o.stds.add(st));
         if (method) o.methods.add(method);
       };
       Object.values(d.categories).forEach(tables => (tables || []).forEach(tb => (tb.items || []).forEach(it => {
         const name = it['检验项目'] || '', std = it['依据法律法规或标准'] || '', mth = it['检测方法'] || '';
-        put(normItem(name), std, mth);
-        put(baseItemKey(name), std, mth);
+        const uStds = extractUnivStds(std);
+        if (uStds.length) {
+          putUniv(normItem(name), uStds, mth);
+          putUniv(baseItemKey(name), uStds, mth);
+        }
       })));
-      S.std.itemMap = im;
+      S.std.itemMap = uim;
       S.std.loaded = true;
       if (S.view === 'query') renderInsight();
     })
     .catch(() => { S.std.loaded = true; });
   return S.std.loading;
 }
-function matchStdTables(big, sub) {
-  if (!S.std.loaded || !big) return [];
+function matchStdTablesEx(big, sub) {
+  if (!S.std.loaded || !big) return { tables: [], mode: 'none', label: '' };
   const list = S.std.cats[big] || [];
-  if (!list.length) return [];
-  if (!sub) return list;
-  const sn = shortSub(sub).replace(/\s+/g, '');
-  const exact = list.filter(t => {
-    const tn = String(t.name || '').replace(/（[^）]*）|\([^)]*\)|\s+/g, '');
-    return tn && (tn === sn || sn.includes(tn) || tn.includes(sn));
-  });
-  return exact.length ? exact : list;
+  if (!list.length) {
+    return {
+      tables: [],
+      mode: 'no_big',
+      label: big === '食品添加剂'
+        ? '2026 实施细则 · 三十二、食品添加剂（官方细则暂无单列检验表）'
+        : `2026 实施细则未收录「${big}」大类检验表`
+    };
+  }
+  if (!sub) return { tables: list, mode: 'big', label: `2026 实施细则 ${big}（共 ${list.length} 张细则表）` };
+  const snFull = normSubFull(sub);
+  const snCore = normSubCore(sub);
+  // 1. 全名精确匹配（保留括号区分，避免 液体乳（发酵乳） 串表或 胡萝卜 串入 萝卜）
+  const exactFull = list.filter(t => normSubFull(t.name) === snFull);
+  if (exactFull.length === 1) {
+    return { tables: exactFull, mode: 'exact', label: `2026 实施细则 ${exactFull[0].table_no} · ${exactFull[0].name}` };
+  }
+  // 2. 经人工逐一核验的官方细类映射表（含合法的多表细类，如 包装饮用水 -> 表6-1~表6-3）
+  const mapNos = STD_SUB_MAP[`${big}|${snFull}`] || STD_SUB_MAP[`${big}|${snCore}`];
+  if (mapNos && mapNos.length) {
+    const mapped = list.filter(t => mapNos.includes(t.table_no));
+    if (mapped.length === 1) {
+      return { tables: mapped, mode: 'exact', label: `2026 实施细则 ${mapped[0].table_no} · ${mapped[0].name}` };
+    }
+    if (mapped.length > 1) {
+      const span = `${mapped[0].table_no}～${mapped[mapped.length - 1].table_no}`;
+      return { tables: mapped, mode: 'scoped', label: `2026 实施细则 ${snFull}（${span} 共 ${mapped.length} 张细则表）` };
+    }
+  }
+  // 3. 去括号精确匹配（仅限唯一命中，杜绝模糊包含串表）
+  const exactCore = list.filter(t => normSubCore(t.name) === snCore);
+  if (exactCore.length === 1) {
+    return { tables: exactCore, mode: 'exact', label: `2026 实施细则 ${exactCore[0].table_no} · ${exactCore[0].name}` };
+  }
+  // 4. 细类本身等于大类名（原公告未细分至具体细类，展示大类综合参考）
+  if (snFull === big || snCore === big) {
+    return { tables: list, mode: 'big_umbrella', label: `2026 实施细则 ${big}大类综合参考（${list.length} 张表 · 原公告未细分细类）` };
+  }
+  // 5. 2026 官方细则确实未单列该品种表（如 菠萝、番茄、其他类蔬菜 等）——明确告知，绝不静默串表
+  return {
+    tables: [],
+    mode: 'unlisted',
+    label: `2026 实施细则未单列「${snFull}」细则表（按 2026 抽检实证 + 通用基础国标参考）`
+  };
 }
+function matchStdTables(big, sub) { return matchStdTablesEx(big, sub).tables; }
 function lookupItemStd(itemName, tables) {
   const k1 = normItem(itemName), k2 = baseItemKey(itemName);
   if (tables && tables.length) {
     for (const tb of tables) {
       for (const it of (tb.items || [])) {
         const n1 = normItem(it['检验项目'] || ''), n2 = baseItemKey(it['检验项目'] || '');
-        if (n1 === k1 || (k2 && n2 === k2)) return { std: it['依据法律法规或标准'] || '', method: it['检测方法'] || '', table: tb.table_no || '' };
+        if (n1 === k1 || (k2 && n2 === k2)) {
+          return { std: it['依据法律法规或标准'] || '', method: it['检测方法'] || '', table: tb.table_no || '', universal: false };
+        }
       }
     }
   }
   const hit = S.std.itemMap.get(k1) || S.std.itemMap.get(k2);
-  if (hit) return { std: [...hit.stds].slice(0, 2).join(' / '), method: [...hit.methods].slice(0, 2).join(' / '), table: '' };
-  return { std: '', method: '', table: '' };
+  if (hit) {
+    return { std: [...hit.stds].slice(0, 2).join(' / '), method: [...hit.methods].slice(0, 2).join(' / '), table: '', universal: true };
+  }
+  return { std: '', method: '', table: '', universal: false };
 }
 function primaryGbBadge(stdText) {
-  const m = /(GB(?:\/T)?\s*\d+(?:\.\d+)?|DBS\s*\d+\/\d+|农业农村部公告[^\s、；,，]*|整顿办函[^\s、；,，]*)/.exec(String(stdText || ''));
+  const m = /(GB(?:\/T)?\s*\d+(?:\.\d+)?|DBS\s*\d+\/\d+|农业农村部公告[^\s、；,，]*|卫生部公告[^\s、；,，]*|食品整治办[^\s、；,，]*|整顿办函[^\s、；,，]*)/.exec(String(stdText || ''));
   return m ? m[1].replace(/\s+/g, ' ') : '';
 }
 
@@ -1771,7 +1857,7 @@ function queryScopeLabel() {
   if (q.kw) parts.push('「' + q.kw + '」'); if (q.item) parts.push(q.item); if (q.ent) parts.push('企业:' + q.ent);
   return parts.length ? parts.join(' · ') : '全国全部 2026 记录';
 }
-let LAST_AGG = null, LAST_STD_TABLES = [];
+let LAST_AGG = null, LAST_STD_TABLES = [], LAST_STD_LABEL = '';
 
 /* ---------- 18 套定制双色粉彩 SVG 品类小图标 ---------- */
 const SUB_ICONS = {
@@ -1898,22 +1984,24 @@ function renderInsight() {
   const a = riskAgg(rows); LAST_AGG = a;
   const srcImg = S.q.source && PROV_IMG[S.q.source] ? `./img/prov/${PROV_IMG[S.q.source]}.jpg` : './img/prov/guochou.jpg';
 
-  // 1. 先定位 2026 食品安全监督抽检实施细则表
+  // 1. 先定位 2026 食品安全监督抽检实施细则表（严格精准匹配，不串表）
   let targetBig = S.q.big, targetSub = S.q.sub;
   if (!targetBig && rows.length) {
     const topBig = countBy(rows, r => [r.big_category])[0];
     if (topBig && topBig[1] / rows.length >= 0.5) targetBig = topBig[0];
   }
-  const stdTables = matchStdTables(targetBig, targetSub);
+  const stdMatch = matchStdTablesEx(targetBig, targetSub);
+  const stdTables = stdMatch.tables;
   LAST_STD_TABLES = stdTables;
+  LAST_STD_LABEL = stdMatch.label;
 
   // 提取细则全部法定项目 & 唯一国标号
   const gbSet = new Set();
   const stdItemMap = new Map();
   stdTables.forEach(tb => (tb.items || []).forEach(it => {
-    const nm = it['检验项目'] || '', st = it['依据法律法规或标准'] || '', mt = it['检测方法'] || '';
+    const nm = it['检验项目'] || '', st = it['依据法律法规或标准'] || '', mt = it['检测方法'] || '', fn = it['注标'] || '';
     const k = normItem(nm);
-    if (k && !stdItemMap.has(k)) stdItemMap.set(k, { name: nm, norm: k, base: baseItemKey(nm), std: st, method: mt, table: tb.table_no || '' });
+    if (k && !stdItemMap.has(k)) stdItemMap.set(k, { name: nm, norm: k, base: baseItemKey(nm), std: st, method: mt, fn, table: tb.table_no || '' });
     const gb = primaryGbBadge(st); if (gb) gbSet.add(gb);
   }));
 
@@ -1953,15 +2041,14 @@ function renderInsight() {
     return `<span class="std-pill">${esc(g)}</span>`;
   }).join('');
 
-  const tbBadgeText = stdTables.length === 1
-    ? `2026 实施细则 ${stdTables[0].table_no} · ${stdTables[0].name}`
-    : (stdTables.length > 1 ? `2026 实施细则 ${targetBig}（${stdTables.length} 张细则表）` : '2026 全国抽检实证统计');
+  const tbBadgeText = stdMatch.label || '2026 全国抽检实证统计';
 
   const mkPill = (o, cls, idx) => {
     const info = lookupItemStd(o.item, stdTables);
     const gb = primaryGbBadge(info.std);
     const inStd = stdHitSet.has(normItem(o.item));
-    const tip = `${o.item}：2026 抽检不合格 ${o.n} 批（严重度 ${o.w}/5）${inStd ? ' · 2026细则法定项' : ''}${info.std ? ' · 依据 ' + info.std : ''}${info.method ? ' · 方法 ' + info.method : ''}`;
+    const stdLabel = info.std ? (info.universal ? `通用国标 ${info.std}` : `依据 ${info.std}`) : '按公告/产品明示标准';
+    const tip = `${o.item}：2026 抽检不合格 ${o.n} 批（严重度 ${o.w}/5）${inStd ? ' · 2026细则法定项' : ''} · ${stdLabel}${info.method ? ' · 方法 ' + info.method : ''}`;
     return `<button type="button" class="kpill ${cls}" style="--i:${Math.min(idx, 12)}" data-it="${esc(o.item)}" title="${esc(tip)}">${esc(o.item)}${gb ? `<span class="gbtag">${esc(gb)}</span>` : ''}<b>${o.n}</b></button>`;
   };
 
@@ -1969,8 +2056,8 @@ function renderInsight() {
   const fFocus = S.q.funnelFocus || 'all';
   const step1Num = stdItemMap.size ? stdItemMap.size : a.arr.length;
   const step1Desc = stdItemMap.size
-    ? (stdTables.length === 1 ? `${stdTables[0].table_no} 法定检验项目` : `覆盖 ${stdTables.length} 张细则表法定项`)
-    : '当前筛选范围涉及项目';
+    ? (stdTables.length === 1 ? `${stdTables[0].table_no} 法定检验项目` : `覆盖 ${stdTables.length} 张细则表去重法定项`)
+    : (stdMatch.mode === 'unlisted' || stdMatch.mode === 'no_big' ? '细则未单列该表 · 显示实证项目' : '当前筛选范围涉及项目');
 
   const funnelHtml = `<div class="funnel-row">
     <div class="fstep s-std ${fFocus === 'std' ? 'active' : ''}" data-ff="std" title="点击聚焦查看 2026 实施细则全部法定项目">
@@ -1988,12 +2075,13 @@ function renderInsight() {
     </div>
     <div class="funnel-arrow">→</div>
     <div class="fstep s-must ${fFocus === 'must' ? 'active' : ''}" data-ff="must" title="点击聚焦查看最高发必查项">
-      <div class="fs-kicker"><i>3</i>最高发 · 必查项</div>
+      <div class="fs-kicker"><i>3</i>最高发 · 优先必查</div>
       <div class="fs-num">${mustList.length}<small>项</small></div>
-      <div class="fs-desc">占全部不合格项次约 ${mustShare}%，优先必查</div>
+      <div class="fs-desc">占全部不合格项次约 ${mustShare}%，优先自查</div>
       <span class="fs-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 4.8 6v5.5c0 4.8 3.1 8.6 7.2 9.8 4.1-1.2 7.2-5 7.2-9.8V6L12 2.8Z" fill="currentColor" opacity=".18"/><path d="M12 2.8 4.8 6v5.5c0 4.8 3.1 8.6 7.2 9.8 4.1-1.2 7.2-5 7.2-9.8V6L12 2.8ZM12 8.5v4m0 3h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
-  </div>`;
+  </div>
+  <div class="funnel-note"><b>口径说明：</b>2026 实施细则所列项目均为法定抽检范围；「优先必查 / 重点关注」系结合 2026 全国抽检实证（批次数占比 ≥5% 且 ≥3 批，或高危严重度 ≥4 级且 ≥3 批；小样本取最高发前项）排出的企业自查送检优先级，不替代法定全项。</div>`;
 
   // 根据漏斗聚焦状态渲染胶囊清单
   const showMust = fFocus === 'all' || fFocus === 'must' || fFocus === 'focus';
@@ -2007,6 +2095,8 @@ function renderInsight() {
     const rk = list => list.length ? list.map(([k, v], i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="color:var(--ink-3);margin-right:6px">${i + 1}</b>${esc(k)}</span><b style="font-variant-numeric:tabular-nums">${nf(v)}</b></div>`).join('') : '<div class="muted">暂无数据</div>';
 
     const stdRows = [...stdItemMap.values()];
+    const tbNotes = (stdTables.length === 1 && stdTables[0].notes && stdTables[0].notes.length)
+      ? `<div class="std-footnotes">${stdTables[0].notes.map(n => `<div>${esc(n)}</div>`).join('')}</div>` : '';
     const stdTableHtml = stdRows.length ? `<div style="margin-top:16px">
       <div style="font-size:12.5px;font-weight:750;margin-bottom:8px;color:var(--brand)">📘 2026 实施细则法定项目全表（${stdRows.length} 项 · 已按 2026 抽检命中排序）</div>
       <table class="mini-tbl"><thead><tr><th style="width:36px">#</th><th>法定检验项目</th><th>判定依据标准</th><th>检测方法</th><th style="width:94px">2026 抽检</th></tr></thead>
@@ -2018,8 +2108,8 @@ function renderInsight() {
         const h = hitByNorm.get(si.norm) || hitByBase.get(si.base);
         const n = h ? h.n : 0;
         const tag = !n ? '<span class="badge gray">暂未检出</span>' : (mustKeys.has(normItem(h.item)) ? `<span class="badge red">必查 · ${n}批</span>` : `<span class="badge amber">关注 · ${n}批</span>`);
-        return `<tr><td class="muted">${idx + 1}</td><td><b>${esc(si.name)}</b></td><td>${esc(si.std || '—')}</td><td class="muted">${esc(si.method || '—')}</td><td>${tag}</td></tr>`;
-      }).join('')}</tbody></table></div>` : '';
+        return `<tr><td class="muted">${idx + 1}</td><td><b>${esc(si.name)}</b>${si.fn ? `<sup class="std-fn-sup">${esc(si.fn)}</sup>` : ''}</td><td>${esc(si.std || '—')}</td><td class="muted">${esc(si.method || '—')}</td><td>${tag}</td></tr>`;
+      }).join('')}</tbody></table>${tbNotes}</div>` : '';
 
     deepHtml = `<div class="insight-deep"><div class="insight-cols">
       <div><div style="font-size:12.5px;font-weight:750;margin-bottom:8px">2026 抽检不合格项目 × 国标依据（TOP ${Math.min(12, a.arr.length)}）</div>
@@ -2027,11 +2117,12 @@ function renderInsight() {
         <tbody>${a.arr.slice(0, 12).map(o => {
           const info = lookupItemStd(o.item, stdTables);
           const isM = mustKeys.has(normItem(o.item));
+          const stdDisp = info.std ? `${info.std}${info.universal ? '（通用国标）' : ''}` : '按公告/产品明示标准';
           return `<tr>
             <td><span class="sdot s${o.w}" style="margin-right:5px"></span><b>${esc(o.item)}</b></td>
-            <td><div style="font-size:12px;color:var(--brand);font-weight:600">${esc(info.std || '按公告/产品明示标准')}</div>${info.method ? `<div class="muted">${esc(info.method)}</div>` : ''}</td>
+            <td><div style="font-size:12px;color:var(--brand);font-weight:600">${esc(stdDisp)}</div>${info.method ? `<div class="muted">${esc(info.method)}</div>` : ''}</td>
             <td style="font-variant-numeric:tabular-nums"><b>${nf(o.n)}</b> <span class="muted">${(o.n / a.total * 100).toFixed(0)}%</span></td>
-            <td>${isM ? '<span class="badge red">必查项</span>' : '<span class="badge amber">重点关注</span>'}</td>
+            <td>${isM ? '<span class="badge red">优先必查</span>' : '<span class="badge amber">重点关注</span>'}</td>
           </tr>`;
         }).join('')}</tbody></table>
       </div>
@@ -2085,18 +2176,18 @@ function copyChecklist() {
   if (!LAST_AGG) return;
   const a = LAST_AGG;
   const fmt = l => l.map(o => { const info = lookupItemStd(o.item, LAST_STD_TABLES); const gb = primaryGbBadge(info.std); return o.item + (gb ? `(${gb})` : ''); }).join('、') || '—';
-  const tbHead = LAST_STD_TABLES.length === 1 ? `\n适用细则：2026 实施细则 ${LAST_STD_TABLES[0].table_no} ${LAST_STD_TABLES[0].name}` : '';
-  const txt = `【检验重点与标准依据清单】${queryScopeLabel()}${tbHead}\n数据实证：2026 全国抽检 ${a.total} 批次 / ${a.arr.length} 项\n高发重点（${a.must.length}）：${fmt(a.must)}\n次高关注（${a.advise.length}）：${fmt(a.advise)}`;
+  const tbHead = LAST_STD_LABEL ? `\n适用细则：${LAST_STD_LABEL}` : '';
+  const txt = `【检验重点与标准依据清单】${queryScopeLabel()}${tbHead}\n数据实证：2026 全国抽检 ${a.total} 批次 / ${a.arr.length} 项\n优先必查（${a.must.length}）：${fmt(a.must)}\n重点关注（${a.advise.length}）：${fmt(a.advise)}\n口径说明：2026 实施细则所列项目均为法定抽检范围，上述分级仅用于企业自查优先级排序。`;
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('含国标依据的检验清单已复制')).catch(() => toast('复制失败'));
 }
 function exportChecklist() {
   if (!LAST_AGG) return;
   const a = LAST_AGG;
-  const out = [['评估范围', queryScopeLabel(), '', '', '', '', '', '', '', ''], ['2026 细则参考', LAST_STD_TABLES.length === 1 ? `${LAST_STD_TABLES[0].table_no} ${LAST_STD_TABLES[0].name}` : '按匹配大类细则', '', '', '', '', '', '', '', ''], ['不合格批次', a.total, '', '', '', '', '', '', '', ''], [], ['排名', '不合格项目', '依据法律法规或标准', '检测方法', '严重度(1-5)', '出现批次', '占比', '常见限量', '典型案例', '风险层级']];
+  const out = [['评估范围', queryScopeLabel(), '', '', '', '', '', '', '', ''], ['2026 细则参考', LAST_STD_LABEL || '按匹配大类细则', '', '', '', '', '', '', '', ''], ['不合格批次', a.total, '', '', '', '', '', '', '', ''], [], ['排名', '不合格项目', '依据法律法规或标准', '检测方法', '严重度(1-5)', '出现批次', '占比', '常见限量', '典型案例', '自查优先级']];
   a.arr.forEach((o, i) => {
     const info = lookupItemStd(o.item, LAST_STD_TABLES);
     const lims = [...o.limits.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3).map(([l]) => l).join(' / ');
-    out.push([i + 1, o.item, info.std || '按公告/产品明示标准', info.method || '—', o.w, o.n, (o.n / a.total * 100).toFixed(1) + '%', lims, o.ex.join('；'), a.isMust(o) ? '高发重点' : (o.n >= 3 ? '次高关注' : '一般关注')]);
+    out.push([i + 1, o.item, info.std ? (info.universal ? `${info.std}（通用国标）` : info.std) : '按公告/产品明示标准', info.method || '—', o.w, o.n, (o.n / a.total * 100).toFixed(1) + '%', lims, o.ex.join('；'), a.isMust(o) ? '优先必查' : (o.n >= 3 ? '重点关注' : '一般关注')]);
   });
   csv(out, `检验重点与标准依据清单_${new Date().toISOString().slice(0, 10)}.csv`);
 }
@@ -2241,7 +2332,7 @@ function openRecDrawer(id, list) {
     const info = lookupItemStd(it.item, recTables);
     return `<div style="margin-top:6px;padding-bottom:6px;border-bottom:1px dashed rgba(229,62,77,.18)">
       <div style="display:flex;align-items:center;gap:8px">${sevBars(weightOf(it))} <b>${esc(it.item)}</b><span class="muted" style="margin-left:auto">${esc(it.result || '—')}${it.limit ? ' / ' + esc(it.limit) : ''}</span></div>
-      ${info.std ? `<div style="font-size:11.5px;color:var(--brand);margin-top:3px">📘 依据：${esc(info.std)}${info.method ? ' · 方法：' + esc(info.method) : ''}</div>` : ''}
+      ${info.std ? `<div style="font-size:11.5px;color:var(--brand);margin-top:3px">📘 依据：${esc(info.std)}${info.universal ? '（通用国标）' : ''}${info.method ? ' · 方法：' + esc(info.method) : ''}</div>` : ''}
     </div>`;
   }).join('') || '<div class="muted">—</div>';
   const kv = [
@@ -2277,7 +2368,8 @@ function openAboutDrawer() {
   const body = `<dl class="d-kv" style="margin-bottom:18px">
       <dt>数据年度</dt><dd>仅 2026 年度公开抽检不合格公告</dd>
       <dt>数据规模</dt><dd>${nf(R.length)} 条记录 · 国抽 + ${new Set(R.map(r => r.source)).size - 1} 个省级来源 · ${new Set(R.map(r => r.bulletin_no)).size} 期公告</dd>
-      <dt>分类口径</dt><dd>2026 食品安全监督抽检实施细则 39 大类骨架</dd>
+      <dt>实施细则库</dt><dd>国家市场监管总局《食品安全监督抽检实施细则（2026年版）》原件全量解析（38 大类 · 260 张细则表 · 2,666 项法定项目；三十二、食品添加剂官方细则暂无），并已校订原件印刷勘误（如表6-7 茶多酚、表35-4/35-8/37-1/37-2 表号）</dd>
+      <dt>必查项口径</dt><dd>2026 细则所列项目均为法定抽检范围；「优先必查」系按 2026 实证占比 ≥5% 且 ≥3 批或严重度 ≥4 级且 ≥3 批排出的企业自查送检优先级</dd>
       <dt>原件核验</dt><dd>${R.length === 9807 ? '逐条回官方原件核验：四要素同行命中 9,776 / 9,807（99.68%），其余 31 条已人工回原件确认' : '逐条回官方公告原件核验'}</dd>
       <dt>标称生产企业</dt><dd>${nf(prod)} 条（${(prod / R.length * 100).toFixed(0)}%）有值；食用农产品、餐饮自制等常仅含被抽样单位</dd>
       <dt>OCR 标注</dt><dd>${nf(ocr)} 条来自扫描件 OCR，页面标有「OCR」标签建议复核原件</dd>
