@@ -756,22 +756,44 @@ body.motion-paused *, body.motion-paused *::before, body.motion-paused *::after,
 .tbl-bar .sp{flex:1}
 .sel-sm{border:1px solid var(--line-2);border-radius:9px;padding:4px 9px;font-size:12px;background:#fff;color:var(--ink-2);outline:none}
 .src-facet{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  padding:12px 18px 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 100%);
 }
-.src-facet .sf-lab{font-size:12px;color:var(--ink-3);font-weight:600;margin-right:2px;white-space:nowrap}
+.sf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.sf-head .sf-lab{font-size:12px;color:var(--ink-2);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.sf-head .sf-lab em{font-style:normal;font-size:11px;font-weight:650;color:var(--brand);background:var(--brand-soft);padding:1px 7px;border-radius:99px}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px}
+@media(max-width:520px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
 .sf-pill{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;
-  border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
-  font-size:12px;font-weight:550;cursor:pointer;transition:.14s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;padding:5px 9px 5px 6px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-size:12.5px;font-weight:600;cursor:pointer;min-width:0;
+  box-shadow:0 1px 2px rgba(15,38,74,.03);
+  transition:transform .18s cubic-bezier(.22,.83,.25,1.25),box-shadow .16s,border-color .15s,background .15s;
 }
-.sf-pill:hover{border-color:var(--brand-line);color:var(--brand);background:var(--brand-soft)}
-.sf-pill.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:650}
-.sf-pill.nat:not(.on){border-color:var(--brand-line);background:var(--brand-soft);color:var(--brand)}
-.sf-pill b{font-variant-numeric:tabular-nums;font-size:11.5px;opacity:.85}
-.sf-pill.on b{opacity:1}
-.sf-more{border:none;background:none;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;padding:4px 6px}
-.sf-more:hover{text-decoration:underline}
+.sf-pill:hover{transform:translateY(-2px);border-color:var(--brand-line);background:var(--brand-soft);color:var(--brand);box-shadow:0 6px 14px rgba(20,108,244,.12)}
+.sf-pill.nat:not(.on){border-color:var(--brand-line);background:linear-gradient(135deg,#FFFFFF 0%,#EDF4FF 100%);color:var(--brand)}
+.sf-pill.on{background:linear-gradient(135deg,#1B54FF,#146CF4);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(20,108,244,.26)}
+.sf-av{
+  width:24px;height:24px;border-radius:8px;overflow:hidden;flex:none;
+  background:var(--surface-3);border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 1px 4px rgba(15,38,74,.10);display:flex;align-items:center;justify-content:center;
+  transition:transform .22s cubic-bezier(.22,.83,.25,1.25);
+}
+.sf-pill:hover .sf-av{transform:scale(1.14) rotate(-5deg)}
+.sf-av img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-av.all-ico{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-line)}
+.sf-pill.on .sf-av.all-ico{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.35)}
+.sf-av svg{width:14px;height:14px}
+.sf-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.sf-pill b{font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:700;color:var(--ink-3);flex:none}
+.sf-pill:hover b,.sf-pill.nat:not(.on) b{color:var(--brand)}
+.sf-pill.on b{color:rgba(255,255,255,.92)}
+.sf-more{border:1px solid var(--brand-line);background:#fff;color:var(--brand);font-size:11.5px;font-weight:650;cursor:pointer;padding:3px 10px;border-radius:99px;transition:.14s}
+.sf-more:hover{background:var(--brand-soft)}
+.tbl-src-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;border-radius:99px;font-size:12px;font-weight:650;background:var(--surface-3);color:var(--ink-2)}
+.tbl-src-badge.nat{background:var(--brand-soft);color:var(--brand)}
+.tbl-src-badge img{width:18px;height:18px;border-radius:50%;object-fit:cover;display:block;flex:none}
 
 .qtable{width:100%;border-collapse:collapse;table-layout:fixed}
 .qtable th{padding:10px 14px;text-align:left;font-size:11.5px;font-weight:650;color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
@@ -1083,9 +1105,8 @@ details.faq p{margin-top:8px;font-size:12px;color:var(--ink-2);line-height:1.75}
           <option value="sev_desc">严重度 高→低</option>
         </select>
         <select class="sel-sm" id="qSize" onchange="applyQuery()" aria-label="每页条数">
+          <option value="20" selected>20 条/页</option>
           <option value="50">50 条/页</option>
-          <option value="100">100 条/页</option>
-          <option value="200">200 条/页</option>
         </select>
       </div>
       <div class="src-facet" id="qSrcFacet" hidden></div>
@@ -1196,7 +1217,7 @@ const S = {
   view: 'home', inited: { query: false },
   showTab: 'prov', provExp: false, provKw: '',
   rank: { dim: 'sub', metric: 'count' },
-  q: { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 50, sort: 'date_desc', rows: [], baseRows: [], srcExp: false, subExp: false, safeExp: false, funnelFocus: 'all', insightManual: null, insightDeep: false },
+  q: { kw: '', source: '', big: '', sub: '', item: '', ent: '', from: '', to: '', level: '', ocr: '', page: 1, size: 20, sort: 'date_desc', rows: [], baseRows: [], srcExp: false, subExp: false, safeExp: false, funnelFocus: 'all', insightManual: null, insightDeep: false },
   sup: { results: null, filter: 'all', kw: '' },
   drawer: { mode: '', recId: '', list: [], idx: -1 },
   idx: {}, motionPaused: false
@@ -1676,7 +1697,7 @@ function syncQueryInputs() {
   set('qSource', q.source); set('qBig', q.big); set('qItem', q.item); set('qLevel', q.level);
   set('qEnt', q.ent); set('qFrom', q.from); set('qTo', q.to); set('qOcr', q.ocr);
   fillSelect('qSub', countBy(q.big ? S.recs.filter(r => r.big_category === q.big) : S.recs, r => [r.sub_category]), '全部细类');
-  set('qSub', q.sub); set('qSort', q.sort || 'date_desc'); set('qSize', String(q.size || 50));
+  set('qSub', q.sub); set('qSort', q.sort || 'date_desc'); set('qSize', String(q.size || 20));
   if (['sub', 'ent', 'from', 'to', 'ocr'].some(k => q[k])) document.getElementById('qAdvPanel').hidden = false;
   syncCapStates();
 }
@@ -1696,7 +1717,7 @@ function toggleInsight() {
 }
 function readQueryInputs() {
   const g = id => (document.getElementById(id).value || '').trim();
-  Object.assign(S.q, { kw: g('qKw'), source: g('qSource'), big: g('qBig'), sub: g('qSub'), item: g('qItem'), ent: g('qEnt'), from: g('qFrom'), to: g('qTo'), level: g('qLevel'), ocr: g('qOcr'), page: 1, sort: document.getElementById('qSort').value, size: +document.getElementById('qSize').value || 50 });
+  Object.assign(S.q, { kw: g('qKw'), source: g('qSource'), big: g('qBig'), sub: g('qSub'), item: g('qItem'), ent: g('qEnt'), from: g('qFrom'), to: g('qTo'), level: g('qLevel'), ocr: g('qOcr'), page: 1, sort: document.getElementById('qSort').value, size: +document.getElementById('qSize').value || 20 });
 }
 function applyQuery(noHash) {
   readQueryInputs(); syncCapStates();
@@ -2116,7 +2137,7 @@ function renderQuery() {
       return `<tr data-id="${esc(r.id)}" style="--ri:${Math.min(ri, 15)}" class="${S.drawer.recId === r.id ? 'sel' : ''}">
         <td class="c-food"><div class="cell-main">${esc(r.food_name_raw || '—')}</div><div class="cell-sub">${esc(r.big_category || '')}${r.sub_category ? ' · ' + esc(shortSub(r.sub_category)) : ''}</div></td>
         <td class="c-item">${fi}</td><td class="c-ent">${entHtml}</td>
-        <td class="c-src"><div><span class="badge ${r.level === '国抽' ? 'blue' : 'gray'}">${esc(r.source)}</span>${r.ocr ? ' <span class="badge amber">OCR</span>' : ''}</div><div class="cell-sub">${esc(r.bulletin_date || '—')} · ${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}</div></td>
+        <td class="c-src"><div><span class="tbl-src-badge ${r.level === '国抽' ? 'nat' : ''}">${PROV_IMG[r.source] ? `<img src="./img/prov/${PROV_IMG[r.source]}.jpg" alt="" loading="lazy" decoding="async">` : ''}${esc(r.source)}</span>${r.ocr ? ' <span class="badge amber">OCR</span>' : ''}</div><div class="cell-sub">${esc(r.bulletin_date || '—')} · ${esc(String(r.bulletin_no || '').replace(r.source + '-', ''))}</div></td>
         <td class="c-arr">›</td></tr>`;
     }).join('')}</tbody></table>`;
     tbl.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', () => openRecDrawer(tr.dataset.id, slice.map(x => x.id))));
@@ -2137,19 +2158,35 @@ function renderSrcFacet() {
   if (counts.length <= 1 && !S.q.source) { el.hidden = true; return; }
   const nat = counts.find(x => x[0] === '国抽');
   const ordered = (nat ? [nat] : []).concat(counts.filter(x => x[0] !== '国抽'));
-  const maxShow = 10;
-  const shown = S.q.srcExp ? ordered : ordered.slice(0, maxShow);
-  // 若当前选中的来源排在 maxShow 之后，确保它可见
+  const maxShow = 11;
+  let shown = S.q.srcExp ? ordered : ordered.slice(0, maxShow);
   if (!S.q.srcExp && S.q.source && !shown.some(x => x[0] === S.q.source)) {
     const cur = ordered.find(x => x[0] === S.q.source);
-    if (cur) shown.push(cur);
+    if (cur) shown = shown.concat([cur]);
   }
   const curSrc = S.q.source || '';
+  const allSvg = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".18"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="currentColor" stroke-width="1.6"/></svg>';
   el.hidden = false;
-  el.innerHTML = `<span class="sf-lab">来源分布（${ordered.length}）：</span>` +
-    `<button type="button" class="sf-pill ${!curSrc ? 'on' : ''}" data-sf="">全部 <b>${nf(base.length)}</b></button>` +
-    shown.map(([name, n]) => `<button type="button" class="sf-pill ${name === '国抽' ? 'nat' : ''} ${curSrc === name ? 'on' : ''}" data-sf="${esc(name)}">${name === '国抽' ? '🏛️ 国抽' : esc(name)} <b>${nf(n)}</b></button>`).join('') +
-    (ordered.length > maxShow ? `<button type="button" class="sf-more" id="sfMoreBtn">${S.q.srcExp ? '收起' : `展开其余 ${ordered.length - maxShow} 省`}</button>` : '');
+  el.innerHTML = `<div class="sf-head">
+      <span class="sf-lab">来源分布 <em>${ordered.length} 个来源</em></span>
+      ${ordered.length > maxShow ? `<button type="button" class="sf-more" id="sfMoreBtn">${S.q.srcExp ? '收起省市 ▴' : `展开全部 ${ordered.length} 省市 ▾`}</button>` : ''}
+    </div>
+    <div class="sf-grid">
+      <button type="button" class="sf-pill ${!curSrc ? 'on' : ''}" data-sf="">
+        <span class="sf-av all-ico">${allSvg}</span>
+        <span class="sf-nm">全部</span>
+        <b>${nf(base.length)}</b>
+      </button>
+      ${shown.map(([name, n]) => {
+        const f = PROV_IMG[name];
+        const av = f ? `<img src="./img/prov/${f}.jpg" alt="${esc(name)}" loading="lazy" decoding="async">` : `<span style="font-size:11px;font-weight:700;color:var(--brand)">${esc(name.slice(0, 1))}</span>`;
+        return `<button type="button" class="sf-pill ${name === '国抽' ? 'nat' : ''} ${curSrc === name ? 'on' : ''}" data-sf="${esc(name)}" title="只看 ${esc(name)}（${nf(n)} 条）">
+          <span class="sf-av">${av}</span>
+          <span class="sf-nm">${esc(name)}</span>
+          <b>${nf(n)}</b>
+        </button>`;
+      }).join('')}
+    </div>`;
   el.querySelectorAll('.sf-pill').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.sf;
     S.q.source = (S.q.source === v && v) ? '' : v;
